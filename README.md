@@ -4,6 +4,17 @@ Personal QMK userspace for the wired Corne, plus recovery binaries for other key
 ZMK (Eyelash Corne, Sofle) lives in `C:\Users\dseib\Documents\Projects\ZmkConfig`; the current
 Eyelash layout is `config/eyelash_corne.keymap` on its `main` branch (keymap v4.1, 2026-10-17).
 
+## Current wired Corne hardware (confirmed by David, 2026-11-02)
+
+- Switches: **Kailh Choc V2 Red** (low-profile; V2, not V1).
+- Keycaps: **low-profile keycaps**; exact brand and profile not yet recorded.
+- Role: compact wired/travel Corne. David likes its appearance and portability, but types more
+  comfortably on the wireless MX board's deeper travel, greater resistance and concave caps.
+- Wireless reference: **Akko V3 Matcha Green Pro switches with Cherry keycaps** (exact keycap set/manufacturer not confirmed).
+- David likes the current layers and normally uses approximately 45-degree tenting with
+  UGREEN MagSafe stands (Amazon ASIN B0CMHT5LZ5); he has printed tents for the wired Corne but likes them less. Screw-on or fold-out feet
+  are alternatives he would consider; do not recommend another fixed printed tent as the default.
+
 ## Layout
 - `keyboards/crkbd/keymaps/keebv2/`: the wired Corne keymap (QMK External Userspace path). Mirrors
   the ZMK v4.1 layout; see its README for layers, VIA and OLED notes.
