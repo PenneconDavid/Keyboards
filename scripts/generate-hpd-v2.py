@@ -79,6 +79,12 @@ bundle['encoder_layout'] = [[['KC_VOLD','KC_VOLU']] for _ in range(16)]
 vil = out/'hpd_v2_pc_tv_v3.vil'
 vil.write_text(json.dumps(bundle,indent=2)+'\n',encoding='utf-8')
 
+# Trackball speed baked into the firmware (must be one of Vial's dropdown values:
+# 200..3200 in steps of 200). VENDOR_DPI is Ergohaven's default in eh_pointing.c.
+VENDOR_DPI = 400
+DEFAULT_DPI = 1000
+assert DEFAULT_DPI in range(200, 3201, 200) and DEFAULT_DPI != VENDOR_DPI
+
 header = ('// Generated from the user-approved 2026-10-25 v3 proposal.\n'
           '// Regenerate with scripts/generate-hpd-v2.py; do not edit bindings here.\n'
           '#include QMK_KEYBOARD_H\n#include "ergohaven.h"\n#include "src/eh_pointing.h"\n\n'
@@ -94,18 +100,30 @@ for l,layer in enumerate(layers):
 parts.append('};\n\n#ifdef ENCODER_MAP_ENABLE\nconst uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {\n')
 for l in range(16): parts.append(f'    [{l}] = {{ ENCODER_CCW_CW(KC_VOLD, KC_VOLU) }},\n')
 parts.append('};\n#endif\n\n')
-parts.append('''// Policy: never turn writing keys into mouse keys automatically; modes are held.
-// The vendor setters only write EEPROM when the value changes. Other pointer
-// preferences (DPI, orientation and sensitivities) remain untouched.
-void keyboard_post_init_user(void) {
-    if (get_split_pointing_auto_mouse_enable()) {
+parts.append(f'''// Policy: never turn writing keys into mouse keys automatically; modes are held.
+// The vendor setters only write EEPROM when the value changes. Orientation and
+// sensitivities remain untouched.
+//
+// Baked-in trackball speed: the vendor default is {VENDOR_DPI} DPI, which is what a
+// fresh or wiped settings block holds. Whenever the stored value is still that
+// vendor default it is replaced by HPD_DEFAULT_DPI, once, and saved. Any other
+// value chosen in Vial is kept across reboots. (Consequence: {VENDOR_DPI} itself cannot
+// be kept; pick 200 or 600 in Vial instead.)
+#define HPD_VENDOR_DPI {VENDOR_DPI}
+#define HPD_DEFAULT_DPI {DEFAULT_DPI}
+
+void keyboard_post_init_user(void) {{
+    if (get_split_pointing_auto_mouse_enable()) {{
         set_split_pointing_auto_mouse_enable(false);
-    }
-    if (get_sticky_mode()) {
+    }}
+    if (get_sticky_mode()) {{
         set_sticky_mode(false);
-    }
+    }}
+    if (get_cpi() == HPD_VENDOR_DPI) {{
+        set_cpi(HPD_DEFAULT_DPI);
+    }}
     set_pointing_mode(POINTING_MODE_NORMAL);
-}
+}}
 ''')
 (keydir/'keymap.c').write_text(''.join(parts),encoding='utf-8')
 
@@ -120,17 +138,29 @@ for item in keydir.iterdir():
     if item.is_file() and item.name != 'README.md': shutil.copyfile(item,build_keydir/item.name)
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+BUILD_DATE = '2026-11-11'
+# What is on the keyboard, as reported by David; not something this script can observe.
+DEVICE_STATUS = {
+    'running_build':'2026-10-25',
+    'running_uf2_sha256':'5875ef34083216799822a7c52458d706695121e7ed727f1bf8ba1a27a6dcc9de',
+    'running_uf2_source':'git 5c3c331:firmware-out/hpd-v2/pc-tv-v3/hpd_v2_pc_tv_v3.uf2',
+    'status':'flashed and under hardware test',
+    'reported':'David, 2026-11-11',
+}
 manifest = {
-    'date':'2026-10-25','status':'sources generated; compilation pending',
+    'date':BUILD_DATE,'status':'sources generated; compilation pending',
     'target':'ergohaven/hpd/rev2','keymap':NAME,'upstream_revision':PIN,
     'approved_proposal_sha256':sha(source),'vial_uid':bundle['uid'],
     'matrix':{'layers':16,'rows':12,'columns':7},
-    'policy':{'auto_mouse_enabled_at_boot':False,'sticky_modes_at_boot':False},
+    'policy':{'auto_mouse_enabled_at_boot':False,'sticky_modes_at_boot':False,
+              'default_dpi':DEFAULT_DPI,'default_dpi_replaces_vendor_dpi':VENDOR_DPI},
     'vial_sha256':sha(vil),
     'sources':{p.name:sha(p) for p in keydir.iterdir() if p.is_file() and p.name != 'README.md'},
     'validation':['layer resolution','left-hand map and inventory','dedicated arrows',
                   'clicks across layers','ESDF movement','FN game selectors and exit'],
+    # These two describe THIS build. The build running on the board is recorded separately.
     'hardware_tested':False,'flashed':False,
+    'device':DEVICE_STATUS,
 }
 (out/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
 print(f'Generated {keydir.relative_to(ROOT)} and {vil.relative_to(ROOT)}')

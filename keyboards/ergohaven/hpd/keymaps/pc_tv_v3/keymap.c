@@ -256,14 +256,26 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 #endif
 
 // Policy: never turn writing keys into mouse keys automatically; modes are held.
-// The vendor setters only write EEPROM when the value changes. Other pointer
-// preferences (DPI, orientation and sensitivities) remain untouched.
+// The vendor setters only write EEPROM when the value changes. Orientation and
+// sensitivities remain untouched.
+//
+// Baked-in trackball speed: the vendor default is 400 DPI, which is what a
+// fresh or wiped settings block holds. Whenever the stored value is still that
+// vendor default it is replaced by HPD_DEFAULT_DPI, once, and saved. Any other
+// value chosen in Vial is kept across reboots. (Consequence: 400 itself cannot
+// be kept; pick 200 or 600 in Vial instead.)
+#define HPD_VENDOR_DPI 400
+#define HPD_DEFAULT_DPI 1000
+
 void keyboard_post_init_user(void) {
     if (get_split_pointing_auto_mouse_enable()) {
         set_split_pointing_auto_mouse_enable(false);
     }
     if (get_sticky_mode()) {
         set_sticky_mode(false);
+    }
+    if (get_cpi() == HPD_VENDOR_DPI) {
+        set_cpi(HPD_DEFAULT_DPI);
     }
     set_pointing_mode(POINTING_MODE_NORMAL);
 }

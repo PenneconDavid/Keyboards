@@ -100,8 +100,8 @@ keeping Vial support. Latest release verified by the GitHub API in this chat was
 The approved Vial mapping and pinned custom QMK/Vial build are now in
 `firmware-out/hpd-v2/pc-tv-v3/`. Existing EEPROM overrides must be handled
 deliberately: new firmware defaults do not prove that its stored mapping changed.
-Compile/UF2 verification passed; hardware identification, backup and tests remain
-outstanding. No flash is authorized merely by preparing the package.
+Compile/UF2 verification passed. *Update 2026-11-11: the 2026-10-25 build is flashed
+on the keyboard and under hardware test; see `../../pc-tv-v3/README.md` for status.*
 
 Research/provenance is retained in [v2 research notes](../proposal-v2/README.md).
 The original `.vil` is untouched. `mapping-proposal.json` here is deliberately

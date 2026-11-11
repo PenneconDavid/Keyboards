@@ -20,7 +20,10 @@ Validation completed:
 - All 342 UF2 blocks have valid headers/trailers, sequencing and RP2040 family ID.
   Flash spans `0x10000000` to `0x10015600` exclusive, below the reserved-storage
   boundary. All 87,380 file-backed ELF flash bytes match the UF2 payload.
-- No compiler warnings occurred. Hardware tests and flashing were not performed.
+- No compiler warnings occurred. Hardware tests and flashing were not performed
+  as part of this build. *Later note, 2026-11-11: David flashed this build and is
+  testing it on the keyboard; a copy of this UF2 is in `known-good/hpd-v2/`. The
+  2026-11-11 rebuild is recorded in `../2026-11-11/`.*
 
 Build setup needed two corrections: `PYTHONUTF8=1` for the vendor's UTF-8 Vial
 definition generator on Windows, and the pinned LUFA headers alongside the ARM

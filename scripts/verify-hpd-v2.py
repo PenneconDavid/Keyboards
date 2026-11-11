@@ -8,10 +8,14 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'.build/hpd-v2/vial-qmk'
 OUT=ROOT/'firmware-out/hpd-v2/pc-tv-v3'
-AUDIT=ROOT/'docs/builds/hpd-v2/2026-10-25'
+BUILD_DATE='2026-11-11'
+# The independently decoded Vial reference was made for the 2026-10-25 build and
+# stays valid while the .vil is byte-identical (asserted below).
+REFERENCE=ROOT/'docs/builds/hpd-v2/2026-10-25'
+AUDIT=ROOT/'docs/builds/hpd-v2'/BUILD_DATE
 STEM='ergohaven_hpd_rev2_pc_tv_v3'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-expected=json.loads((AUDIT/'vial-decoded-keycodes.json').read_text(encoding='utf-8'))
+expected=json.loads((REFERENCE/'vial-decoded-keycodes.json').read_text(encoding='utf-8'))
 assert sha(OUT/'hpd_v2_pc_tv_v3.vil') == expected['vial_sha256'], 'Vial import changed after independent parsing'
 elf=BUILD/'.build'/f'{STEM}.elf'
 uf2=BUILD/'.build'/f'{STEM}.uf2'
@@ -45,6 +49,11 @@ for name,values in [('keymaps',expected['keymap']),('encoder_map',encoder_storag
     actual=symbol_data(name)
     assert actual == target, f'{name}: {len(actual)} compiled bytes != {len(target)} expected bytes; actual={actual.hex()} expected={target.hex()}'
 assert symbols['keyboard_post_init_user'][2] > 0
+manifest=json.loads((OUT/'source-manifest.json').read_text(encoding='utf-8'))
+default_dpi=manifest['policy']['default_dpi']
+keymap_c=(ROOT/'keyboards/ergohaven/hpd/keymaps/pc_tv_v3/keymap.c').read_text(encoding='utf-8')
+assert f'#define HPD_DEFAULT_DPI {default_dpi}\n' in keymap_c and 'set_cpi(HPD_DEFAULT_DPI)' in keymap_c
+assert sha(BUILD/'keyboards/ergohaven/hpd/keymaps/pc_tv_v3/keymap.c') == manifest['sources']['keymap.c'], 'compiled keymap.c differs from canonical source'
 
 raw=uf2.read_bytes()
 assert len(raw)%512 == 0
@@ -85,11 +94,11 @@ shutil.copyfile(uf2,published)
 extra=ROOT/f'{STEM}.uf2'
 if extra.exists() and sha(extra) == sha(published): extra.unlink()
 report={
-    'date':'2026-10-25','target':'ergohaven/hpd/rev2:pc_tv_v3',
+    'date':BUILD_DATE,'target':'ergohaven/hpd/rev2:pc_tv_v3',
     'upstream_revision':'98bf33054c73619b590505853d8d8f3e0557f41e',
     'keymap_entries_matched':len(expected['keymap']),'encoder_entries_matched':len(expected['encoder']),
     'encoder_order':'Vial CCW/CW normalized to compiled CW/CCW',
-    'startup_policy_hook_present':True,'uf2_family':'RP2040','uf2_family_id':'0xe48bff56',
+    'startup_policy_hook_present':True,'default_dpi':default_dpi,'uf2_family':'RP2040','uf2_family_id':'0xe48bff56',
     'uf2_blocks':blocks,'uf2_file_bytes':len(raw),
     'flash_start':hex(min(addresses)),'flash_end_exclusive':hex(max(addresses)+256),
     'reserved_storage_start':'0x101fc000','elf_flash_bytes_compared':compared,
@@ -97,8 +106,7 @@ report={
     'elf_sha256':sha(elf),'compiler_warnings':0,'hardware_tested':False,'flashed':False,
 }
 (AUDIT/'verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-manifest=json.loads((OUT/'source-manifest.json').read_text(encoding='utf-8'))
-manifest['status']='compiled and statically verified; hardware identification/backup/test pending'
+manifest['status']='compiled and statically verified; this build is not flashed (the board runs the 2026-10-25 build)'
 manifest['verification']=report
 (OUT/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
 (OUT/'SHA256SUMS').write_text('\n'.join(f'{sha(p)}  {p.name}' for p in [published,OUT/'hpd_v2_pc_tv_v3.vil'])+'\n',encoding='ascii')

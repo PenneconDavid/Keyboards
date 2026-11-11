@@ -1,7 +1,20 @@
 # HPD v2 PC / TV / gaming — approved v3
 
-Mapping approved 2026-10-25. **Device identification, a current-layout backup, and
-hardware testing remain outstanding. No hardware has been flashed.**
+Mapping approved 2026-10-25.
+
+## Status (2026-11-11)
+
+| Build | UF2 sha256 | Where | State |
+|---|---|---|---|
+| 2026-10-25 | `5875ef3408321679…` | `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2` | **Flashed on the keyboard and under hardware test** (David, 2026-11-11) |
+| 2026-11-11 | `e8b2ba6773875ac9…` | `hpd_v2_pc_tv_v3.uf2` in this folder | Built and statically verified; **not flashed** |
+
+The only difference between the two builds is the baked-in trackball speed (see
+"Trackball speed" below). The mapping and the `.vil` are byte-identical.
+
+Still not recorded in this repo: the VID/PID and Vial name as observed on the
+device, a dated export of the live layout, and the results of the hardware test.
+Add them when testing finishes; until then "under test" is the whole claim.
 
 Build status: **passed**. Zero compiler warnings; all 1,344 matrix and 32 encoder
 defaults match the parsed Vial mapping. UF2 structure, RP2040 family, flash bounds
@@ -11,7 +24,8 @@ report for hashes and exact results.
 ## Files
 
 - `hpd_v2_pc_tv_v3.uf2`: custom firmware for the RP2040 HPD v2 encoder/trackball
-  variant. Only use after confirming the actual device matches that target.
+  variant, **2026-11-11 build** (default DPI baked in). Flash both halves. The build
+  currently on the board is kept as `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2`.
 - `hpd_v2_pc_tv_v3.vil`: the corresponding 16-layer Vial import. It replaces the
   mapped layers and encoder assignments; back up all existing customizations first.
 - `source-manifest.json`: pinned upstream revision, source hashes and build status.
@@ -19,7 +33,8 @@ report for hashes and exact results.
 
 Consult the manifest for actual compilation/verification status. A file listed
 here is not proof the build succeeded; the verification report is under
-`docs/builds/hpd-v2/2026-10-25/verification.json` in the Keyboards repo.
+`docs/builds/hpd-v2/2026-11-11/verification.json` in the Keyboards repo (the
+flashed build has its own record under `docs/builds/hpd-v2/2026-10-25/`).
 
 ## Mapping
 
@@ -36,10 +51,29 @@ here is not proof the build succeeded; the verification report is under
 - Game map key: WASD left extra 4,3; ESDF far-left bottom key 3,0. Right M remains.
 - Encoder: volume down/up on every layer; push = Mute, or Play/Pause with FN.
 - Automatic mouse switching and sticky modes are disabled at startup. Pointer
-  precision/scroll actions are held. DPI, sensitivity and orientation are preserved.
+  precision/scroll actions are held. Sensitivity and orientation are preserved.
   Existing Vial Auto Shift settings should be off for predictable held game keys.
 
-## Next device steps
+## Trackball speed
+
+Speed is the sensor DPI, stored on the keyboard, not a Windows setting. Change it
+live in Vial: **Layouts > Trackball settings > DPI** (200 to 3200 in steps of 200;
+Acceleration and the Sniper/Scroll sensitivities are in the same group). If stock
+Vial does not show that group, use the Ergohaven Vial build (eh.industries/vial).
+The value is not part of a `.vil`.
+
+- **2026-10-25 build (on the board):** DPI is whatever is stored; the vendor
+  default is 400. A value picked in Vial persists.
+- **2026-11-11 build:** default is **1000 DPI**. At startup, if the stored value is
+  still the vendor default of 400 (fresh, wiped, or never changed), it is replaced
+  by 1000 once and saved. Any other value picked in Vial persists across reboots.
+  Consequence: 400 itself cannot be kept; use 200 or 600. To change the baked-in
+  value, edit `DEFAULT_DPI` in `scripts/generate-hpd-v2.py` and rebuild.
+
+## Device steps
+
+The 2026-10-25 build is already on the board, so steps 1 to 5 are done or apply
+only to the next flash; they are kept as the procedure. Step 6 is the test in progress.
 
 1. Connect normally, open Vial, and record the displayed device name and firmware
    version if available. Expected hardware family: HPD v2 enc/ball; expected VID/PID

@@ -25,8 +25,16 @@ and click extras. FN + physical W/E selects WASD/ESDF; FN + physical B returns B
 
 At startup, the user hook turns automatic mouse switching and sticky pointer
 modes off, and starts pointer mode at Normal. These two preferences are enforced
-again at reboot; Vial changes to them last only until then. DPI, sensitivity and
+again at reboot; Vial changes to them last only until then. Sensitivity and
 orientation are preserved. The vendor setters write only changed values.
+
+Trackball speed (2026-11-11): the default DPI is 1000. If the stored DPI is still
+the vendor default of 400 at startup, it is set to 1000 once and saved; any other
+value chosen in Vial (Layouts > Trackball settings) persists. Change the default
+with `DEFAULT_DPI` in `scripts/generate-hpd-v2.py`.
+
+Status: the 2026-10-25 build (no DPI default) is flashed on the keyboard and under
+hardware test as of 2026-11-11 (reported by David). The 2026-11-11 build is not flashed.
 
 Dynamic Vial EEPROM mappings survive a firmware flash. The new compiled defaults
 alone therefore do not establish that the running keyboard has this mapping.
