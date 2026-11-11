@@ -28,8 +28,8 @@ modes off, and starts pointer mode at Normal. These two preferences are enforced
 again at reboot; Vial changes to them last only until then. Sensitivity and
 orientation are preserved. The vendor setters write only changed values.
 
-Trackball speed (2026-11-11): the default DPI is 1000. If the stored DPI is still
-the vendor default of 400 at startup, it is set to 1000 once and saved; any other
+Trackball speed (2026-11-11): the default DPI is 1600. If the stored DPI is still
+the vendor default of 400 at startup, it is set to 1600 once and saved; any other
 value chosen in Vial (Layouts > Trackball settings) persists. Change the default
 with `DEFAULT_DPI` in `scripts/generate-hpd-v2.py`.
 

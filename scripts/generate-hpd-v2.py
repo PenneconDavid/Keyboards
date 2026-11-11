@@ -82,7 +82,7 @@ vil.write_text(json.dumps(bundle,indent=2)+'\n',encoding='utf-8')
 # Trackball speed baked into the firmware (must be one of Vial's dropdown values:
 # 200..3200 in steps of 200). VENDOR_DPI is Ergohaven's default in eh_pointing.c.
 VENDOR_DPI = 400
-DEFAULT_DPI = 1000
+DEFAULT_DPI = 1600
 assert DEFAULT_DPI in range(200, 3201, 200) and DEFAULT_DPI != VENDOR_DPI
 
 header = ('// Generated from the user-approved 2026-10-25 v3 proposal.\n'

@@ -7,7 +7,7 @@ Mapping approved 2026-10-25.
 | Build | UF2 sha256 | Where | State |
 |---|---|---|---|
 | 2026-10-25 | `5875ef3408321679…` | `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2` | **Flashed on the keyboard and under hardware test** (David, 2026-11-11) |
-| 2026-11-11 | `e8b2ba6773875ac9…` | `hpd_v2_pc_tv_v3.uf2` in this folder | Built and statically verified; **not flashed** |
+| 2026-11-11 | `a2346842f26a1926…` | `hpd_v2_pc_tv_v3.uf2` in this folder | Built and statically verified; **not flashed** |
 
 The only difference between the two builds is the baked-in trackball speed (see
 "Trackball speed" below). The mapping and the `.vil` are byte-identical.
@@ -64,9 +64,9 @@ The value is not part of a `.vil`.
 
 - **2026-10-25 build (on the board):** DPI is whatever is stored; the vendor
   default is 400. A value picked in Vial persists.
-- **2026-11-11 build:** default is **1000 DPI**. At startup, if the stored value is
+- **2026-11-11 build:** default is **1600 DPI**. At startup, if the stored value is
   still the vendor default of 400 (fresh, wiped, or never changed), it is replaced
-  by 1000 once and saved. Any other value picked in Vial persists across reboots.
+  by 1600 once and saved. Any other value picked in Vial persists across reboots.
   Consequence: 400 itself cannot be kept; use 200 or 600. To change the baked-in
   value, edit `DEFAULT_DPI` in `scripts/generate-hpd-v2.py` and rebuild.
 

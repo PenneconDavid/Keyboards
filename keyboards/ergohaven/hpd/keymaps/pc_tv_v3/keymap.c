@@ -265,7 +265,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 // value chosen in Vial is kept across reboots. (Consequence: 400 itself cannot
 // be kept; pick 200 or 600 in Vial instead.)
 #define HPD_VENDOR_DPI 400
-#define HPD_DEFAULT_DPI 1000
+#define HPD_DEFAULT_DPI 1600
 
 void keyboard_post_init_user(void) {
     if (get_split_pointing_auto_mouse_enable()) {

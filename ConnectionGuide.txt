@@ -31,6 +31,6 @@
 - **Target:** `ergohaven/hpd/rev2`, keymap `pc_tv_v3`, RP2040 UF2. The 2026-10-25 build is flashed on the keyboard and under hardware test (David, 2026-11-11); observed VID/PID and a live-layout export are not recorded yet.
 - **Canonical source:** `keyboards/ergohaven/hpd/keymaps/pc_tv_v3/`.
 - **Build only:** `scripts/build-hpd-v2.ps1`; isolated pinned Ergohaven checkout under `.build/hpd-v2/vial-qmk/`.
-- **Outputs/status:** `firmware-out/hpd-v2/pc-tv-v3/`; follow its README and manifest. The UF2 there is the 2026-11-11 build (default trackball DPI 1000), not yet flashed; the flashed build is `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2`.
+- **Outputs/status:** `firmware-out/hpd-v2/pc-tv-v3/`; follow its README and manifest. The UF2 there is the 2026-11-11 build (default trackball DPI 1600), not yet flashed; the flashed build is `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2`.
 - **Trackball speed:** Vial > Layouts > Trackball settings > DPI (stored on the keyboard, not in the `.vil`).
 - **Expected device family:** HPD v2 enc/ball, VID E126 / PID 0051; verify on device before applying. Cheapino and Corne firmware are unrelated.
