@@ -13,3 +13,10 @@
 /firmware-out/hpd-v2/pc-tv-v3/* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /firmware-out/hpd-v2/review/proposal-v3/mapping-proposal.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /docs/builds/hpd-v2/2026-10-25/* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Explorer Keyboard Blank: keymap sources and keymap backups are kept byte-identical to the build inputs.
+/keyboards/explorerkb/blank/keymaps/dave/*.c -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/keyboards/explorerkb/blank/keymaps/dave/*.h -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/keyboards/explorerkb/blank/keymaps/dave/rules.mk -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/keyboards/explorerkb/blank/keymaps/dave/vial.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/firmware-out/explorer-blank/*.json -text
