@@ -2,7 +2,7 @@
 
 ## Current firmware: right orientation correction, 2026-10-18
 
-**Use `../firmware-out/crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` on both halves.**
+**Use `../firmware-out/wired-corne/crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` on both halves.**
 The previous build was tested by the user and looked good except Luna was upside-down at the
 north end. `ROT_RIGHT` changes from 270 to 90, so the driver's effective right rotation changes
 from 90 to 270. This turns both the picture and its north/south placement 180 degrees.
@@ -15,7 +15,7 @@ Evidence: `builds/wired-corne/2026-10-18/oled-build-orientation-fix.log`, `build
 `builds/wired-corne/2026-10-18/oled-firmware-orientation-fix-manifest.json`. HEX checksums and application-region bounds pass;
 compiled source hashes match the packaged build. Previous HEX/ELF and their manifest are preserved.
 No flashing was performed by the agent. The user subsequently confirmed the corrected build
-looks good on 2026-10-18; this is the approved firmware retained in `firmware-out/`.
+looks good on 2026-10-18; this is the approved firmware retained in `firmware-out/wired-corne/`.
 
 ## Original layer-card / Luna build, 2026-10-17 (retained history)
 
@@ -23,7 +23,7 @@ looks good on 2026-10-18; this is the approved firmware retained in `firmware-ou
 Built 2026-10-17; superseded by the approved orientation correction above.
 Historical artifact: `../archive/firmware/wired-corne/2026-10-18/crkbd_rev1_keebv2_v4-1_oled-luna-cards.hex`.
 Target: `crkbd` / `crkbd/rev1`, ATmega32U4 Pro Micro, Caterina. Normal use: USB in the left.
-See `../firmware-out/FLASH-WIRED-CORNE.md` for the full procedure, recovery and hardware checklist.
+See `../firmware-out/wired-corne/FLASH-WIRED-CORNE.md` for the full procedure, recovery and hardware checklist.
 
 ## Delivered behavior
 
@@ -72,9 +72,9 @@ retained in that same build-record directory.
 ## Review and flashing
 
 Exact asset preview: `oled-previews/final/firmware-preview.png`.
-The original `../firmware-out/crkbd_rev1_keebv2_v4-1.hex` and `known-good/` recovery files were preserved.
+The original `../firmware-out/wired-corne/previous/crkbd_rev1_keebv2_v4-1.hex` and `known-good/` recovery files were preserved.
 
-Use QMK Toolbox Method A in `../firmware-out/FLASH-WIRED-CORNE.md` to flash the packaged HEX. Method B recompiles
+Use QMK Toolbox Method A in `../firmware-out/wired-corne/FLASH-WIRED-CORNE.md` to flash the packaged HEX. Method B recompiles
 the current sources before flashing. Do not disconnect/reconnect TRRS while USB is connected.
 Export any current VIA edits **before** flashing, since a new build can reset its EEPROM map;
 check and export a fresh dated VIA snapshot after flashing. Do not treat this image as a new

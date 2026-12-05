@@ -87,6 +87,9 @@ def main(out):
                     f = f_big
                 else:
                     f = f_key
+                if "\n" not in label:  # baseline-true placement, so _ sits low and ' sits high
+                    d.text((x + KW / 2, ky + KH / 2), label, font=f, fill=colour, anchor="mm")
+                    continue
                 box = d.multiline_textbbox((0, 0), label, font=f, align="center", spacing=2)
                 d.multiline_text((x + (KW - (box[2] - box[0])) / 2 - box[0], ky + (KH - (box[3] - box[1])) / 2 - box[1]),
                                  label, font=f, fill=colour, align="center", spacing=2)

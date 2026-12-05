@@ -43,4 +43,5 @@ No boot-time layout reset or broad settings erase is included.
 
 Regenerate bindings with `python scripts/generate-hpd-v2.py`; regeneration does
 not access a device. Review imagery is under
-`firmware-out/hpd-v2/review/proposal-v3/`, using dark mode by default.
+`firmware-out/hpd-v2/review/proposal-v3/`, using dark mode by default. The single all-layers
+picture is `firmware-out/hpd-v2/layers.png`.

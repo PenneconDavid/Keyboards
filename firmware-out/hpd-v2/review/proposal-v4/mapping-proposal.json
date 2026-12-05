@@ -1,0 +1,941 @@
+{
+  "status": "approved by David 2026-12-04 (\"This looks good\"); the two speed keys were added afterwards in answer to his question about pointer speed. This JSON is not a Vial import",
+  "date": "2026-12-04",
+  "based_on": "proposal-v3 (approved 2026-10-25)",
+  "changes": [
+    {
+      "layer": 3,
+      "row": 4,
+      "col": 0,
+      "was": "KC_C",
+      "now": "KC_BTN2",
+      "label": "Steer (hold: R-click)"
+    },
+    {
+      "layer": 3,
+      "row": 4,
+      "col": 5,
+      "was": "KC_LCTRL",
+      "now": "USER53",
+      "label": "Steer lock (tap on / off)"
+    },
+    {
+      "layer": 7,
+      "row": 1,
+      "col": 5,
+      "was": "KC_MPLY",
+      "now": "TO(3)",
+      "label": "GO > WoW (was Play)"
+    },
+    {
+      "layer": 7,
+      "row": 8,
+      "col": 5,
+      "was": "USER58",
+      "now": "KC_NO",
+      "label": "OFF (was Sniper)"
+    },
+    {
+      "layer": 7,
+      "row": 8,
+      "col": 1,
+      "was": "USER59",
+      "now": "KC_NO",
+      "label": "OFF (was Scroll)"
+    },
+    {
+      "layer": 7,
+      "row": 8,
+      "col": 0,
+      "was": "KC_CAPSLOCK",
+      "now": "USER59",
+      "label": "Scroll (while held)"
+    },
+    {
+      "layer": 7,
+      "row": 7,
+      "col": 5,
+      "was": "KC_INSERT",
+      "now": "KC_CAPSLOCK",
+      "label": "Caps Lock (was Insert)"
+    },
+    {
+      "layer": 7,
+      "row": 4,
+      "col": 1,
+      "was": "KC_TRNS",
+      "now": "USER54",
+      "label": "Reset (pointer)"
+    },
+    {
+      "layer": 7,
+      "row": 10,
+      "col": 0,
+      "was": "KC_TRNS",
+      "now": "USER55",
+      "label": "Ball slower (was Down)"
+    },
+    {
+      "layer": 7,
+      "row": 10,
+      "col": 5,
+      "was": "KC_TRNS",
+      "now": "USER56",
+      "label": "Ball faster (was Up)"
+    }
+  ],
+  "custom_keys": {
+    "USER53": "Steer lock: toggles the right mouse button held",
+    "USER54": "Reset pointer: release all mouse buttons, normal pointer mode",
+    "USER55": "Ball slower: trackball DPI down one 200 step, saved on the keyboard",
+    "USER56": "Ball faster: trackball DPI up one 200 step, saved on the keyboard",
+    "USER59": "Scroll: ball scrolls only while the key is physically held"
+  },
+  "firmware_behaviour": [
+    "pointer mode is not saved to flash on each press",
+    "Scroll drops back to normal when its key is not physically down",
+    "leaving the WoW layer or Reset pointer releases Steer lock"
+  ],
+  "layers": [
+    {
+      "index": 0,
+      "name": "EVERYDAY / TRACKBALL-FIRST",
+      "matrix": [
+        [
+          "KC_ESCAPE",
+          "KC_1",
+          "KC_2",
+          "KC_3",
+          "KC_4",
+          "KC_5",
+          -1
+        ],
+        [
+          "KC_TAB",
+          "KC_Q",
+          "KC_W",
+          "KC_E",
+          "KC_R",
+          "KC_T",
+          -1
+        ],
+        [
+          "KC_LSHIFT",
+          "KC_A",
+          "KC_S",
+          "KC_D",
+          "KC_F",
+          "KC_G",
+          -1
+        ],
+        [
+          "KC_LCTRL",
+          "KC_Z",
+          "KC_X",
+          "KC_C",
+          "KC_V",
+          "KC_B",
+          -1
+        ],
+        [
+          "MO(1)",
+          "KC_SPACE",
+          "MO(7)",
+          "MO(2)",
+          "KC_LGUI",
+          "KC_LALT",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_MUTE"
+        ],
+        [
+          "KC_BSPACE",
+          "KC_0",
+          "KC_9",
+          "KC_8",
+          "KC_7",
+          "KC_6",
+          -1
+        ],
+        [
+          "KC_BSLASH",
+          "KC_P",
+          "KC_O",
+          "KC_I",
+          "KC_U",
+          "KC_Y",
+          -1
+        ],
+        [
+          "KC_QUOTE",
+          "KC_SCOLON",
+          "KC_L",
+          "KC_K",
+          "KC_J",
+          "KC_H",
+          -1
+        ],
+        [
+          "KC_ENTER",
+          "KC_SLASH",
+          "KC_DOT",
+          "KC_COMMA",
+          "KC_M",
+          "KC_N",
+          -1
+        ],
+        [
+          "KC_DOWN",
+          "KC_LEFT",
+          "KC_BTN2",
+          "KC_BTN1",
+          "KC_RIGHT",
+          "KC_UP",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_NO"
+        ]
+      ],
+      "encoder": [
+        [
+          "KC_VOLD",
+          "KC_VOLU"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "name": "NUMBER + NAVIGATION",
+      "matrix": [
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          "KC_TAB",
+          "KC_HOME",
+          "KC_UP",
+          "KC_END",
+          "KC_PGUP",
+          "KC_INSERT",
+          -1
+        ],
+        [
+          "KC_LSHIFT",
+          "KC_LEFT",
+          "KC_DOWN",
+          "KC_RIGHT",
+          "KC_PGDOWN",
+          "KC_DELETE",
+          -1
+        ],
+        [
+          "KC_LCTRL",
+          "LCTL(KC_Z)",
+          "LCTL(KC_X)",
+          "LCTL(KC_C)",
+          "LCTL(KC_V)",
+          "KC_ENTER",
+          -1
+        ],
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_TRNS"
+        ],
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          "KC_PSLASH",
+          "KC_P9",
+          "KC_P8",
+          "KC_P7",
+          "KC_PASTERISK",
+          "KC_NO",
+          -1
+        ],
+        [
+          "KC_PMINS",
+          "KC_P6",
+          "KC_P5",
+          "KC_P4",
+          "KC_PPLUS",
+          "KC_NO",
+          -1
+        ],
+        [
+          "KC_PENT",
+          "KC_P3",
+          "KC_P2",
+          "KC_P1",
+          "KC_PDOT",
+          "KC_P0",
+          -1
+        ],
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_BTN2",
+          "KC_BTN1",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_TRNS"
+        ]
+      ],
+      "encoder": [
+        [
+          "KC_VOLD",
+          "KC_VOLU"
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "name": "SYMBOLS",
+      "matrix": [
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          "KC_TAB",
+          "KC_EXLM",
+          "KC_AT",
+          "KC_HASH",
+          "KC_DLR",
+          "KC_PERC",
+          -1
+        ],
+        [
+          "KC_LSHIFT",
+          "KC_BSLASH",
+          "KC_LPRN",
+          "KC_RPRN",
+          "KC_MINUS",
+          "KC_PLUS",
+          -1
+        ],
+        [
+          "KC_LCTRL",
+          "KC_GRAVE",
+          "KC_LBRACKET",
+          "KC_RBRACKET",
+          "KC_EQUAL",
+          "KC_UNDS",
+          -1
+        ],
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_TRNS"
+        ],
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          "KC_BSLASH",
+          "KC_RCBR",
+          "KC_LCBR",
+          "KC_RBRACKET",
+          "KC_LBRACKET",
+          "KC_CIRC",
+          -1
+        ],
+        [
+          "KC_QUOTE",
+          "KC_SCOLON",
+          "KC_RPRN",
+          "KC_LPRN",
+          "KC_AMPR",
+          "KC_ASTR",
+          -1
+        ],
+        [
+          "KC_PIPE",
+          "KC_TILD",
+          "KC_GT",
+          "KC_LT",
+          "KC_COLN",
+          "KC_SLASH",
+          -1
+        ],
+        [
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_TRNS"
+        ]
+      ],
+      "encoder": [
+        [
+          "KC_VOLD",
+          "KC_VOLU"
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "name": "GAME / WoW   (new)",
+      "matrix": [
+        [
+          "KC_ESCAPE",
+          "KC_1",
+          "KC_2",
+          "KC_3",
+          "KC_4",
+          "KC_5",
+          -1
+        ],
+        [
+          "KC_TAB",
+          "KC_Q",
+          "KC_W",
+          "KC_E",
+          "KC_R",
+          "KC_T",
+          -1
+        ],
+        [
+          "KC_LSHIFT",
+          "KC_A",
+          "KC_S",
+          "KC_D",
+          "KC_F",
+          "KC_G",
+          -1
+        ],
+        [
+          "KC_LCTRL",
+          "KC_Z",
+          "KC_X",
+          "KC_C",
+          "KC_V",
+          "KC_B",
+          -1
+        ],
+        [
+          "KC_BTN2",
+          "KC_SPACE",
+          "MO(7)",
+          "KC_M",
+          "KC_LALT",
+          "USER53",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_MUTE"
+        ],
+        [
+          "KC_BSPACE",
+          "KC_0",
+          "KC_9",
+          "KC_8",
+          "KC_7",
+          "KC_6",
+          -1
+        ],
+        [
+          "KC_BSLASH",
+          "KC_P",
+          "KC_O",
+          "KC_I",
+          "KC_U",
+          "KC_Y",
+          -1
+        ],
+        [
+          "KC_QUOTE",
+          "KC_SCOLON",
+          "KC_L",
+          "KC_K",
+          "KC_J",
+          "KC_H",
+          -1
+        ],
+        [
+          "KC_ENTER",
+          "KC_SLASH",
+          "KC_DOT",
+          "KC_COMMA",
+          "KC_M",
+          "KC_N",
+          -1
+        ],
+        [
+          "KC_DOWN",
+          "KC_LEFT",
+          "KC_BTN2",
+          "KC_BTN1",
+          "KC_RIGHT",
+          "KC_UP",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_NO"
+        ]
+      ],
+      "encoder": [
+        [
+          "KC_VOLD",
+          "KC_VOLU"
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "name": "FUNCTION + POINTER + MEDIA   (changed)",
+      "matrix": [
+        [
+          "KC_F1",
+          "KC_F2",
+          "KC_F3",
+          "KC_F4",
+          "KC_F5",
+          "KC_F6",
+          -1
+        ],
+        [
+          "KC_ESCAPE",
+          "KC_MPRV",
+          "TO(5)",
+          "TO(6)",
+          "KC_MNXT",
+          "TO(3)",
+          -1
+        ],
+        [
+          "KC_LSHIFT",
+          "LGUI(KC_LEFT)",
+          "LGUI(KC_DOWN)",
+          "LGUI(KC_UP)",
+          "LGUI(KC_RIGHT)",
+          "LGUI(KC_D)",
+          -1
+        ],
+        [
+          "KC_LCTRL",
+          "LCTL(KC_Z)",
+          "LCTL(KC_X)",
+          "LCTL(KC_C)",
+          "LCTL(KC_V)",
+          "TO(0)",
+          -1
+        ],
+        [
+          "KC_TRNS",
+          "USER54",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_MPLY"
+        ],
+        [
+          "KC_F12",
+          "KC_F11",
+          "KC_F10",
+          "KC_F9",
+          "KC_F8",
+          "KC_F7",
+          -1
+        ],
+        [
+          "KC_DELETE",
+          "KC_PGUP",
+          "KC_END",
+          "KC_UP",
+          "KC_HOME",
+          "KC_CAPSLOCK",
+          -1
+        ],
+        [
+          "USER59",
+          "KC_NO",
+          "KC_BTN3",
+          "KC_BTN2",
+          "KC_BTN1",
+          "KC_NO",
+          -1
+        ],
+        [
+          "KC_ENTER",
+          "KC_PGDOWN",
+          "KC_RIGHT",
+          "KC_DOWN",
+          "KC_LEFT",
+          "KC_NUMLOCK",
+          -1
+        ],
+        [
+          "USER55",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "KC_TRNS",
+          "USER56",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_TRNS"
+        ]
+      ],
+      "encoder": [
+        [
+          "KC_VOLD",
+          "KC_VOLU"
+        ]
+      ]
+    },
+    {
+      "index": 5,
+      "name": "GAME / WASD",
+      "matrix": [
+        [
+          "KC_ESCAPE",
+          "KC_1",
+          "KC_2",
+          "KC_3",
+          "KC_4",
+          "KC_5",
+          -1
+        ],
+        [
+          "KC_TAB",
+          "KC_Q",
+          "KC_W",
+          "KC_E",
+          "KC_R",
+          "KC_T",
+          -1
+        ],
+        [
+          "KC_LSHIFT",
+          "KC_A",
+          "KC_S",
+          "KC_D",
+          "KC_F",
+          "KC_G",
+          -1
+        ],
+        [
+          "KC_LCTRL",
+          "KC_Z",
+          "KC_X",
+          "KC_C",
+          "KC_V",
+          "KC_B",
+          -1
+        ],
+        [
+          "KC_C",
+          "KC_SPACE",
+          "MO(7)",
+          "KC_M",
+          "KC_LALT",
+          "KC_LCTRL",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_MUTE"
+        ],
+        [
+          "KC_BSPACE",
+          "KC_0",
+          "KC_9",
+          "KC_8",
+          "KC_7",
+          "KC_6",
+          -1
+        ],
+        [
+          "KC_BSLASH",
+          "KC_P",
+          "KC_O",
+          "KC_I",
+          "KC_U",
+          "KC_Y",
+          -1
+        ],
+        [
+          "KC_QUOTE",
+          "KC_SCOLON",
+          "KC_L",
+          "KC_K",
+          "KC_J",
+          "KC_H",
+          -1
+        ],
+        [
+          "KC_ENTER",
+          "KC_SLASH",
+          "KC_DOT",
+          "KC_COMMA",
+          "KC_M",
+          "KC_N",
+          -1
+        ],
+        [
+          "KC_DOWN",
+          "KC_LEFT",
+          "KC_BTN2",
+          "KC_BTN1",
+          "KC_RIGHT",
+          "KC_UP",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_NO"
+        ]
+      ],
+      "encoder": [
+        [
+          "KC_VOLD",
+          "KC_VOLU"
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "name": "GAME / ESDF",
+      "matrix": [
+        [
+          "KC_ESCAPE",
+          "KC_1",
+          "KC_2",
+          "KC_3",
+          "KC_4",
+          "KC_5",
+          -1
+        ],
+        [
+          "KC_TAB",
+          "KC_ESCAPE",
+          "KC_Q",
+          "KC_W",
+          "KC_E",
+          "KC_R",
+          -1
+        ],
+        [
+          "KC_LSHIFT",
+          "KC_LSHIFT",
+          "KC_A",
+          "KC_S",
+          "KC_D",
+          "KC_F",
+          -1
+        ],
+        [
+          "KC_M",
+          "KC_LCTRL",
+          "KC_Z",
+          "KC_X",
+          "KC_C",
+          "KC_V",
+          -1
+        ],
+        [
+          "KC_G",
+          "KC_SPACE",
+          "MO(7)",
+          "KC_T",
+          "KC_LALT",
+          "KC_B",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_MUTE"
+        ],
+        [
+          "KC_BSPACE",
+          "KC_0",
+          "KC_9",
+          "KC_8",
+          "KC_7",
+          "KC_6",
+          -1
+        ],
+        [
+          "KC_BSLASH",
+          "KC_P",
+          "KC_O",
+          "KC_I",
+          "KC_U",
+          "KC_Y",
+          -1
+        ],
+        [
+          "KC_QUOTE",
+          "KC_SCOLON",
+          "KC_L",
+          "KC_K",
+          "KC_J",
+          "KC_H",
+          -1
+        ],
+        [
+          "KC_ENTER",
+          "KC_SLASH",
+          "KC_DOT",
+          "KC_COMMA",
+          "KC_M",
+          "KC_N",
+          -1
+        ],
+        [
+          "KC_DOWN",
+          "KC_LEFT",
+          "KC_BTN2",
+          "KC_BTN1",
+          "KC_RIGHT",
+          "KC_UP",
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          "KC_NO"
+        ]
+      ],
+      "encoder": [
+        [
+          "KC_VOLD",
+          "KC_VOLU"
+        ]
+      ]
+    }
+  ]
+}

@@ -2,13 +2,15 @@
  * keebv2: wired Keebmaker Corne (crkbd rev1, Pro Micro / ATmega32U4, two 128x32 OLEDs).
  *
  * Mirrors the wireless Eyelash Corne ZMK keymap v4.1 (ZmkConfig main, config/eyelash_corne.keymap,
- * signed off and hardware-tested 2026-10-17). The wired board has no encoder and no 5-way stick,
+ * signed off and hardware-tested 2026-10-17) plus its 2026-10-19 to 10-21 changes, ported here on
+ * 2026-12-04: Base right inner thumb = Space; Symbols corners ~ (top-left), Del (top-right),
+ * Ctrl (bottom-left); ^ and & on the Symbols C and V keys. The wired board has no encoder and no 5-way stick,
  * so the 48 ZMK positions map onto 42 keys: the six stick/encoder bindings (volume knob, mute,
  * arrows + Enter on Base, mouse movement + left click elsewhere) have no home here and are dropped.
  * Everything else is 1:1.
  *
  * Layers
- *   0 _BASE       QWERTY. Thumbs: GUI | Fn/Bksp | Symbols/Space || Del | Enter | RAlt
+ *   0 _BASE       QWERTY. Thumbs: GUI | Fn/Bksp | Symbols/Space || Space | Enter | RAlt
  *   1 _SYM        hold Space. Symbols left, numpad right, Tab / Enter / Shift+Tab on the right thumbs.
  *   2 _GAME_WASD  gaming left half (Tab on T, M on R, thumbs R H Space) with Alt on the G key;
  *                 right half = slots 1-0, Esc, exit, Enter.
@@ -68,13 +70,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSPC,
         SFT_CAP, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
         KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                      KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_TAB,
-                                   KC_LGUI, LT(_FN, KC_BSPC), LT(_SYM, KC_SPC),    KC_DEL,  KC_ENT,  KC_RALT
+                                   KC_LGUI, LT(_FN, KC_BSPC), LT(_SYM, KC_SPC),    KC_SPC,  KC_ENT,  KC_RALT
     ),
 
     [_SYM] = LAYOUT_split_3x6_3(
-        KC_ESC,  KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC,                   KC_7,    KC_8,    KC_9,    KC_SLSH, KC_ASTR, KC_BSPC,
+        KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC,                   KC_7,    KC_8,    KC_9,    KC_SLSH, KC_ASTR, KC_DEL,
         KC_GRV,  KC_LBRC, KC_RBRC, KC_LPRN, KC_RPRN, KC_BSLS,                   KC_4,    KC_5,    KC_6,    KC_MINS, KC_PLUS, KC_EQL,
-        KC_TILD, KC_LCBR, KC_RCBR, KC_NO,   KC_NO,   KC_PIPE,                   KC_1,    KC_2,    KC_3,    KC_0,    KC_DOT,  KC_UNDS,
+        KC_LCTL, KC_LCBR, KC_RCBR, KC_CIRC, KC_AMPR, KC_PIPE,                   KC_1,    KC_2,    KC_3,    KC_0,    KC_DOT,  KC_UNDS,
                                             KC_TRNS, KC_TRNS, KC_TRNS,          KC_TAB,  KC_ENT,  S(KC_TAB)
     ),
 

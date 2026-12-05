@@ -13,7 +13,7 @@ orientation was confirmed by the user on 2026-10-18 ("this looks good now").
 
 | Item | Where |
 |---|---|
-| The firmware | **`firmware-out\crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex`** — use this same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. The older `firmware-out/crkbd_rev1_keebv2_v4-1.hex` is retained and has the previous experimental graphics. |
+| The firmware | **`firmware-out\wired-corne\crkbd_rev1_keebv2_v4-2_2026-12-04.hex`** (added 2026-12-04: the keymap caught up with the wireless Corne, same OLED code; not yet tried on hardware). The build this guide was written for, and what is on the board until v4-2 is flashed, is `firmware-out\wired-corne\crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` — use the same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. The older `firmware-out/wired-corne/previous/crkbd_rev1_keebv2_v4-1.hex` is retained and has the previous experimental graphics. |
 | Rollback firmware | `known-good\wired-corne\crkbd_rev1_dave_via.hex` (the old 4-layer VIA build) |
 | QMK Toolbox | https://github.com/qmk/qmk_toolbox/releases → `qmk_toolbox_install.exe` (installer) or `qmk_toolbox.exe` (portable) |
 | A data USB cable | charge-only cables are the number-one "it does not show up" cause |

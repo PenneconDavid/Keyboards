@@ -1,7 +1,7 @@
 # Wired Corne OLED review previews
 
 Review artifacts only. No keymap, firmware configuration, or connected board was changed.
-The six panels correspond to A-F in `../../firmware-out/OLED-GRAPHICS-OPTIONS.md`.
+The six panels correspond to A-F in `../../firmware-out/wired-corne/OLED-GRAPHICS-OPTIONS.md`.
 
 ## Selected implementation
 

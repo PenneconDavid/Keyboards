@@ -3,6 +3,7 @@
 ## QMK — wired Corne (crkbd / keebv2)
 
 - **Board:** Keebmaker Corne 42-key, ATmega32U4 Pro Micro (Caterina). Build target `crkbd` = `crkbd/rev1`. Not `rev4_1`.
+- **Current firmware and layer picture:** `firmware-out/wired-corne/` (README, approved hex, `layers.png`, flash guide)
 - **Userspace keymap:** `keyboards/crkbd/keymaps/keebv2/`
 - **Build tree:** `$env:USERPROFILE\qmk_firmware` (override with `scripts/flash-keebv2.ps1 -QmkPath`)
 - **Compile:** `qmk compile -kb crkbd -km keebv2` (flash script copies the userspace keymap first). Output: `~\qmk_firmware\crkbd_rev1_keebv2.hex`, one file for both halves.
@@ -13,24 +14,23 @@
 
 ## ZMK — wireless boards (other repo)
 
-`C:\Users\dseib\Documents\Projects\ZmkConfig`
+`C:\Users\dseib\Documents\Projects\Hardware\ZmkConfig`
 
-- **Layout source of truth:** `config/eyelash_corne.keymap` on `main` (v4.1, 2026-10-17); the wired keebv2 mirrors it.
+- **Layout source of truth:** `config/eyelash_corne.keymap` on `main`; the wired keebv2 source mirrors it in full since 2026-12-04 (build `firmware-out/wired-corne/crkbd_rev1_keebv2_v4-2_2026-12-04.hex`, not flashed yet; the board still runs the 2026-10-18 build, five keys behind).
+- **Current firmware and layer picture:** `ZmkConfig/firmware-out/latest/` and `ZmkConfig/docs/eyelash-corne-layers.png` (see `ZmkConfig/README.md`)
 - **CI:** GitHub Actions `firmware.zip` UF2s
 - **Flash:** UF2 mass-storage (nice!nano / XIAO `XIAO-SENSE`)
 - **Eyelash rollback:** `ZmkConfig/known-good/eyelash-corne/` (nice!view vs OLED packs)
 - **Sofle rollback:** `known-good/sofle-dongle/` in this repo
 
-## Vial — Cheapino
-
-- **Binary:** `known-good/cheapino/cheapino_vial.uf2`
-
 ## QMK/Vial — HPD v2 PC/TV v3 (encoder left / trackball right)
 
+- **Status and layer picture:** `firmware-out/hpd-v2/README.md` and `firmware-out/hpd-v2/layers.png`.
 - **Approved mapping:** 2026-10-25; dark diagrams in `firmware-out/hpd-v2/review/proposal-v3/`.
 - **Target:** `ergohaven/hpd/rev2`, keymap `pc_tv_v3`, RP2040 UF2. The 2026-10-25 build is flashed on the keyboard and under hardware test (David, 2026-11-11); observed VID/PID and a live-layout export are not recorded yet.
 - **Canonical source:** `keyboards/ergohaven/hpd/keymaps/pc_tv_v3/`.
 - **Build only:** `scripts/build-hpd-v2.ps1`; isolated pinned Ergohaven checkout under `.build/hpd-v2/vial-qmk/`.
 - **Outputs/status:** `firmware-out/hpd-v2/pc-tv-v3/`; follow its README and manifest. The UF2 there is the 2026-11-11 build (default trackball DPI 1600), not yet flashed; the flashed build is `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2`.
-- **Trackball speed:** Vial > Layouts > Trackball settings > DPI (stored on the keyboard, not in the `.vil`).
+- **Next build (2026-12-04, not flashed):** keymap `pc_tv_v4`, `scripts/build-hpd-v4.ps1`, outputs and steps in `firmware-out/hpd-v2/pc-tv-v4/` (WoW layer, Scroll only while its key is down, Reset pointer, speed keys).
+- **Trackball speed:** Vial > Layouts > Trackball settings > DPI (stored on the keyboard, not in the `.vil`). `pc_tv_v4` adds FN + thumb Down / Up.
 - **Expected device family:** HPD v2 enc/ball, VID E126 / PID 0051; verify on device before applying. Cheapino and Corne firmware are unrelated.

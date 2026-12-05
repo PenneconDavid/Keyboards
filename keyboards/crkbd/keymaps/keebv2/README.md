@@ -7,7 +7,8 @@ per-key RGB + underglow (RGB Matrix), TRRS, `MASTER_LEFT`, one `.hex` for both h
 It mirrors the wireless Eyelash Corne ZMK keymap **v4.1** (`ZmkConfig` main,
 `config/eyelash_corne.keymap`; documented in `ZmkConfig/docs/layout-proposal-2026-10.md` and the
 cheat sheet in `docs/eyelash-prospector-bringup.md` section 11; renders in
-`docs/layout-proposal/final_*.svg`). Keep the two in step: change the ZMK file first, then this one.
+`docs/layout-proposal/final_*.svg`), including the wireless changes of 2026-10-19 to 10-21, which
+were ported here on 2026-12-04. Keep the two in step: change the ZMK file first, then this one.
 
 ## Build and flash
 
@@ -31,8 +32,8 @@ Thumbs are written outer -> inner on the left and inner -> outer on the right.
 
 | # | Layer | Reach | Keys |
 |---|---|---|---|
-| 0 | `_BASE` | default | QWERTY. Home-row pinky is `TD(0)`: tap Shift, double-tap Caps Lock. Thumbs: GUI, **Backspace (hold = Fn)**, **Space (hold = Symbols)** / Delete, Enter, RAlt |
-| 1 | `_SYM` | hold Space | Left `! @ # $ %`, `` ` [ ] ( ) \ ``, `~ { } - - \|`. Right numpad `7 8 9 / *`, `4 5 6 - + =`, `1 2 3 0 . _`. Right thumbs Tab, Enter, Shift+Tab |
+| 0 | `_BASE` | default | QWERTY. Home-row pinky is `TD(0)`: tap Shift, double-tap Caps Lock. Thumbs: GUI, **Backspace (hold = Fn)**, **Space (hold = Symbols)** / Space, Enter, RAlt |
+| 1 | `_SYM` | hold Space | Left `~ ! @ # $ %`, `` ` [ ] ( ) \ ``, `Ctrl { } ^ & \|`. Right numpad `7 8 9 / * Del`, `4 5 6 - + =`, `1 2 3 0 . _`. Right thumbs Tab, Enter, Shift+Tab |
 | 2 | `_GAME_WASD` | Fn + `WASD` | `Esc Q W E M Tab` / `Shift A S D F Alt` / `Ctrl Z X C V B`; thumbs R, H, Space. Right half: `1 2 3 4 5 Esc` / `6 7 8 9 0 -` / inert; thumbs `TO(0)`, Enter, inert |
 | 3 | `_FN` | hold Backspace | F1-F12; `Home PgDn PgUp End PrtSc Bksp`; `Left Down Up Right Del Caps`; bottom left `RM_TOGG RM_NEXT - Mute Vol- Vol+` (RGB Matrix toggle / next effect); bottom right `Ins Alt+= ARC WASD ESDF ARC-E`; right thumbs Tab, (Enter), Shift+Tab |
 | 4 | `_ARC` | Fn + `ARC` | Overlay on 2: one key, `G` back on the G key. Result is the original gaming layer key for key |
@@ -111,4 +112,4 @@ orientation looks good on 2026-10-18.
 
 - Corrected Luna orientation and build approved by the user on 2026-10-18.
 - Host checks and compilation cannot establish real OLED appearance or serial timing. Run the
-  hardware checklist in `firmware-out/FLASH-WIRED-CORNE.md` after flashing both halves.
+  hardware checklist in `firmware-out/wired-corne/FLASH-WIRED-CORNE.md` after flashing both halves.

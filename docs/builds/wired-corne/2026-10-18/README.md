@@ -1,6 +1,6 @@
 # Wired Corne build records
 
-The latest approved flashable HEX lives in `firmware-out/` at the repository root.
+The latest approved flashable HEX lives in `firmware-out/wired-corne/` (moved there from `firmware-out/` on 2026-12-04, bytes unchanged; the JSON records in this folder keep the old path).
 `approved-firmware.json` records the user's 2026-10-18 approval and its SHA-256.
 Older HEX candidates are retained under `archive/firmware/wired-corne/2026-10-18/`.
 

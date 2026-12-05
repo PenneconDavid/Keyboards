@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "target": "ergohaven/hpd/rev2:pc_tv_v4",
+  "upstream_revision": "98bf33054c73619b590505853d8d8f3e0557f41e",
+  "keymap_entries_matched": 1344,
+  "keymap_entries_changed_from_v3": 70,
+  "encoder_entries_matched": 32,
+  "expected_table": "v3 independently decoded numbers plus the approved v4 changes by matrix address",
+  "user_hooks_present": [
+    "keyboard_post_init_user",
+    "process_record_user",
+    "housekeeping_task_user"
+  ],
+  "uf2_family": "RP2040",
+  "uf2_family_id": "0xe48bff56",
+  "uf2_blocks": 344,
+  "uf2_file_bytes": 176128,
+  "flash_start": "0x10000000",
+  "flash_end_exclusive": "0x10015800",
+  "reserved_storage_start": "0x101fc000",
+  "elf_flash_bytes_compared": 87892,
+  "uf2_sha256": "95a263805c3e5ef689ae6a972dd55ad78a0c01e68261c2965499f147b4794d7b",
+  "vial_sha256": "f56213d55910c711296f4340e54968dd3aed7cad51caa2edd980da91fe2b0c31",
+  "elf_sha256": "fba6ff4e3cdc64678e85c511a4c8384ff284e26d6b619845b16817cd0990e6ad",
+  "compiler_warnings": 0,
+  "hardware_tested": false,
+  "flashed": false
+}
