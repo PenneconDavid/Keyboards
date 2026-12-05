@@ -7,16 +7,16 @@ same day in answer to his question about pointer speed.
 
 | What | State |
 |---|---|
-| `hpd_v2_pc_tv_v4.uf2` (sha256 `95a263805c3e5ef6…`) | Built and statically verified. **Not flashed, not tried on hardware.** The keyboard still runs the 2026-10-25 `pc_tv_v3` build |
+| `hpd_v2_pc_tv_v4.uf2` (sha256 `95a263805c3e5ef6…`) | Built and statically verified, then **flashed by David on 2026-12-04** ("Ok flash looks good"). Which of the checks in step 4 below he ran, and whether the stuck Scroll is gone, are not reported yet |
 | `hpd_v2_pc_tv_v4.vil` | The matching 16-layer Vial layout |
-| `layers.png` | All seven layers in use (yellow outline = changed from v3). Redraw: `python ..\render_layers.py v4` |
+| `../layers.png` | All seven layers in use (yellow outline = changed from v3). Redraw: `python ..\render_layers.py` |
 
 Build result: zero compiler warnings; all 1,344 compiled key entries and 32 knob entries match the
 approved mapping (the v3 numbers decoded independently on 2026-10-25, plus the v4 changes by
 matrix address); UF2 structure, RP2040 family, flash bounds and ELF contents pass. Details:
 `source-manifest.json` and `docs/builds/hpd-v2/2026-12-04/`.
 
-![Layers](layers.png)
+![Layers](../layers.png)
 
 ## Why this build exists
 
@@ -26,6 +26,11 @@ trackball's Scroll mode staying on. In v3, Scroll is FN + `;` and Sniper is FN +
 the FN click keys, so they are easy to touch by accident. Reading the v3 code did not show how
 Scroll stays on after the key is released, so **the cause is not established**. v4 does not rely
 on knowing it: the mode is recomputed from the physical switch on every pass of the main loop.
+
+Added 2026-12-04, after the flash: the layout David saved from the keyboard just before
+flashing was Ergohaven's stock layout, not v3, so the paragraph above most likely describes a
+firmware that was not on the board. The likelier cause is the stock automatic mouse layer; see
+"What the saved layout shows" in `../README.md`. v4 turns that layer off.
 
 ## What changed from v3
 
@@ -50,11 +55,27 @@ The speed keys skip 400 DPI, because 400 is the vendor default that the firmware
 
 ## Putting it on the keyboard
 
-Nothing here flashes anything. When you choose to:
+These are the steps David was given on 2026-12-04 (kept for the next flash or a rollback):
 
 1. In Vial, save the current layout first (**File > Save current layout**) into
-   `firmware-out/hpd-v2/` with the date in the name. No export of the live layout exists yet.
-2. Flash `hpd_v2_pc_tv_v4.uf2` to **both halves**, the same way as the 2026-10-25 build.
+   `firmware-out/hpd-v2/` with the date in the name. (Done 2026-12-04:
+   `known-good/hpd-v2/12.4.26VialHDPv2layout.vil`.)
+2. Flash `hpd_v2_pc_tv_v4.uf2` to **both halves**. Vial (the app or vial.rocks) cannot do this:
+   it only loads `.vil` layouts. The UF2 is copied in File Explorer, one half at a time:
+   1. Plug the USB cable into the half you are flashing (the cable between the halves can stay
+      out).
+   2. Put that half into flashing mode with a key (Bootmagic, read from the firmware source on
+      2026-12-04; David flashed successfully after being given this method, having said he
+      could not reach the Reset button): unplug it, hold the **outer key of the top
+      (number) row** of that half (far-left key on the left half, far-right key on the right
+      half), plug the USB cable in while holding, then let go. A drive named `RPI-RP2` appears
+      in File Explorer. This also clears that half's saved settings: the Vial layout goes back
+      to the firmware's own (for v4 that is the v4 layout) and the trackball settings to their
+      defaults. The other way is the Reset button (double-tap) or BOOT button (hold while
+      plugging in) on the board, if you can reach one.
+   3. Copy `hpd_v2_pc_tv_v4.uf2` onto that drive. The drive disappears by itself when the copy
+      finishes; that is the half restarting with the new firmware.
+   4. Do the same for the other half, then reconnect the halves and plug in as usual.
 3. Vial layouts normally survive a flash, so load `hpd_v2_pc_tv_v4.vil` in Vial to get the new key
    positions (loading writes immediately). Until then the old positions apply, but Scroll is
    already hold-only and self-correcting and Sniper is already ignored.

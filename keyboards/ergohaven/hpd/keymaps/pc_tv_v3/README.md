@@ -35,6 +35,8 @@ with `DEFAULT_DPI` in `scripts/generate-hpd-v2.py`.
 
 Status: the 2026-10-25 build (no DPI default) is flashed on the keyboard and under
 hardware test as of 2026-11-11 (reported by David). The 2026-11-11 build is not flashed.
+Update 2026-12-04: `pc_tv_v4` was flashed and replaces this keymap on the keyboard; this one is
+the rollback. See `firmware-out/hpd-v2/README.md`.
 
 Dynamic Vial EEPROM mappings survive a firmware flash. The new compiled defaults
 alone therefore do not establish that the running keyboard has this mapping.

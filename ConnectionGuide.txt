@@ -27,10 +27,11 @@
 
 - **Status and layer picture:** `firmware-out/hpd-v2/README.md` and `firmware-out/hpd-v2/layers.png`.
 - **Approved mapping:** 2026-10-25; dark diagrams in `firmware-out/hpd-v2/review/proposal-v3/`.
-- **Target:** `ergohaven/hpd/rev2`, keymap `pc_tv_v3`, RP2040 UF2. The 2026-10-25 build is flashed on the keyboard and under hardware test (David, 2026-11-11); observed VID/PID and a live-layout export are not recorded yet.
-- **Canonical source:** `keyboards/ergohaven/hpd/keymaps/pc_tv_v3/`.
-- **Build only:** `scripts/build-hpd-v2.ps1`; isolated pinned Ergohaven checkout under `.build/hpd-v2/vial-qmk/`.
-- **Outputs/status:** `firmware-out/hpd-v2/pc-tv-v3/`; follow its README and manifest. The UF2 there is the 2026-11-11 build (default trackball DPI 1600), not yet flashed; the flashed build is `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2`.
-- **Next build (2026-12-04, not flashed):** keymap `pc_tv_v4`, `scripts/build-hpd-v4.ps1`, outputs and steps in `firmware-out/hpd-v2/pc-tv-v4/` (WoW layer, Scroll only while its key is down, Reset pointer, speed keys).
-- **Trackball speed:** Vial > Layouts > Trackball settings > DPI (stored on the keyboard, not in the `.vil`). `pc_tv_v4` adds FN + thumb Down / Up.
+- **Target:** `ergohaven/hpd/rev2`, keymap `pc_tv_v4`, RP2040 UF2, flashed by David on 2026-12-04 (`firmware-out/hpd-v2/pc-tv-v4/`; build with `scripts/build-hpd-v4.ps1`). Observed VID/PID is not recorded yet.
+- **Flashing:** Vial cannot flash. Per half: hold the outer key of the top row while plugging USB into that half, then copy the UF2 onto the `RPI-RP2` drive. This clears that half's saved Vial layout and trackball settings.
+- **Before 2026-12-04:** the layout saved from the keyboard that day (`known-good/hpd-v2/12.4.26VialHDPv2layout.vil`) is Ergohaven's stock layout, so the board was most likely still on stock firmware, not the `pc_tv_v3` build recorded on 2026-11-11. Details in `firmware-out/hpd-v2/README.md`.
+- **Canonical source:** `keyboards/ergohaven/hpd/keymaps/pc_tv_v4/` (generated; `pc_tv_v3/` is the rollback keymap).
+- **Build only (v3):** `scripts/build-hpd-v2.ps1`; isolated pinned Ergohaven checkout under `.build/hpd-v2/vial-qmk/`.
+- **Rollback:** `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2` with `firmware-out/hpd-v2/pc-tv-v3/hpd_v2_pc_tv_v3.vil`. The UF2 in `pc-tv-v3/` is the 2026-11-11 build (default trackball DPI 1600), never flashed.
+- **Trackball speed:** Vial > Layouts > Trackball settings > DPI (stored on the keyboard, not in the `.vil`). Keys: FN + thumb Down / Up.
 - **Expected device family:** HPD v2 enc/ball, VID E126 / PID 0051; verify on device before applying. Cheapino and Corne firmware are unrelated.

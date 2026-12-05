@@ -13,7 +13,7 @@ firmware file to flash, and `layers.png` (every layer in one dark picture).
 |---|---|---|---|
 | **Wireless Eyelash Corne** (ZMK, Prospector dongle; daily board) | `ZmkConfig\firmware-out\latest\` (see `ZmkConfig\README.md`) | `prospector_eyelash_corne_dongle.uf2`, `eyelash_corne_left.uf2`, `eyelash_corne_right.uf2`; flashed 2026-11-20 | `ZmkConfig\docs\eyelash-corne-layers.png` |
 | **Wired Corne** (Keebmaker 42-key, QMK/VIA; travel board) | [`firmware-out/wired-corne/`](firmware-out/wired-corne/README.md) | `crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex`, same file on both halves; approved 2026-10-18. Built and waiting to be flashed: `crkbd_rev1_keebv2_v4-2_2026-12-04.hex` (keymap caught up with the wireless Corne; the picture shows this one) | [`layers.png`](firmware-out/wired-corne/layers.png) |
-| **Ergohaven HPD v2** (Vial-QMK; knob left, trackball right) | [`firmware-out/hpd-v2/`](firmware-out/hpd-v2/README.md) | `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2` (last record 2026-11-11). A newer build with a 1600 DPI default is in the home folder, not recorded as flashed. Built and waiting to be flashed: `firmware-out/hpd-v2/pc-tv-v4/hpd_v2_pc_tv_v4.uf2` (WoW layer, pointer keys that cannot stick; its own picture is `pc-tv-v4/layers.png`) | [`layers.png`](firmware-out/hpd-v2/layers.png) |
+| **Ergohaven HPD v2** (Vial-QMK; knob left, trackball right) | [`firmware-out/hpd-v2/`](firmware-out/hpd-v2/README.md) | `firmware-out/hpd-v2/pc-tv-v4/hpd_v2_pc_tv_v4.uf2` (keymap `pc_tv_v4`: WoW layer, pointer keys that cannot stick), flashed by David 2026-12-04. Rollback: `known-good/hpd-v2/hpd_v2_pc_tv_v3_2026-10-25.uf2` | [`layers.png`](firmware-out/hpd-v2/layers.png) |
 | **DreaM117er Explorer Keyboard Blank** (Vial-QMK; knob left, trackpad right) | [`firmware-out/explorer-blank/`](firmware-out/explorer-blank/README.md) | `explorer_6layer_trackpad-keys_389bacfa.uf2` on both halves; flashed 2026-12-04. The layout is written afterwards by `explorer_keymap.py apply` | [`layers.png`](firmware-out/explorer-blank/layers.png) |
 
 Not David's boards, kept for reference:
@@ -30,7 +30,7 @@ Not David's boards, kept for reference:
 |---|---|
 | `firmware-out/<keyboard>/` | The keyboard's home folder: status README, firmware to flash, `layers.png`, and the tools and notes for that board |
 | `keyboards/<board>/keymaps/<name>/` | Keymap source (QMK userspace path): `crkbd/keymaps/keebv2`, `ergohaven/hpd/keymaps/pc_tv_v3`, `explorerkb/blank/keymaps/dave` |
-| `known-good/` | Recovery binaries only (see its README). The HPD build that is on the keyboard is here too |
+| `known-good/` | Recovery binaries only (see its README), including the HPD rollback build and the layout saved from the HPD before the 2026-12-04 flash |
 | `layouts/via/` | VIA exports from the wired Corne. Save a dated file after every flash or live edit |
 | `scripts/` | Build, flash and verify scripts (wired Corne, HPD) |
 | `docs/` | Build evidence (`docs/builds/`), the OLED work and its previews |

@@ -2,6 +2,12 @@
 
 Mapping approved 2026-10-25.
 
+> **2026-12-04:** `pc_tv_v4` was flashed and replaces this keymap on the keyboard (see
+> `../README.md`). This page is kept for rollback; `layers.png` here is the v3 picture. Where the
+> text below says a build is "on the board", read it as the 2026-11-11 record. The layout saved
+> from the keyboard on 2026-12-04 puts that record in doubt ("What the saved layout shows" in
+> `../README.md`).
+
 ## Status (2026-11-11)
 
 | Build | UF2 sha256 | Where | State |

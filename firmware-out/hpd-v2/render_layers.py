@@ -1,13 +1,13 @@
 """Assemble the all-layers picture (dark background, every used layer in one image) for the HPD v2.
 
-    python render_layers.py          -> layers.png             pc_tv_v3, the firmware on the keyboard
-    python render_layers.py v4       -> pc-tv-v4/layers.png    pc_tv_v4, built 2026-12-04
+    python render_layers.py          -> layers.png             pc_tv_v4, on the keyboard since 2026-12-04
+    python render_layers.py v3       -> pc-tv-v3/layers.png    pc_tv_v3, the rollback keymap
 
 It does not redraw anything: it pastes the approved per-layer sheets from review/proposal-v3/
 (drawn by review/propose_v3.py) and, for v4, the two sheets that changed from
 review/proposal-v4/ (review/propose_v4.py). The v3 sheets' footer line, which still said
 "not hardware-tested or flashed", is replaced. Unused layers are left out. Live edits made in
-Vial are not shown. When v4 is flashed, make it the default here so layers.png shows it.
+Vial are not shown. The default is whichever keymap README.md says is on the keyboard.
 """
 import os
 import sys
@@ -21,19 +21,19 @@ W, H, HEAD = 1700, 880, 120
 BG, INK, MUTED = "#111820", "#edf2f7", "#afbdca"
 VARIANTS = {
     "v3": {
-        "out": os.path.join(HERE, "layers.png"),
+        "out": os.path.join(HERE, "pc-tv-v3", "layers.png"),
         # everyday, number/nav, symbols, function, game WASD, game ESDF
         "sheets": [(0, V3), (1, V3), (2, V3), (7, V3), (5, V3), (6, V3)],
         "title": "Ergohaven HPD v2 (knob left, trackball right) · keymap pc_tv_v3, 6 layers in use",
-        "sub": "Firmware: hpd_v2_pc_tv_v3 (see README.md beside this picture for which build is on the board)",
+        "sub": "Firmware: hpd_v2_pc_tv_v3, the rollback keymap (see ../README.md for what is on the board)",
         "footer": "pc_tv_v3 mapping, approved 2026-10-25  ·  knob = volume on every layer  ·  small r,c = Vial matrix address",
     },
     "v4": {
-        "out": os.path.join(HERE, "pc-tv-v4", "layers.png"),
+        "out": os.path.join(HERE, "layers.png"),
         # everyday, function, number/nav, symbols, game WoW, game WASD, game ESDF
         "sheets": [(0, V3), (7, V4), (1, V3), (2, V3), (3, V4), (5, V3), (6, V3)],
         "title": "Ergohaven HPD v2 (knob left, trackball right) · keymap pc_tv_v4, 7 layers in use",
-        "sub": "Firmware: hpd_v2_pc_tv_v4.uf2, built 2026-12-04 (see ../README.md for whether it is on the board). Yellow outline = changed from v3",
+        "sub": "Firmware: pc-tv-v4/hpd_v2_pc_tv_v4.uf2, built 2026-12-04 (see README.md beside this picture). Yellow outline = changed from v3",
         "footer": "unchanged from pc_tv_v3 (approved 2026-10-25)  ·  knob = volume on every layer  ·  small r,c = Vial matrix address",
     },
 }
@@ -65,5 +65,5 @@ def main(variant, out=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    variant = args.pop(0) if args and args[0] in VARIANTS else "v3"
+    variant = args.pop(0) if args and args[0] in VARIANTS else "v4"
     main(variant, args[0] if args else None)
