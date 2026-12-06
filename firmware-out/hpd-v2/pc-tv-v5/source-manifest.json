@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-04",
+  "status": "compiled and statically verified; not flashed, not tried on hardware (the board runs pc_tv_v4, flashed 2026-12-04)",
+  "target": "ergohaven/hpd/rev2",
+  "keymap": "pc_tv_v5",
+  "upstream_revision": "98bf33054c73619b590505853d8d8f3e0557f41e",
+  "approved_proposal_sha256": "aede68df3367916e0d8f4d7aa68d1d7661d40ac4202386b407f221217fd5c2da",
+  "vial_uid": 1683060843160939124,
+  "matrix": {
+    "layers": 16,
+    "rows": 12,
+    "columns": 7
+  },
+  "policy": {
+    "auto_mouse_enabled_at_boot": false,
+    "sticky_modes_at_boot": false,
+    "scroll_only_while_key_physically_held": true,
+    "pointer_mode_saved_to_flash": false,
+    "default_dpi": 1600,
+    "default_dpi_replaces_vendor_dpi": 400,
+    "dpi_keys": {
+      "step": 200,
+      "min": 200,
+      "max": 3200,
+      "skips": 400
+    }
+  },
+  "custom_keys": {
+    "USER53": "HPD_STEER_LOCK",
+    "USER54": "HPD_PTR_RESET",
+    "USER55": "HPD_DPI_DOWN",
+    "USER56": "HPD_DPI_UP"
+  },
+  "vial_sha256": "6456d332ad31f01fde30176859a171a68f96035a45b1a32ac14c397540a47c37",
+  "sources": {
+    "config.h": "53cd9ae7eb893a98fa323b59e7cc8c5843f9404d7fe7dd7ab3c4d8960ba44e02",
+    "halconf.h": "6704d20be49700521ecda4caf39caf8d0070e13e1f9105523751eb55cf12abcd",
+    "keycodes_hpd.json": "7001730cfe34c9cdb73865759dfed8567df90902026b43f857f05b221394dc31",
+    "keymap.c": "cc8eef874b5ad480a8461dd77fe7d578ae0a016c47759e0221e4e511b813717b",
+    "mcuconf.h": "d32321506f6a7a876f2243af487e2d9984139165db739bb713b3466a24a2d896",
+    "rules.mk": "a735d18ac8a173cfcfd8319f7747fc5f7938f0df07025288edb28b362941c21b",
+    "vial.json": "d84f78af4198107f79a4f040bba5d552d96f6c02c0064e9026e1466a1c51420b"
+  },
+  "validation": [
+    "layer resolution",
+    "WoW layer = WASD with the left thumb arc replaced",
+    "dedicated arrows",
+    "Left click on the inner left thumb of Base, held layers and WoW",
+    "right-hand clicks across layers",
+    "knob = volume on Base and FN, mouse wheel on NUM, SYM and the game layers",
+    "ESDF movement",
+    "FN game selectors, exit and reset from every game layer",
+    "Scroll in one place, nothing beside the FN click keys, no Sniper"
+  ],
+  "hardware_tested": false,
+  "flashed": false,
+  "device": {
+    "running_build": "2026-12-04 (pc_tv_v4)",
+    "reported": "David, 2026-12-04",
+    "note": "this v5 build has not been flashed"
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "target": "ergohaven/hpd/rev2:pc_tv_v5",
+    "upstream_revision": "98bf33054c73619b590505853d8d8f3e0557f41e",
+    "keymap_entries_matched": 1344,
+    "keymap_entries_changed_from_v3": 75,
+    "keymap_entries_changed_from_v4": 11,
+    "knob_layers_with_mouse_wheel": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "knob_wheel_codes": [
+      "0xd9",
+      "0xda"
+    ],
+    "encoder_entries_matched": 32,
+    "expected_table": "v3 independently decoded numbers plus the approved v4 and v5 changes by matrix address",
+    "user_hooks_present": [
+      "keyboard_post_init_user",
+      "process_record_user",
+      "housekeeping_task_user"
+    ],
+    "uf2_family": "RP2040",
+    "uf2_family_id": "0xe48bff56",
+    "uf2_blocks": 344,
+    "uf2_file_bytes": 176128,
+    "flash_start": "0x10000000",
+    "flash_end_exclusive": "0x10015800",
+    "reserved_storage_start": "0x101fc000",
+    "elf_flash_bytes_compared": 87900,
+    "uf2_sha256": "6a8e5a85b84bc9f56b2dcd4bf6def5965a2aa4107cf0f177e1dd96b16b030c30",
+    "vial_sha256": "6456d332ad31f01fde30176859a171a68f96035a45b1a32ac14c397540a47c37",
+    "elf_sha256": "6e4e1c583f60cf166c0a46eb23855380d20d18b0d777c14ea3b491e2cff254dd",
+    "compiler_warnings": 0,
+    "hardware_tested": false,
+    "flashed": false
+  }
+}

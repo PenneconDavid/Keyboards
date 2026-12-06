@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "target": "ergohaven/hpd/rev2:pc_tv_v5",
+  "upstream_revision": "98bf33054c73619b590505853d8d8f3e0557f41e",
+  "keymap_entries_matched": 1344,
+  "keymap_entries_changed_from_v3": 75,
+  "keymap_entries_changed_from_v4": 11,
+  "knob_layers_with_mouse_wheel": [
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "knob_wheel_codes": [
+    "0xd9",
+    "0xda"
+  ],
+  "encoder_entries_matched": 32,
+  "expected_table": "v3 independently decoded numbers plus the approved v4 and v5 changes by matrix address",
+  "user_hooks_present": [
+    "keyboard_post_init_user",
+    "process_record_user",
+    "housekeeping_task_user"
+  ],
+  "uf2_family": "RP2040",
+  "uf2_family_id": "0xe48bff56",
+  "uf2_blocks": 344,
+  "uf2_file_bytes": 176128,
+  "flash_start": "0x10000000",
+  "flash_end_exclusive": "0x10015800",
+  "reserved_storage_start": "0x101fc000",
+  "elf_flash_bytes_compared": 87900,
+  "uf2_sha256": "6a8e5a85b84bc9f56b2dcd4bf6def5965a2aa4107cf0f177e1dd96b16b030c30",
+  "vial_sha256": "6456d332ad31f01fde30176859a171a68f96035a45b1a32ac14c397540a47c37",
+  "elf_sha256": "6e4e1c583f60cf166c0a46eb23855380d20d18b0d777c14ea3b491e2cff254dd",
+  "compiler_warnings": 0,
+  "hardware_tested": false,
+  "flashed": false
+}

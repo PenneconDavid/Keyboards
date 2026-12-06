@@ -2,10 +2,12 @@
 
     python render_layers.py          -> layers.png             pc_tv_v4, on the keyboard since 2026-12-04
     python render_layers.py v3       -> pc-tv-v3/layers.png    pc_tv_v3, the rollback keymap
+    python render_layers.py v5       -> pc-tv-v5/layers.png    pc_tv_v5, built 2026-12-04
 
 It does not redraw anything: it pastes the approved per-layer sheets from review/proposal-v3/
 (drawn by review/propose_v3.py) and, for v4, the two sheets that changed from
-review/proposal-v4/ (review/propose_v4.py). The v3 sheets' footer line, which still said
+review/proposal-v4/ (review/propose_v4.py); v5 uses its own seven sheets from
+review/proposal-v5/ (review/propose_v5.py). The v3 sheets' footer line, which still said
 "not hardware-tested or flashed", is replaced. Unused layers are left out. Live edits made in
 Vial are not shown. The default is whichever keymap README.md says is on the keyboard.
 """
@@ -17,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 V3 = os.path.join(HERE, "review", "proposal-v3")
 V4 = os.path.join(HERE, "review", "proposal-v4")
+V5 = os.path.join(HERE, "review", "proposal-v5")
 W, H, HEAD = 1700, 880, 120
 BG, INK, MUTED = "#111820", "#edf2f7", "#afbdca"
 VARIANTS = {
@@ -35,6 +38,14 @@ VARIANTS = {
         "title": "Ergohaven HPD v2 (knob left, trackball right) · keymap pc_tv_v4, 7 layers in use",
         "sub": "Firmware: pc-tv-v4/hpd_v2_pc_tv_v4.uf2, built 2026-12-04 (see README.md beside this picture). Yellow outline = changed from v3",
         "footer": "unchanged from pc_tv_v3 (approved 2026-10-25)  ·  knob = volume on every layer  ·  small r,c = Vial matrix address",
+    },
+    "v5": {
+        "out": os.path.join(HERE, "pc-tv-v5", "layers.png"),
+        # everyday, function, number/nav, symbols, game WoW, game WASD, game ESDF
+        "sheets": [(0, V5), (7, V5), (1, V5), (2, V5), (3, V5), (5, V5), (6, V5)],
+        "title": "Ergohaven HPD v2 (knob left, trackball right) · keymap pc_tv_v5, 7 layers in use",
+        "sub": "Firmware: hpd_v2_pc_tv_v5.uf2, built 2026-12-04 (see ../README.md for whether it is on the board). Yellow outline = changed from v4",
+        "footer": "",
     },
 }
 
