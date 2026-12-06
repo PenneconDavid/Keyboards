@@ -21,7 +21,7 @@ looks good on 2026-10-18; this is the approved firmware retained in `firmware-ou
 
 
 Built 2026-10-17; superseded by the approved orientation correction above.
-Historical artifact: `../archive/firmware/wired-corne/2026-10-18/crkbd_rev1_keebv2_v4-1_oled-luna-cards.hex`.
+Historical artifact (removed 2026-12-06, in git at tag `before-cleanup-2026-12-06`): `archive/firmware/wired-corne/2026-10-18/crkbd_rev1_keebv2_v4-1_oled-luna-cards.hex`.
 Target: `crkbd` / `crkbd/rev1`, ATmega32U4 Pro Micro, Caterina. Normal use: USB in the left.
 See `../firmware-out/wired-corne/FLASH-WIRED-CORNE.md` for the full procedure, recovery and hardware checklist.
 
@@ -72,7 +72,7 @@ retained in that same build-record directory.
 ## Review and flashing
 
 Exact asset preview: `oled-previews/final/firmware-preview.png`.
-The original `../firmware-out/wired-corne/previous/crkbd_rev1_keebv2_v4-1.hex` and `known-good/` recovery files were preserved.
+The original `firmware-out/wired-corne/previous/crkbd_rev1_keebv2_v4-1.hex` and `known-good/` recovery files were preserved at the time (removed 2026-12-06, in git at tag `before-cleanup-2026-12-06`; the approved build is now `../firmware-out/wired-corne/fallback/`).
 
 Use QMK Toolbox Method A in `../firmware-out/wired-corne/FLASH-WIRED-CORNE.md` to flash the packaged HEX. Method B recompiles
 the current sources before flashing. Do not disconnect/reconnect TRRS while USB is connected.

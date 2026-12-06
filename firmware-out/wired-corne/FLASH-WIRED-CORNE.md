@@ -13,14 +13,14 @@ orientation was confirmed by the user on 2026-10-18 ("this looks good now").
 
 | Item | Where |
 |---|---|
-| The firmware | **`firmware-out\wired-corne\crkbd_rev1_keebv2_v4-2_2026-12-04.hex`** (added 2026-12-04: the keymap caught up with the wireless Corne, same OLED code; not yet tried on hardware). The build this guide was written for, and what is on the board until v4-2 is flashed, is `firmware-out\wired-corne\crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` — use the same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. The older `firmware-out/wired-corne/previous/crkbd_rev1_keebv2_v4-1.hex` is retained and has the previous experimental graphics. |
-| Rollback firmware | `known-good\wired-corne\crkbd_rev1_dave_via.hex` (the old 4-layer VIA build) |
+| The firmware | **`firmware-out\wired-corne\crkbd_rev1_keebv2_v4-2_2026-12-04.hex`** (2026-12-04: the keymap caught up with the wireless Corne, same OLED code). Use the same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. |
+| Rollback firmware | `firmware-out\wired-corne\fallback\crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` (the build this guide was written for, approved 2026-10-18) |
 | QMK Toolbox | https://github.com/qmk/qmk_toolbox/releases → `qmk_toolbox_install.exe` (installer) or `qmk_toolbox.exe` (portable) |
 | A data USB cable | charge-only cables are the number-one "it does not show up" cause |
 
 ## Rules for this board
 
-**Before flashing:** save any current live VIA edits to a dated JSON in `layouts/via/`.
+**Before flashing:** save any current live VIA edits to `firmware-out\wired-corne\via-layout-<date>.json`.
 The packaged firmware keeps the seven-layer source layout, but a new firmware build can reset
 VIA's EEPROM map. Re-import only a compatible seven-layer export after checking it.
 
@@ -36,8 +36,7 @@ VIA's EEPROM map. Re-import only a compatible seven-layer export after checking 
    dead or lagging right half.
 5. **Flashing a newly dated VIA build can reset the VIA keymap.** VIA stamps its EEPROM with the firmware's
    build date; a new build does not match, so on first boot the board reloads all seven layers from
-   `keymap.c`. Live edits made in VIA since the last export are gone. The last export before this
-   port is `layouts\via\crkbd.layout.2026-05-10.json`.
+   `keymap.c`. Live edits made in VIA since the last export are gone.
 
 ## Entering the bootloader (Caterina)
 
@@ -106,16 +105,14 @@ QMK MSYS CLI needs when run from a normal PowerShell.
    half to wake them. Check PC sleep/wake as well.
 5. Open https://usevia.app in Chrome or Edge, **Authorize device**, pick the Corne, check all seven
    layers look like the README table, then **Save + Load → Save** to
-   `layouts\via\crkbd.layout.2026-10-17.json` (or today's date) and commit it.
-6. If everything works, copy the hex next to the old one as the new baseline:
-   `known-good\wired-corne\crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex`, and note it in `known-good\README.md`.
-   (Left for after the hardware check.)
+   `firmware-out\wired-corne\via-layout-<today's date>.json` and commit it.
+6. If everything works, update the Status table in `README.md`. The build that was on the board
+   before becomes `fallback\` (replacing the one there), so one fallback is kept.
 
 ## Rolling back
 
-Same procedure, Method A or B, with `known-good\wired-corne\crkbd_rev1_dave_via.hex` on both halves.
-That build is the 4-layer map from `layouts\via\crkbd.layout.2026-05-10.json`; the VIA keymap resets
-to its `keymap.c` on first boot, so re-import the May snapshot in VIA if you want the live tweaks back.
+Same procedure, Method A or B, with the hex in `fallback\` on both halves. The VIA keymap resets to
+that build's `keymap.c` on first boot.
 
 ## When it goes wrong
 

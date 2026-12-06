@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT/'.build/hpd-v2/vial-qmk'
-OUT = ROOT/'firmware-out/hpd-v2/pc-tv-v5'
+OUT = ROOT/'firmware-out/hpd-v2'
 BUILD_DATE = '2026-12-04'
 REFERENCE = ROOT/'docs/builds/hpd-v2/2026-10-25'
 AUDIT = ROOT/'docs/builds/hpd-v2'/BUILD_DATE
@@ -42,7 +42,7 @@ changes = {
     (FN, 4, 1): USER0 + 54, (FN, 10, 0): USER0 + 55, (FN, 10, 5): USER0 + 56,
 }
 for (l, r, c), value in changes.items(): expected[at(l, r, c)] = value
-proposal = json.loads((ROOT/'firmware-out/hpd-v2/review/proposal-v4/mapping-proposal.json').read_text(encoding='utf-8'))
+proposal = json.loads((ROOT/'firmware-out/hpd-v2/tools/review/proposal-v4/mapping-proposal.json').read_text(encoding='utf-8'))
 assert sorted((ch['layer'], ch['row'], ch['col']) for ch in proposal['changes']) == sorted(changes), 'approved change list differs from this check'
 
 # v5 on top of v4: left thumb arc one place outward, Left click on the inner left thumb, Win on
@@ -57,7 +57,7 @@ v5_changes = {
     (FN, 4, 0): USER0 + 54, (FN, 4, 1): TRNS,
 }
 for (l, r, c), value in v5_changes.items(): expected[at(l, r, c)] = value
-proposal5 = json.loads((ROOT/'firmware-out/hpd-v2/review/proposal-v5/mapping-proposal.json').read_text(encoding='utf-8'))
+proposal5 = json.loads((ROOT/'firmware-out/hpd-v2/tools/review/proposal-v5/mapping-proposal.json').read_text(encoding='utf-8'))
 assert sorted((ch['layer'], ch['row'], ch['col']) for ch in proposal5['changes']) == sorted(v5_changes), 'approved v5 change list differs from this check'
 WHEEL_LAYERS = [1, 2, WOW, WASD, 6]
 assert sorted(ch['layer'] for ch in proposal5['encoder_changes']) == WHEEL_LAYERS, 'approved v5 knob list differs from this check'

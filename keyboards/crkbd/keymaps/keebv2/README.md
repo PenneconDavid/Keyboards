@@ -67,13 +67,14 @@ VIA stays enabled with seven dynamic layers. After the first flash, **VIA's EEPR
 `keymap.c`**, so:
 
 1. After flashing, open https://usevia.app, check all seven layers, then **Save** a dated export to
-   `layouts/via/crkbd.layout.<yyyy-MM-dd>.json` and commit it.
+   `firmware-out/wired-corne/via-layout-<yyyy-MM-dd>.json` and commit it.
 2. After every live edit in VIA, export again. If an edit is meant to stay, mirror it into
    `keymap.c` (and into the ZMK keymap).
 3. VIA shows the custom bits as `TD(0)` (Shift/Caps), `USER00` / `USER01` (ARC / ARC-E) and
    `RM_TOGG` / `RM_NEXT` (older VIA builds print the raw hex for these).
 
-The last export before this port is `layouts/via/crkbd.layout.2026-05-10.json` (old 4-layer map).
+The last export before this port (`layouts/via/crkbd.layout.2026-05-10.json`, old 4-layer map) was
+removed on 2026-12-06; it is in git at tag `before-cleanup-2026-12-06`.
 
 ## OLEDs
 

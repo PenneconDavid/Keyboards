@@ -89,7 +89,7 @@ try {
     Invoke-Flash -Half 'right' -Port $RightPort
 
     Write-Host "`nAll done. Reconnect both halves over TRRS, plug USB into the left, and check the OLEDs." -ForegroundColor Green
-    Write-Host "Then export the live layout from https://usevia.app into layouts/via/crkbd.layout.<yyyy-MM-dd>.json." -ForegroundColor Green
+    Write-Host "Then export the live layout from https://usevia.app into firmware-out/wired-corne/via-layout-<yyyy-MM-dd>.json." -ForegroundColor Green
 }
 finally {
     Pop-Location

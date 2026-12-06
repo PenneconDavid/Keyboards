@@ -8,7 +8,7 @@
 Plug USB into the trackpad (right) half: the keymap lives in that half's storage.
 Layout mirrors the Eyelash Corne keymap v4.1 (ZmkConfig/config/eyelash_corne.keymap).
 Needs the six-layer firmware (explorer_6layer_trackpad-keys_389bacfa.uf2, keymap `dave` in
-Hardware/vial-qmk-explorer). The four-layer version of this tool is explorer_keymap_4layer_2026-11-24.py.
+Hardware/vial-qmk-explorer). The four-layer version of this tool is fallback/explorer_keymap_4layer_2026-11-24.py.
 """
 import json
 import os

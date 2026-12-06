@@ -37,8 +37,9 @@ No test runner, lint, or web server. Tier 2 browser QA skills do not apply.
 ## Conventions
 
 - Keymap review images use dark backgrounds by default (David's preference, 2026-10-25).
-- One home folder per keyboard, `firmware-out/<keyboard>/` (`wired-corne`, `hpd-v2`, `explorer-blank`): a `README.md` whose Status table says what is on the board, the firmware to flash, and `layers.png` (all layers, one dark image, redrawn by the folder's `render_layers.py`). After a flash or keymap change, update that Status table, redraw `layers.png` and update the table in the root `README.md`. Nothing sits loose in `firmware-out/` (David's request, 2026-12-04).
+- One home folder per keyboard, `firmware-out/<keyboard>/` (`wired-corne`, `hpd-v2`, `explorer-blank`). Its top level holds only: `README.md` (what is on the board, how to flash), the current firmware (plus its layout file where the board needs one), `layers.png` (all layers, one dark image) and hashes. `fallback/` holds **one** previous version kept on purpose, with a README saying why (the Explorer's is the factory firmware). `tools/` holds `render_layers.py` and other helpers (David's requests, 2026-12-04 and 2026-12-06).
+- When a new build is confirmed on the board: the build it replaced moves to `fallback/` (replacing what was there), anything else superseded is deleted (git history keeps it; tag first if many files go), the README Status table, `layers.png` and the root `README.md` table are updated. A built-but-not-flashed build may sit at the top level only if its README says so plainly. No version subfolders, no `previous/`, `archive/` or `known-good/` folders.
 - Userspace keymap lives at `keyboards/crkbd/keymaps/keebv2/`. `scripts/flash-keebv2.ps1` copies it into the local QMK tree. There is no second copy of the keymap in the repo.
 - Ask before modifying keymaps the user has not requested.
-- VIA overrides `keymap.c` after flashing. Latest VIA snapshot: `layouts/via/crkbd.layout.2026-05-10.json` (pre-v4.1, 4 layers). A new dated export belongs in `layouts/via/` after every flash or live edit.
-- `known-good/` holds the only copies of recovery binaries; do not duplicate them under `archive/` or `docs/`.
+- VIA overrides `keymap.c` after flashing. Save a VIA export as `firmware-out/wired-corne/via-layout-<date>.json` after every flash or live edit (none saved since the 4-layer era; the old exports were removed 2026-12-06).
+- Everything removed in the 2026-12-06 cleanup is in git at tag `before-cleanup-2026-12-06`.

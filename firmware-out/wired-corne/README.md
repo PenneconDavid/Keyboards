@@ -3,25 +3,20 @@
 Keebmaker Corne sold as "v4.1"; really two ATmega32U4 Pro Micros (Caterina bootloader), QMK target
 `crkbd/rev1`, VIA enabled. Two 128x32 OLEDs (layer cards left, Luna right), TRRS, USB in the left half.
 
-## Status (2026-12-04)
+## Firmware (2026-12-06)
 
-| What | State |
-|---|---|
-| Firmware on both halves | `crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` in this folder (sha256 `aaa194d120bc0775…`). Flashed and approved by David on hardware 2026-10-18. Its keymap is five keys behind the wireless Corne (table below) |
-| **Next firmware, built, not flashed** | `crkbd_rev1_keebv2_v4-2_2026-12-04.hex` in this folder (sha256 `e55c25512dc0b6d9…`): same OLED graphics, keymap caught up with the wireless Corne. 28,374 of 28,672 bytes (298 free). Not yet tried on hardware |
-| Keymap source | `keebv2`, seven layers, matching the wireless Corne's ZMK keymap as it stands today (last wireless change 2026-10-21) |
-| Picture below | Shows the **next** firmware (v4-2). Until it is flashed, the board differs in the five keys listed below |
-| Live VIA layout | Not exported since the 2026-10-18 flash. VIA edits made on the board override the firmware keymap, and flashing a new build resets VIA to that build's keymap, so export from VIA first if anything was changed there |
-| Rollback | `known-good/wired-corne/crkbd_rev1_dave_via.hex` (the old 4-layer build; matching VIA layout `layouts/via/crkbd.layout.2026-05-10.json`) |
+| What | File | State |
+|---|---|---|
+| **Firmware to use** | `crkbd_rev1_keebv2_v4-2_2026-12-04.hex` (sha256 `e55c25512dc0b6d9…`), same file on both halves | Built 2026-12-04: keymap caught up with the wireless Corne, same OLED graphics. 28,374 of 28,672 bytes. **Not recorded as flashed** |
+| **Layer picture** | `layers.png` | Shows this firmware, dark background |
+| On the board, as last recorded | [`fallback/`](fallback/README.md) `crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` | Flashed and approved 2026-10-18. Differs from v4-2 in five keys (below). Stays as the fallback once v4-2 is on the board |
+| Live VIA layout | none saved | VIA edits override the firmware keymap; flashing a new build resets VIA to that build's keymap. After flashing, save a VIA export here as `via-layout-<date>.json` |
 
 ![Layers](layers.png)
 
-## What v4-2 changes (caught up with the wireless Corne, 2026-12-04)
+### The five keys v4-2 changes (to match the wireless Corne)
 
-The wireless keymap changed on 2026-10-19 to 2026-10-21. v4-2 ports those five keys; nothing else
-in the keymap or the OLED code changed.
-
-| Layer | Key | On the board now (v4-1) | v4-2, same as wireless |
+| Layer | Key | v4-1 (fallback) | v4-2 |
 |---|---|---|---|
 | Base | right inner thumb | Del | Space |
 | Symbols | top-left corner | Esc | `~` |
@@ -29,21 +24,22 @@ in the keymap or the OLED code changed.
 | Symbols | bottom-left corner | `~` | Ctrl |
 | Symbols | bottom row, C and V keys | no action | `^` and `&` |
 
-To put it on the board: follow `FLASH-WIRED-CORNE.md` with the v4-2 file on both halves (or run
-`scripts/flash-keebv2.ps1`, which rebuilds and flashes). Afterwards move the v4-1 file to
-`previous/`, update the Status table and save a VIA export to `layouts/via/`.
+## Flashing
 
-## Files
+Step by step: [`FLASH-WIRED-CORNE.md`](FLASH-WIRED-CORNE.md) (double-tap reset, a COM port appears
+for about 8 seconds, flash each half on its own, never plug TRRS with USB connected), or
+`scripts/flash-keebv2.ps1`, which rebuilds from source and flashes.
 
-| File | What it is |
+## Folder
+
+| Path | What it is |
 |---|---|
-| `crkbd_rev1_keebv2_v4-2_2026-12-04.hex` | The firmware to flash next, same file on both halves (built 2026-12-04, not flashed) |
-| `crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` | What is on the board today; the fallback if v4-2 misbehaves |
-| `layers.png`, `render_layers.py` | Layer picture (dark background), drawn from `keymap.c` (so it shows v4-2) |
+| `crkbd_rev1_keebv2_v4-2_2026-12-04.hex`, `layers.png` | The firmware and its picture |
 | `FLASH-WIRED-CORNE.md` | Flashing procedure, hardware checklist, rollback |
-| `OLED-GRAPHICS-OPTIONS.md` | The OLED options that were considered and the flash budget |
-| `previous/crkbd_rev1_keebv2_v4-1.hex` | Superseded build of 2026-10-17 (same keymap, earlier OLED graphics) |
+| `fallback/` | One previous version kept on purpose |
+| `tools/render_layers.py` | Redraws `layers.png` from `keyboards/crkbd/keymaps/keebv2/keymap.c` |
 
-Elsewhere in the repo: keymap source `keyboards/crkbd/keymaps/keebv2/` (its README has the layer
-table and the VIA and OLED notes), build and flash script `scripts/flash-keebv2.ps1`, build
-evidence `docs/builds/wired-corne/2026-10-18/` and `docs/OLED-FIRMWARE-BUILD.md`.
+Elsewhere: keymap source `keyboards/crkbd/keymaps/keebv2/` (layer table, VIA and OLED notes), OLED
+design notes `docs/OLED-GRAPHICS-OPTIONS.md` and `docs/OLED-FIRMWARE-BUILD.md`, build evidence
+`docs/builds/wired-corne/`. The old 4-layer VIA build, the October OLED candidates and the 2025-26
+VIA exports were removed on 2026-12-06; they are in git at tag `before-cleanup-2026-12-06`.

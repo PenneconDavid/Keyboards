@@ -4,16 +4,14 @@ DreaM117er "Explorer Keyboard Blank": wired 4x6 split from AliExpress (Lucky Boy
 3256810087034371), RP2040 in each half, Vial-QMK. Right half carries the 40 mm Cirque trackpad,
 left half the rotary knob. USB `FEED:0000`, serial `vial:f64c2b3c`, Vial UID `39bf389fc8bdefa0`.
 
-## Status (2026-12-04)
+## On the keyboard (2026-12-06)
 
-| What | State |
-|---|---|
-| Firmware on both halves | `explorer_6layer_trackpad-keys_389bacfa.uf2` (sha256 `92a96143cdff11c9…`), flashed 2026-12-04, trackpad half first, knob half second |
-| Layout on the trackpad half | The five layers below, written by `explorer_keymap.py apply`, 245/245 keys verified by readback |
-| Hardware test | David, 2026-12-04, halves joined: "All works" (keys, knob, pointer-speed keys). Whether the touch-sensitivity keys were tried was not recorded |
-| Factory firmware | No longer on the board. Way back: `rollback_4layer_389bacfa_unmodified.uf2` (see "Rolling back") |
-
-![Layers](layers.png)
+| What | File | State |
+|---|---|---|
+| **Firmware** | `explorer_6layer_trackpad-keys_389bacfa.uf2` (sha256 `92a96143cdff11c9…`), both halves | Flashed 2026-12-04, trackpad half first. David, 2026-12-04: "All works"; 2026-12-06: "wasn't bad to play with" (WoW) |
+| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | Written to the trackpad half with `python explorer_keymap.py apply`, 245/245 keys verified. A flash resets it, so run `apply` after every flash |
+| **Layer picture** | `layers.png` | Drawn from `explorer_keymap.py`, dark background |
+| Fallback | [`fallback/`](fallback/README.md) | The factory firmware (4 layers, rebuilt from the vendor's source) and the layouts to restore with it |
 
 ## Rules for this board
 
@@ -57,25 +55,22 @@ Custom keycodes added by keymap `dave`; in Vial they are under "User".
 Everything else about the trackpad is the stock configuration (relative mode, curved overlay,
 tap enabled, 270° rotation).
 
-## Files
+## Folder
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `explorer_6layer_trackpad-keys_389bacfa.uf2` | Firmware on both halves: keymap `dave`, 6 layers + trackpad keys |
-| `rollback_4layer_389bacfa_unmodified.uf2` | Unmodified rebuild of the shipped firmware (keymap `vial`, 4 layers) |
-| `SHA256SUMS` | Hashes of the two UF2 files |
-| `explorer_keymap.py` | Layout source of truth and tool: `backup <file>`, `apply`, `verify`, `restore <file>` over raw HID. Needs the six-layer firmware |
-| `explorer_keymap_4layer_2026-11-24.py` | The same tool as used on the factory firmware (4 layers) |
+| `explorer_6layer_trackpad-keys_389bacfa.uf2` | The firmware on both halves: keymap `dave`, 6 layers + trackpad keys |
+| `explorer_keymap.py` | Layout source of truth and tool: `backup <file>`, `apply`, `verify`, `restore <file>` over raw HID. Needs this firmware |
 | `flash_uf2.py` | Flashes the half on USB (see "Flashing") |
-| `compare_factory.py` | Compares a keyboard's Vial definition and a keymap backup against the source tree |
-| `render_layers.py`, `layers.png` | Layer picture (dark background) |
-| `backup-2026-11-24-before-corne-layout.json` | Trackpad half as delivered (factory keymap, knob set to volume/mute) |
-| `backup-2026-12-04-before-6layer-flash.json` | Trackpad half, four-layer layout, just before the flash |
-| `backup-2026-12-04-knob-half-before-flash.json` | Knob half, pure factory keymap, just before its flash |
-| `backup-2026-12-04-6layer-applied.json` | Trackpad half after the six-layer layout was applied |
+| `layers.png` | Layer picture (dark background) |
+| `SHA256SUMS` | Hash of the firmware |
+| `fallback/` | Factory firmware and the tool and backups to restore its layouts |
+| `tools/render_layers.py` | Redraws `layers.png` from `explorer_keymap.py` |
 
 The Python tools need the `hid` module with `libhidapi-0.dll` from QMK MSYS (they add
 `C:\Program Files\QMK_MSYS\mingw64\bin` to the DLL path themselves). Close Vial first.
+`compare_factory.py` and two redundant keymap backups were removed on 2026-12-06; they are in git
+at tag `before-cleanup-2026-12-06`.
 
 ## Flashing
 
@@ -93,14 +88,8 @@ The RP2040 bootloader is in ROM, so a bad flash cannot brick a half.
 
 ## Rolling back
 
-Flash `rollback_4layer_389bacfa_unmodified.uf2` to both halves as above, then on the trackpad half
-`python explorer_keymap_4layer_2026-11-24.py restore backup-2026-12-04-before-6layer-flash.json`
-(or `backup-2026-11-24-before-corne-layout.json` for the delivered keymap).
-
-The rollback file is a rebuild, not a byte-for-byte dump of the shipped firmware. Evidence that it
-matches: before flashing, each half's Vial definition was identical to `keymaps/vial/vial.json` at
-that commit; the knob half's keymap matched the source default on 248/248 positions and the trackpad
-half's on 247/248 (the difference was the knob click set to Mute, a setting).
+See [`fallback/README.md`](fallback/README.md): flash the factory rebuild to both halves as above,
+then restore a four-layer layout with the four-layer tool.
 
 ## Source and build
 

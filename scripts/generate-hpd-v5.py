@@ -4,8 +4,8 @@ v5 = v4 (WoW layer, safer pointer keys) with the left thumb keys moved one place
 click on the inner left thumb, Win on the right-hand bottom key of Base, and the knob as a
 mouse wheel on every layer in use except Base and FN.
 
-No device access. The v4 generator (generate-hpd-v4.py) is left as it is: it reproduces the
-firmware that was flashed on 2026-12-04. This one reads the mapping David approved later that
+No device access. The v4 generator (generate-hpd-v4.py, in git at tag before-cleanup-2026-12-06)
+reproduces the v4 firmware flashed on 2026-12-04. This one reads the mapping David approved later that
 day ("Build as drawn").
 """
 import argparse
@@ -29,11 +29,11 @@ revision = subprocess.check_output(['git', '-C', str(upstream), 'rev-parse', 'HE
 if revision != PIN:
     raise SystemExit(f'Expected upstream {PIN}; got {revision}')
 
-source = ROOT/'firmware-out/hpd-v2/review/proposal-v5/mapping-proposal.json'
+source = ROOT/'firmware-out/hpd-v2/tools/review/proposal-v5/mapping-proposal.json'
 approved = json.loads(source.read_text(encoding='utf-8'))
-original = json.loads((ROOT/'firmware-out/hpd-v2/hpd_v2_gaming.vil').read_text(encoding='utf-8'))
+original = json.loads((ROOT/'firmware-out/hpd-v2/tools/hpd_v2_gaming.vil').read_text(encoding='utf-8'))
 keydir = ROOT/'keyboards/ergohaven/hpd/keymaps'/NAME
-out = ROOT/'firmware-out/hpd-v2/pc-tv-v5'
+out = ROOT/'firmware-out/hpd-v2'
 keydir.mkdir(parents=True, exist_ok=True)
 out.mkdir(parents=True, exist_ok=True)
 
