@@ -30,6 +30,16 @@
       "name": "TP Touch-",
       "title": "Trackpad: less touch sensitivity (saved)",
       "shortName": "TP\nTch-"
+    },
+    {
+      "name": "Steer lock",
+      "title": "WoW: tap = right button stays down, tap again (or Steer, or leaving WoW) = let go",
+      "shortName": "Steer\nlock"
+    },
+    {
+      "name": "Drag lock",
+      "title": "Left button stays down for dragging; tap again or click to let go",
+      "shortName": "Drag\nlock"
     }
   ],
   "matrix": {

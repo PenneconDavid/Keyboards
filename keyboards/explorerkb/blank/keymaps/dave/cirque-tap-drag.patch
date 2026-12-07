@@ -1,0 +1,145 @@
+diff --git a/drivers/sensors/cirque_pinnacle_gestures.c b/drivers/sensors/cirque_pinnacle_gestures.c
+index ae3eca71..b2f79451 100644
+--- a/drivers/sensors/cirque_pinnacle_gestures.c
++++ b/drivers/sensors/cirque_pinnacle_gestures.c
+@@ -31,6 +31,73 @@ static cirque_pinnacle_features_t features = {.tap_enable = true, .circular_scro
+ #if defined(CIRQUE_PINNACLE_TAP_ENABLE) && CIRQUE_PINNACLE_POSITION_MODE
+ static trackpad_tap_context_t tap;
+ 
++#    ifdef CIRQUE_PINNACLE_TAP_DRAG_ENABLE
++/* Tap, tap-then-drag and double tap (explorerkb/blank keymap dave, 2026-12-06).
++ * A tap is a touch shorter than the tapping term that moves less than about 1.5 mm. Button 1 goes
++ * down when the tap's finger lifts and stays down for CIRQUE_PINNACLE_DRAG_TERM: a new touch in
++ * that time keeps it down until that finger lifts (drag). If that second touch is itself a tap,
++ * the button goes up for one report and down again (double click). Positions arrive only while
++ * the sensor has new data, so the button state lives here and the driver asks for it every
++ * report through cirque_pinnacle_tap_drag_button(). */
++enum { DRAG_IDLE, DRAG_TAPPED, DRAG_HELD, DRAG_RETAP };
++static struct {
++    uint8_t  state;
++    bool     moved;
++    uint16_t touch_timer, tap_timer, x0, y0;
++} drag;
++
++static report_mouse_t trackpad_tap(report_mouse_t mouse_report, pinnacle_data_t touchData) {
++    if (touchData.touchDown != tap.touchDown) {
++        tap.touchDown = touchData.touchDown;
++        if (touchData.touchDown) {
++            drag.x0          = touchData.xValue;
++            drag.y0          = touchData.yValue;
++            drag.moved       = false;
++            drag.touch_timer = timer_read();
++            if (drag.state == DRAG_TAPPED) {
++                drag.state = DRAG_HELD;
++            }
++        } else {
++            bool is_tap = !drag.moved && timer_elapsed(drag.touch_timer) < CIRQUE_PINNACLE_TAPPING_TERM;
++            if (drag.state == DRAG_HELD) {
++                drag.state = is_tap ? DRAG_RETAP : DRAG_IDLE;
++            } else if (is_tap) {
++                drag.state = DRAG_TAPPED;
++            }
++            drag.tap_timer = timer_read();
++        }
++    } else if (touchData.touchDown && !drag.moved) {
++        uint16_t limit = cirque_pinnacle_get_scale() / 24;
++        if (abs((int16_t)(touchData.xValue - drag.x0)) > limit || abs((int16_t)(touchData.yValue - drag.y0)) > limit) {
++            drag.moved = true;
++        }
++    }
++    return mouse_report;
++}
++
++bool cirque_pinnacle_tap_drag_button(void) {
++    if (!features.tap_enable) {
++        drag.state = DRAG_IDLE;
++        return false;
++    }
++    switch (drag.state) {
++        case DRAG_TAPPED:
++            if (timer_elapsed(drag.tap_timer) > CIRQUE_PINNACLE_DRAG_TERM) {
++                drag.state = DRAG_IDLE;
++                return false;
++            }
++            return true;
++        case DRAG_HELD:
++            return true;
++        case DRAG_RETAP: /* one report with the button up, then down again as a new tap */
++            drag.state     = DRAG_TAPPED;
++            drag.tap_timer = timer_read();
++            return false;
++        default:
++            return false;
++    }
++}
++#    else
+ static report_mouse_t trackpad_tap(report_mouse_t mouse_report, pinnacle_data_t touchData) {
+     if (touchData.touchDown != tap.touchDown) {
+         tap.touchDown = touchData.touchDown;
+@@ -47,6 +114,7 @@ static report_mouse_t trackpad_tap(report_mouse_t mouse_report, pinnacle_data_t
+ 
+     return mouse_report;
+ }
++#    endif
+ 
+ void cirque_pinnacle_enable_tap(bool enable) {
+     features.tap_enable = enable;
+diff --git a/drivers/sensors/cirque_pinnacle_gestures.h b/drivers/sensors/cirque_pinnacle_gestures.h
+index d2aa206b..653bb70b 100644
+--- a/drivers/sensors/cirque_pinnacle_gestures.h
++++ b/drivers/sensors/cirque_pinnacle_gestures.h
+@@ -41,6 +41,16 @@ typedef struct {
+ 
+ /* Enable/disable tap gesture */
+ void cirque_pinnacle_enable_tap(bool enable);
++
++#    ifdef CIRQUE_PINNACLE_TAP_DRAG_ENABLE
++/* Laptop-style taps: tap = click, tap then touch again and slide = drag, tap twice = double click.
++ * How long after a tap a second touch still starts a drag, in ms. */
++#        ifndef CIRQUE_PINNACLE_DRAG_TERM
++#            define CIRQUE_PINNACLE_DRAG_TERM CIRQUE_PINNACLE_TAPPING_TERM
++#        endif
++/* Whether button 1 should be down in this report; called once per report. */
++bool cirque_pinnacle_tap_drag_button(void);
++#    endif
+ #endif
+ 
+ #ifdef CIRQUE_PINNACLE_CIRCULAR_SCROLL_ENABLE
+diff --git a/quantum/pointing_device/pointing_device_drivers.c b/quantum/pointing_device/pointing_device_drivers.c
+index bf131c6e..1cf4a7b0 100644
+--- a/quantum/pointing_device/pointing_device_drivers.c
++++ b/quantum/pointing_device/pointing_device_drivers.c
+@@ -263,7 +263,9 @@ report_mouse_t cirque_pinnacle_get_report(report_mouse_t mouse_report) {
+     mouse_xy_report_t report_x = 0, report_y = 0;
+     static uint16_t   x = 0, y = 0, last_scale = 0;
+ 
+-#        if defined(CIRQUE_PINNACLE_TAP_ENABLE)
++#        if defined(CIRQUE_PINNACLE_TAP_ENABLE) && defined(CIRQUE_PINNACLE_TAP_DRAG_ENABLE)
++    mouse_report.buttons        = pointing_device_handle_buttons(mouse_report.buttons, cirque_pinnacle_tap_drag_button(), POINTING_DEVICE_BUTTON1);
++#        elif defined(CIRQUE_PINNACLE_TAP_ENABLE)
+     mouse_report.buttons        = pointing_device_handle_buttons(mouse_report.buttons, false, POINTING_DEVICE_BUTTON1);
+ #        endif
+ #        ifdef POINTING_DEVICE_GESTURES_CURSOR_GLIDE_ENABLE
+@@ -297,10 +299,22 @@ report_mouse_t cirque_pinnacle_get_report(report_mouse_t mouse_report) {
+     cirque_pinnacle_scale_data(&touchData, scale, scale);
+ 
+     if (!cirque_pinnacle_gestures(&mouse_report, touchData)) {
++#        ifdef CIRQUE_PINNACLE_TRACK_BY_TOUCH
++        /* Stock code treats a scaled position of 0 on either axis as "no finger", so the pointer
++         * freezes on both axes while the finger is in the low-X or low-Y margin of the pad. Go by
++         * the sensor's own touch flag instead (explorerkb/blank keymap dave, 2026-12-07). */
++        static bool was_down = false;
++        if (last_scale && scale == last_scale && was_down && touchData.touchDown) {
++            report_x = CONSTRAIN_HID_XY((int16_t)(touchData.xValue - x));
++            report_y = CONSTRAIN_HID_XY((int16_t)(touchData.yValue - y));
++        }
++        was_down = touchData.touchDown;
++#        else
+         if (last_scale && scale == last_scale && x && y && touchData.xValue && touchData.yValue) {
+             report_x = CONSTRAIN_HID_XY((int16_t)(touchData.xValue - x));
+             report_y = CONSTRAIN_HID_XY((int16_t)(touchData.yValue - y));
+         }
++#        endif
+         x          = touchData.xValue;
+         y          = touchData.yValue;
+         last_scale = scale;

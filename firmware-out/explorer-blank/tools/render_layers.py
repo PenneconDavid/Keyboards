@@ -23,11 +23,22 @@ LABEL = {"--": "","ESC": "Esc", "BSPC": "Bksp", "TAB": "Tab", "SPC": "Space", "E
          "LGUI": "Win", "SFT/CAPS": "Shift\n2×Caps", "FN/BSPC": "Bksp\nhold Fn", "SYM/SPC": "Space\nhold Sym",
          "S-TAB": "Shift\nTab", "A-=": "Alt+=", "TO0": "Exit", "TO3": "WoW", "TO4": "ARC",
          "TP_FAST": "Speed+", "TP_SLOW": "Speed−", "TP_TCHU": "Touch+", "TP_TCHD": "Touch−",
-         "WH_U": "scroll up", "WH_D": "scroll down"}
-ACCENT = {"TO0", "TO3", "TO4", "TP_FAST", "TP_SLOW", "TP_TCHU", "TP_TCHD", "FN/BSPC", "SYM/SPC"}
+         "WH_U": "scroll up", "WH_D": "scroll down",
+         "STLK": "Steer\nlock", "STEER": "Steer\n(hold)", "DRAG": "Drag\nlock"}
+ACCENT = {"TO0", "TO3", "TO4", "TP_FAST", "TP_SLOW", "TP_TCHU", "TP_TCHD", "FN/BSPC", "SYM/SPC", "STLK", "STEER", "DRAG"}
 TITLES = {0: ("Layer 0 · Base", "always on"), 1: ("Layer 1 · Symbols", "hold left Space"),
-          2: ("Layer 2 · Fn", "hold Bksp"), 3: ("Layer 3 · WoW", "Fn + period, stays on"),
-          4: ("Layer 4 · ARC", "Fn + comma, stays on")}
+          2: ("Layer 2 · Fn", "hold Bksp · while held, the trackpad scrolls"),
+          3: ("Layer 3 · WoW", "Fn + T, stays on · leave: both top corners together"),
+          4: ("Layer 4 · ARC", "Fn + comma, stays on · leave: both top corners together")}
+
+# A proposal script may set these before calling main(): a different header, keys to outline in
+# yellow as {(layer, row, index 0-11)}, and note lines under the last layer.
+HEADER = "Explorer Keyboard Blank · firmware of 2026-12-06"
+SUBHEADER = ("dim = passes through to Base   ·   blank = unused   ·   layer 5 is an empty spare   ·   "
+             "trackpad: tap = click, tap then slide = drag")
+CHANGED = set()
+FOOTER = []
+CHG = "#e3b341"
 
 BG, KEY, KEY_EDGE, TEXT, DIM, ACC_BG, ACC_TX = "#14161a", "#23272e", "#353b45", "#e8eaed", "#7d8590", "#17324d", "#7cc0ff"
 KW, KH, GAP, SPLIT, PAD = 92, 62, 8, 56, 40
@@ -48,12 +59,11 @@ def main(out):
     layers = sorted(ek.LAYOUT)
     block_h = 52 + 4 * (KH + GAP) + 34
     width = PAD * 2 + 12 * KW + 10 * GAP + SPLIT
-    height = PAD * 2 + 70 + len(layers) * block_h
+    height = PAD * 2 + 70 + len(layers) * block_h + (30 * len(FOOTER) + 10 if FOOTER else 0)
     img = Image.new("RGB", (width, height), BG)
     d = ImageDraw.Draw(img)
-    d.text((PAD, PAD - 8), "Explorer Keyboard Blank · six-layer firmware", font=font(32, True), fill=TEXT)
-    d.text((PAD, PAD + 34), "dim = passes through to Base   ·   blank = unused   ·   layer 5 is an empty spare",
-           font=f_sub, fill=DIM)
+    d.text((PAD, PAD - 8), HEADER, font=font(32, True), fill=TEXT)
+    d.text((PAD, PAD + 34), SUBHEADER, font=f_sub, fill=DIM)
     y = PAD + 80
     for layer in layers:
         spec_ = ek.LAYOUT[layer]
@@ -73,13 +83,16 @@ def main(out):
                 if passthrough:  # show what the Base layer gives at this position, dimmed
                     n = (base["left"][r].split() + base["right"][r].split())[i]
                 label = LABEL.get(n, n)
+                chg = (layer, r, i) in CHANGED
                 if n == "--":
-                    d.rounded_rectangle((x, ky, x + KW, ky + KH), 9, fill="#191c21")
+                    d.rounded_rectangle((x, ky, x + KW, ky + KH), 9, fill="#191c21",
+                                        outline=CHG if chg else None, width=3 if chg else 1)
                     continue
                 acc = n in ACCENT and not passthrough
                 d.rounded_rectangle((x, ky, x + KW, ky + KH), 9,
                                     fill=ACC_BG if acc else ("#1a1d22" if passthrough else KEY),
-                                    outline="#2b5a86" if acc else ("#262b33" if passthrough else KEY_EDGE))
+                                    outline=CHG if chg else ("#2b5a86" if acc else ("#262b33" if passthrough else KEY_EDGE)),
+                                    width=3 if chg else 1)
                 colour = "#59616c" if passthrough else (ACC_TX if acc else TEXT)
                 if "\n" in label or len(label) > 6:
                     f = f_small
@@ -94,6 +107,9 @@ def main(out):
                 d.multiline_text((x + (KW - (box[2] - box[0])) / 2 - box[0], ky + (KH - (box[3] - box[1])) / 2 - box[1]),
                                  label, font=f, fill=colour, align="center", spacing=2)
         y += block_h
+    for line in FOOTER:
+        d.text((PAD, y), line, font=f_sub, fill=TEXT)
+        y += 30
     img.save(out)
     print("wrote %s (%dx%d)" % (out, width, height))
 

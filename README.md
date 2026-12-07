@@ -12,13 +12,16 @@ picture). `fallback/` holds one older version kept on purpose; `tools/` holds th
 
 | Keyboard | Home folder | Firmware | Fallback |
 |---|---|---|---|
-| **Wireless Eyelash Corne** (ZMK, Prospector dongle; daily board) | `ZmkConfig\firmware-out\latest\` (see `ZmkConfig\README.md`) | `prospector_eyelash_corne_dongle.uf2`, `eyelash_corne_left.uf2`, `eyelash_corne_right.uf2`, with `layers.png`; flashed 2026-11-20 | `ZmkConfig\firmware-out\previous\`, vendor files in `ZmkConfig\known-good\` |
-| **Wired Corne** (Keebmaker 42-key, QMK/VIA; travel board) | [`firmware-out/wired-corne/`](firmware-out/wired-corne/README.md) | `crkbd_rev1_keebv2_v4-2_2026-12-04.hex` (keymap matches the wireless Corne; **not recorded as flashed**) | `fallback/` v4-1 of 2026-10-18 (last recorded on the board) |
+| **Wireless Eyelash Corne** (ZMK, Prospector dongle; daily board) | `ZmkConfig\firmware-out\latest\` (see `ZmkConfig\README.md`) | `prospector_eyelash_corne_dongle.uf2`, `eyelash_corne_left.uf2`, `eyelash_corne_right.uf2`, with `layers.png`. Halves flashed 2026-11-20. The dongle file there is the 2026-12-07 keymap (`=` on the game layers, corner exit on every game layer): **optional, not flashed**; the dongle runs the 2026-11-20 build | `ZmkConfig\firmware-out\previous\`, vendor files in `ZmkConfig\known-good\` |
+| **Wired Corne** (Keebmaker 42-key, QMK/VIA; travel board) | [`firmware-out/wired-corne/`](firmware-out/wired-corne/README.md) | `crkbd_rev1_keebv2_v4-3_2026-12-07.hex` (keymap matches the wireless Corne, `=` on the game layers, corner exit on every game layer; flashed on both halves 2026-12-07) | `fallback/` v4-1 of 2026-10-18 |
 | **Ergohaven HPD v2** (Vial-QMK; knob left, trackball right) | [`firmware-out/hpd-v2/`](firmware-out/hpd-v2/README.md) | `hpd_v2_pc_tv_v5.uf2` (WoW layer with Steer keys, Left click on the inner left thumb, knob = wheel off Base); on the keyboard, tried 2026-12-06 | `fallback/` `pc_tv_v4` |
-| **DreaM117er Explorer Keyboard Blank** (Vial-QMK; knob left, trackpad right) | [`firmware-out/explorer-blank/`](firmware-out/explorer-blank/README.md) | `explorer_6layer_trackpad-keys_389bacfa.uf2` on both halves, flashed 2026-12-04; layout written by `explorer_keymap.py apply` | `fallback/` factory firmware |
+| **DreaM117er Explorer Keyboard Blank** (Vial-QMK; knob left, trackpad right) | [`firmware-out/explorer-blank/`](firmware-out/explorer-blank/README.md) | `explorer_tap-drag-steer_2026-12-07.uf2` (pointer fixes; **not flashed yet**). On the keyboard: the 2026-12-06 build (tap-then-drag, Steer keys, corner exit), whose pointer sometimes stops | `fallback/` the 2026-12-04 build |
 
 Not David's: the **Eyelash Sofle** (his brother Jesse's since Christmas 2025) is built by
 ZmkConfig; its vendor UF2s are in `ZmkConfig\docs\sofle-dongle-firmware\`.
+
+Layout rules shared by every keyboard (how layers are reached, game layers, pointer keys) are in
+[LAYOUT-PREFERENCES.md](LAYOUT-PREFERENCES.md).
 
 ## Where things go
 

@@ -43,9 +43,11 @@ Thumbs are written outer -> inner on the left and inner -> outer on the right.
 - **Enter a game**: hold Backspace, tap one of `ARC` / `WASD` / `ESDF` / `ARC-E` (Fn, right-hand
   bottom row). `ARC` and `ARC-E` are custom keycodes `USER00` / `USER01` (`layer_move` to the game
   base, then the overlay on top). `WASD` / `ESDF` are plain `TO()`.
-- **Leave a game**: right inner thumb (`TO(0)`), or **left Esc + right Esc (top-right corner)**
-  together. The combo needs both keys within 50 ms after 150 ms with no other key press, and only
-  exists on the game layers (so Esc, Q and Backspace have no combo delay anywhere else).
+- **Leave a game**: right inner thumb (`TO(0)`), or **both top corner keys together** on any game
+  layer (on the ESDF layers also left Esc + the top-right corner). The combo needs both keys within
+  50 ms after 150 ms with no other key press, and only exists on the game
+  layers (so Esc, Q and Backspace have no combo delay anywhere else). `=` sits right of `0` on the
+  game layers since 2026-12-07.
 - Game layers are plain keycodes only: no layer-taps, no GUI, no way into Fn or Symbols.
 
 ### What differs from the ZMK board

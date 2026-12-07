@@ -41,5 +41,6 @@ No test runner, lint, or web server. Tier 2 browser QA skills do not apply.
 - When a new build is confirmed on the board: the build it replaced moves to `fallback/` (replacing what was there), anything else superseded is deleted (git history keeps it; tag first if many files go), the README Status table, `layers.png` and the root `README.md` table are updated. A built-but-not-flashed build may sit at the top level only if its README says so plainly. No version subfolders, no `previous/`, `archive/` or `known-good/` folders.
 - Userspace keymap lives at `keyboards/crkbd/keymaps/keebv2/`. `scripts/flash-keebv2.ps1` copies it into the local QMK tree. There is no second copy of the keymap in the repo.
 - Ask before modifying keymaps the user has not requested.
+- Check every keymap change against `LAYOUT-PREFERENCES.md` (David's cross-keyboard rules, 2026-12-06) and update its "differ today" table.
 - VIA overrides `keymap.c` after flashing. Save a VIA export as `firmware-out/wired-corne/via-layout-<date>.json` after every flash or live edit (none saved since the 4-layer era; the old exports were removed 2026-12-06).
 - Everything removed in the 2026-12-06 cleanup is in git at tag `before-cleanup-2026-12-06`.

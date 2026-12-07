@@ -17,4 +17,5 @@
 /keyboards/explorerkb/blank/keymaps/dave/*.h -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /keyboards/explorerkb/blank/keymaps/dave/rules.mk -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /keyboards/explorerkb/blank/keymaps/dave/vial.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/keyboards/explorerkb/blank/keymaps/dave/*.patch -text
 /firmware-out/explorer-blank/**/*.json -text

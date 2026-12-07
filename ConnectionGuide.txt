@@ -16,7 +16,7 @@
 
 `C:\Users\dseib\Documents\Projects\Hardware\ZmkConfig`
 
-- **Layout source of truth:** `config/eyelash_corne.keymap` on `main`; the wired keebv2 source mirrors it in full since 2026-12-04 (build `firmware-out/wired-corne/crkbd_rev1_keebv2_v4-2_2026-12-04.hex`, not recorded as flashed; the last recorded build on the board is `fallback/`, five keys behind).
+- **Layout source of truth:** `config/eyelash_corne.keymap` on `main`; the wired keebv2 source mirrors it (build `firmware-out/wired-corne/crkbd_rev1_keebv2_v4-3_2026-12-07.hex`, flashed on both halves 2026-12-07; the build before it is in `fallback/`).
 - **Current firmware and layer picture:** `ZmkConfig/firmware-out/latest/` and `ZmkConfig/docs/eyelash-corne-layers.png` (see `ZmkConfig/README.md`)
 - **CI:** GitHub Actions `firmware.zip` UF2s
 - **Flash:** UF2 mass-storage (nice!nano / XIAO `XIAO-SENSE`)

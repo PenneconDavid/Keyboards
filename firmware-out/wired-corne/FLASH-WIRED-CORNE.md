@@ -13,7 +13,7 @@ orientation was confirmed by the user on 2026-10-18 ("this looks good now").
 
 | Item | Where |
 |---|---|
-| The firmware | **`firmware-out\wired-corne\crkbd_rev1_keebv2_v4-2_2026-12-04.hex`** (2026-12-04: the keymap caught up with the wireless Corne, same OLED code). Use the same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. |
+| The firmware | **`firmware-out\wired-corne\crkbd_rev1_keebv2_v4-3_2026-12-07.hex`** (2026-12-07: the keymap matches the wireless Corne, with `=` on the game layers and the corner exit on every game layer; same OLED code). Use the same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. |
 | Rollback firmware | `firmware-out\wired-corne\fallback\crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` (the build this guide was written for, approved 2026-10-18) |
 | QMK Toolbox | https://github.com/qmk/qmk_toolbox/releases → `qmk_toolbox_install.exe` (installer) or `qmk_toolbox.exe` (portable) |
 | A data USB cable | charge-only cables are the number-one "it does not show up" cause |
@@ -84,6 +84,19 @@ is active and pass it:
 
 `-BuildOnly` compiles without flashing. The script also sets the three environment variables the
 QMK MSYS CLI needs when run from a normal PowerShell.
+
+## Method C: `tools/flash_hex.py` (no reset button)
+
+From `firmware-out/wired-corne`, with USB in one half and TRRS unplugged:
+
+```powershell
+python tools/flash_hex.py flash crkbd_rev1_keebv2_v4-3_2026-12-07.hex
+```
+
+It turns that half's outer top corner key into a bootloader key over VIA and asks you to press it,
+then waits for the COM port and runs avrdude with the given hex (no rebuild). Repeat for the other
+half. `python tools/flash_hex.py backup <file.json>` saves the keymap a half holds. Used for the
+v4-3 flash on 2026-12-07. The keebv2 builds do not answer VIA's own "jump to bootloader" command.
 
 ## After flashing: what to check
 

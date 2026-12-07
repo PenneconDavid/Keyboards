@@ -3,7 +3,7 @@
  *
  * Mirrors the wireless Eyelash Corne ZMK keymap v4.1 (ZmkConfig main, config/eyelash_corne.keymap,
  * signed off and hardware-tested 2026-10-17) plus its 2026-10-19 to 10-21 changes, ported here on
- * 2026-12-04: Base right inner thumb = Space; Symbols corners ~ (top-left), Del (top-right),
+ * 2026-12-04 (2026-12-07 changes below): Base right inner thumb = Space; Symbols corners ~ (top-left), Del (top-right),
  * Ctrl (bottom-left); ^ and & on the Symbols C and V keys. The wired board has no encoder and no 5-way stick,
  * so the 48 ZMK positions map onto 42 keys: the six stick/encoder bindings (volume knob, mute,
  * arrows + Enter on Base, mouse movement + left click elsewhere) have no home here and are dropped.
@@ -13,7 +13,7 @@
  *   0 _BASE       QWERTY. Thumbs: GUI | Fn/Bksp | Symbols/Space || Space | Enter | RAlt
  *   1 _SYM        hold Space. Symbols left, numpad right, Tab / Enter / Shift+Tab on the right thumbs.
  *   2 _GAME_WASD  gaming left half (Tab on T, M on R, thumbs R H Space) with Alt on the G key;
- *                 right half = slots 1-0, Esc, exit, Enter.
+ *                 right half = slots 1-0, =, Esc, exit, Enter.
  *   3 _FN         hold Backspace. F-keys, nav, lighting/media, Excel helpers, game selectors.
  *   4 _ARC        Arc Raiders overlay on _GAME_WASD: G back on the G key.
  *   5 _GAME_ESDF  hand on ESDF (keys send WASD); Esc/Shift/Ctrl on the pinky column;
@@ -21,11 +21,13 @@
  *   6 _ARC_E      Arc Raiders overlay on _GAME_ESDF: empty today, exists so a game can add keys.
  *
  * Enter a game: hold Backspace (Fn) and tap ARC / WASD / ESDF / ARC-E on the right bottom row.
- * Leave a game: right inner thumb (TO(0)), or the left Esc + the right Esc (top-right corner)
- * together (combo, 50 ms window, 150 ms prior idle, game layers only).
+ * Leave a game: right inner thumb (TO(0)), or both top corner keys together on any game layer
+ * (on the ESDF layers also the left Esc + the top-right corner). Combo, 50 ms window, 150 ms
+ * prior idle, game layers only.
+ * 2026-12-07 (David): = right of 0 on the game layers; the corner exit works on every game layer.
  *
  * VIA stays enabled (7 dynamic layers). VIA overrides this file after the first flash, so export a
- * dated JSON into layouts/via/ after flashing and after every live edit.
+ * dated JSON as firmware-out/wired-corne/via-layout-<date>.json after flashing and every live edit.
  */
 #include QMK_KEYBOARD_H
 
@@ -60,7 +62,7 @@ tap_dance_action_t tap_dance_actions[] = {
 
 #define SFT_CAP TD(TD_SFT_CAPS)
 
-// Right half in every game base: slots 1-5 on the top row, 6-0 on the home row, Esc in the
+// Right half in every game base: slots 1-5 on the top row, 6-0 and = on the home row, Esc in the
 // top-right corner (also half of the exit combo), bottom row inert. Right thumbs: exit (inner),
 // Enter (middle), inert (outer). Left thumbs: R (reload), H (put item away), Space.
 // (Written out per layer: the LAYOUT macro cannot take comma-containing macros as arguments.)
@@ -82,7 +84,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [_GAME_WASD] = LAYOUT_split_3x6_3(
         KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_M,    KC_TAB,                    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_ESC,
-        KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_LALT,                   KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_NO,
+        KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_LALT,                   KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_EQL,
         KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                      KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
                                             KC_R,    KC_H,    KC_SPC,           TO(_BASE), KC_ENT, KC_NO
     ),
@@ -107,7 +109,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // on the pinky column (physical Q/A/Z). Far-left column: Tab (inventory), M (map), Alt (dodge).
     [_GAME_ESDF] = LAYOUT_split_3x6_3(
         KC_TAB,  KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_R,                      KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_ESC,
-        KC_M,    KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_NO,
+        KC_M,    KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_EQL,
         KC_LALT, KC_LCTL, KC_X,    KC_C,    KC_V,    KC_B,                      KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
                                             KC_R,    KC_H,    KC_SPC,           TO(_BASE), KC_ENT, KC_NO
     ),
@@ -122,7 +124,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 // ----------------------------------------------------------------------------------------------
-// Game exit combo: left Esc + right Esc (top-right corner) = TO(_BASE).
+// Game exit combos = TO(_BASE): both top corners on every game layer; on the ESDF layers also
+// the left Esc (the Q key) + the top-right corner.
 // COMBO_ONLY_FROM_LAYER 0 (config.h) identifies the keys by their Base keycodes, so the two Esc
 // keys are distinct: the left corner is KC_ESC on the WASD layers and KC_Q on the ESDF layers,
 // the right corner is KC_BSPC. combo_should_trigger() limits each combo to its game layers, so
@@ -150,8 +153,8 @@ bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode
         return false;
     }
     switch (combo_index) {
-        case CB_EXIT_WASD:
-            return layer_state_is(_GAME_WASD);
+        case CB_EXIT_WASD: // the two top corners
+            return layer_state_is(_GAME_WASD) || layer_state_is(_GAME_ESDF);
         case CB_EXIT_ESDF:
             return layer_state_is(_GAME_ESDF);
     }

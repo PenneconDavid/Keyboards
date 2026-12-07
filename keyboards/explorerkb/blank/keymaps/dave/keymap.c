@@ -24,11 +24,34 @@
  *   TP_SNIPE            hold: pointer at one quarter speed for precise work.
  *   TP_TAPT             toggle tap-to-click on the trackpad, saved.
  *   TP_TCHU / TP_TCHD   touch sensitivity (sensor ADC attenuation 4X..1X), saved. Stock is 2X.
- * Speed uses the Cirque driver's relative-mode scale; nothing else in the driver is changed.
+ * Speed uses the Cirque driver's scale (positions per pad width in absolute mode).
+ *
+ * Added 2026-12-06 (layout rules: Keyboards/LAYOUT-PREFERENCES.md):
+ *   TP_STLK   Steer lock: tap = right button stays down; tap again, press Steer (Right click) or
+ *             leave the WoW layer = let go.
+ *   TP_DRAG   Drag lock: tap = left button stays down; tap again or press either click = let go.
+ *   Hold Fn (layer 2): sliding on the trackpad scrolls instead of moving the pointer.
+ *   On the game layers (WoW 3, ARC 4) pressing both top outer corner keys together returns to
+ *   Base. The first corner key is sent as usual, the second is not.
+ *   Tap-then-drag itself lives in the trackpad driver (see config.h).
  * ------------------------------------------------------------------------------------------- */
 #include "drivers/sensors/cirque_pinnacle_regdefs.h"
 
-enum custom_keycodes { TP_FAST = QK_KB_0, TP_SLOW, TP_SNIPE, TP_TAPT, TP_TCHU, TP_TCHD };
+enum custom_keycodes { TP_FAST = QK_KB_0, TP_SLOW, TP_SNIPE, TP_TAPT, TP_TCHU, TP_TCHD, TP_STLK, TP_DRAG };
+
+#define FN_LAYER 2
+#define WOW_LAYER 3
+#define ARC_LAYER 4
+/* Top outer corners in the matrix: left half row 1 column 0, right half row 6 column 0. */
+#define CORNER_L_ROW 1
+#define CORNER_R_ROW 6
+#define CORNER_COL 0
+/* Fn scrolling: one wheel step per (scale / FN_SCROLL_DIV) of finger travel, about 2 mm. */
+#define FN_SCROLL_DIV 16
+
+static bool steer_lock = false;
+static bool drag_lock  = false;
+static bool corner_l = false, corner_r = false;
 
 extern bool touchpad_init;
 bool        cirque_pinnacle_set_adc_attenuation(uint8_t adcGain);
@@ -92,9 +115,58 @@ void keyboard_post_init_user(void) {
     }
 }
 
+layer_state_t layer_state_set_user(layer_state_t state) {
+    if (steer_lock && !layer_state_cmp(state, WOW_LAYER)) {
+        steer_lock = false;
+        unregister_code(KC_BTN2);
+    }
+    return state;
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     const bool pressed = record->event.pressed;
+    const keypos_t pos = record->event.key;
+
+    if (pos.col == CORNER_COL && pos.row == CORNER_L_ROW) corner_l = pressed;
+    if (pos.col == CORNER_COL && pos.row == CORNER_R_ROW) corner_r = pressed;
+    if (pressed && corner_l && corner_r && (layer_state_is(WOW_LAYER) || layer_state_is(ARC_LAYER))) {
+        layer_move(0);
+        return false;
+    }
+
     switch (keycode) {
+        case TP_STLK:
+            if (pressed) {
+                steer_lock = !steer_lock;
+                if (steer_lock) {
+                    register_code(KC_BTN2);
+                } else {
+                    unregister_code(KC_BTN2);
+                }
+            }
+            return false;
+        case TP_DRAG:
+            if (pressed) {
+                drag_lock = !drag_lock;
+                if (drag_lock) {
+                    register_code(KC_BTN1);
+                } else {
+                    unregister_code(KC_BTN1);
+                }
+            }
+            return false;
+        case KC_BTN1:
+            /* Its release lets go of the left button, so a held Drag lock ends here. */
+            if (!pressed) drag_lock = false;
+            return true;
+        case KC_BTN2:
+            if (pressed && drag_lock) {
+                drag_lock = false;
+                unregister_code(KC_BTN1);
+            }
+            /* Its release lets go of the right button, so a held Steer lock ends here. */
+            if (!pressed) steer_lock = false;
+            return true;
         case TP_FAST:
             if (pressed && tp_cfg.speed < TP_SPEED_MAX) {
                 tp_cfg.speed++;
@@ -141,6 +213,20 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
     if (tp_cfg.tap_off) {
         mouse_report.buttons = 0;
+    }
+    if (layer_state_is(FN_LAYER)) {
+        /* Finger up scrolls up, finger right scrolls right. */
+        static int16_t acc_h = 0, acc_v = 0;
+        int16_t        step = tp_speeds[tp_cfg.speed] / FN_SCROLL_DIV;
+        acc_h += mouse_report.x;
+        acc_v -= mouse_report.y;
+        mouse_report.h = acc_h / step;
+        mouse_report.v = acc_v / step;
+        acc_h %= step;
+        acc_v %= step;
+        mouse_report.x = 0;
+        mouse_report.y = 0;
+        return mouse_report;
     }
     if (tp_snipe) {
         static int16_t rem_x = 0, rem_y = 0;
