@@ -26,6 +26,9 @@ this page first.
   single-key exit beside it is fine where a board has one (David, 2026-12-07: "I'm fine with
   keeping both"); the corners must always work.
 - Volume stays reachable while playing where the board has room (knob press = Mute at least).
+- **WoW auto-run is the `` ` `` key** (unshifted; David, 2026-12-09: "that is my auto run key in
+  WoW"). On the WoW layers it sits on the right half, on the inner key of the bottom letter row
+  (where N is on Base): Cornes and Explorer. Not asked for on the HPD.
 
 | What it is for | Layer | Entry key |
 |---|---|---|
@@ -36,9 +39,13 @@ this page first.
 
 ## 3. Pointer boards (HPD trackball, Explorer trackpad)
 
-- Left and Right click on the left hand, so the pointing hand only points.
+- Left and Right click on the left hand, so the pointing hand only points. On a trackpad a tap is
+  a left click and a tap in the corner a right click as well (David, 2026-12-09: he missed a right
+  click on the trackpad hand, "while playing WoW on the WoW layer/in general").
 - Fn + Down / Up = pointer slower / faster, saved on the board.
-- Scrolling with the pointer only while a key is held; never a mode that stays on.
+- Scrolling with the pointer only while a key is held; never a mode that stays on. One exception
+  David asked for on 2026-12-09: on the Explorer's Base layer, sliding along the right edge of
+  the trackpad scrolls.
 - Knob: volume on Base, mouse wheel on the other layers.
 - WoW: Steer (hold = Right click held) and Steer lock (tap on, tap off; lets go when you leave
   WoW) on the left thumb row next to Space.
@@ -58,4 +65,7 @@ the Cornes' OLEDs / stick / ARC layers, the Explorer's touch-sensitivity keys, R
 | Wireless Corne | Until its 2026-12-07 dongle build is flashed: on the ESDF layers the exit is left Esc (second key) + top-right corner, not both corners. (Its GAME_WASD exit that did not fire was a layer order changed by accident in ZMK Studio; David put it back 2026-12-07.) The wired Corne is in line since its v4-3 flash of 2026-12-07 | If David flashes the dongle; optional |
 | HPD (`pc_tv_v5`) | Exit is Fn + B, not the corners (its corners are Esc and Backspace) | Next HPD build |
 | HPD | Knob is volume on Fn as well as Base (keeps volume reachable in games) | Kept on purpose |
-| Explorer | None: in line since the 2026-12-06 build (on the keyboard now: its 2026-12-07 pointer fix, flashed 2026-12-08) | — |
+| Explorer | Until its 2026-12-09 build is flashed: no right click on the trackpad, no edge scrolling, no `` ` `` on WoW | When David asks for the flash |
+| Wired Corne | Until v4-4 is flashed (or the key is set in VIA): no `` ` `` on the game layers | When David asks for the flash |
+| Wireless Corne | Until a dongle build with it is flashed (or the key is set in ZMK Studio): no `` ` `` on the game layers | David's choice |
+| HPD (`pc_tv_v5`) | No `` ` `` auto-run key on WoW (asked for on the Cornes and the Explorer only) | If David asks |

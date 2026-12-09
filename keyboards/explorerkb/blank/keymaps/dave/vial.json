@@ -40,6 +40,11 @@
       "name": "Drag lock",
       "title": "Left button stays down for dragging; tap again or click to let go",
       "shortName": "Drag\nlock"
+    },
+    {
+      "name": "TP Corner",
+      "title": "Trackpad: move the right-click corner (top right, bottom right, bottom left, top left; saved)",
+      "shortName": "TP\nCrnr"
     }
   ],
   "matrix": {

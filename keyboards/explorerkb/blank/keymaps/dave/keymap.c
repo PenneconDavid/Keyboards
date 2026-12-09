@@ -34,10 +34,17 @@
  *   On the game layers (WoW 3, ARC 4) pressing both top outer corner keys together returns to
  *   Base. The first corner key is sent as usual, the second is not.
  *   Tap-then-drag itself lives in the trackpad driver (see config.h).
+ *
+ * Added 2026-12-09 (David: "bringing the corner tap back on every layer and also the edge strip
+ * scrolling on the base layer"):
+ *   A tap in one corner of the trackpad is a right click, on every layer. TP_CRNR moves that
+ *   corner (top right, bottom right, bottom left, top left), saved.
+ *   On Base, a stroke that starts on the right edge of the trackpad and runs along it scrolls.
+ *   Both are worked out in the trackpad driver from where the touch starts.
  * ------------------------------------------------------------------------------------------- */
 #include "drivers/sensors/cirque_pinnacle_regdefs.h"
 
-enum custom_keycodes { TP_FAST = QK_KB_0, TP_SLOW, TP_SNIPE, TP_TAPT, TP_TCHU, TP_TCHD, TP_STLK, TP_DRAG };
+enum custom_keycodes { TP_FAST = QK_KB_0, TP_SLOW, TP_SNIPE, TP_TAPT, TP_TCHU, TP_TCHD, TP_STLK, TP_DRAG, TP_CRNR };
 
 #define FN_LAYER 2
 #define WOW_LAYER 3
@@ -64,6 +71,11 @@ static const uint8_t tp_touch_levels[] = {EXTREG__TRACK_ADCCONFIG__ADC_ATTENUATE
 #define TP_TOUCH_DEFAULT 2
 #define TP_TOUCH_MAX 3
 #define TP_MAGIC 0xD7
+/* Right-click corner as David sees it: 0 top right, 1 bottom right, 2 bottom left, 3 top left.
+ * The driver wants it in the sensor's frame (bit 0 = high X, bit 1 = high Y). The pad is mounted
+ * with POINTING_DEVICE_ROTATION_270: pointer x = -sensor y, pointer y = sensor x, so the right
+ * side is low sensor Y and the top is low sensor X. */
+static const uint8_t tp_corners[] = {0, 1, 3, 2};
 
 typedef union {
     uint32_t raw;
@@ -73,6 +85,7 @@ typedef union {
         uint8_t tap_off : 1;
         uint8_t reserved : 1;
         uint8_t magic;
+        uint8_t corner : 2;
     };
 } tp_config_t;
 
@@ -88,6 +101,10 @@ static void tp_defaults(void) {
 
 static void tp_apply_speed(void) {
     cirque_pinnacle_set_scale(tp_speeds[tp_cfg.speed]);
+}
+
+static void tp_apply_corner(void) {
+    cirque_pinnacle_set_tap_corner(tp_corners[tp_cfg.corner]);
 }
 
 /* Same order as cirque_pinnacle_init(): set attenuation, recalibrate, re-enable the data feed. */
@@ -110,6 +127,7 @@ void keyboard_post_init_user(void) {
         tp_defaults();
     }
     tp_apply_speed();
+    tp_apply_corner();
     if (tp_cfg.touch != TP_TOUCH_DEFAULT) {
         tp_apply_touch();
     }
@@ -190,6 +208,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 eeconfig_update_user(tp_cfg.raw);
             }
             return false;
+        case TP_CRNR:
+            if (pressed) {
+                tp_cfg.corner++; /* two bits: wraps from top left back to top right */
+                tp_apply_corner();
+                eeconfig_update_user(tp_cfg.raw);
+            }
+            return false;
         case TP_TCHU:
             if (pressed && tp_cfg.touch < TP_TOUCH_MAX) {
                 tp_cfg.touch++;
@@ -208,6 +233,21 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 
+/* Turns finger travel into wheel steps: finger up scrolls up, finger right scrolls right. */
+static report_mouse_t tp_scroll(report_mouse_t mouse_report, bool sideways) {
+    static int16_t acc_h = 0, acc_v = 0;
+    int16_t        step = tp_speeds[tp_cfg.speed] / FN_SCROLL_DIV;
+    acc_h = sideways ? acc_h + mouse_report.x : 0;
+    acc_v -= mouse_report.y;
+    mouse_report.h = acc_h / step;
+    mouse_report.v = acc_v / step;
+    acc_h %= step;
+    acc_v %= step;
+    mouse_report.x = 0;
+    mouse_report.y = 0;
+    return mouse_report;
+}
+
 /* Runs on the trackpad's own report, before the mouse-button keys are merged in, so turning
  * tap-to-click off never affects the LClick / RClick keys. */
 report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
@@ -215,18 +255,19 @@ report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
         mouse_report.buttons = 0;
     }
     if (layer_state_is(FN_LAYER)) {
-        /* Finger up scrolls up, finger right scrolls right. */
-        static int16_t acc_h = 0, acc_v = 0;
-        int16_t        step = tp_speeds[tp_cfg.speed] / FN_SCROLL_DIV;
-        acc_h += mouse_report.x;
-        acc_v -= mouse_report.y;
-        mouse_report.h = acc_h / step;
-        mouse_report.v = acc_v / step;
-        acc_h %= step;
-        acc_v %= step;
-        mouse_report.x = 0;
-        mouse_report.y = 0;
-        return mouse_report;
+        return tp_scroll(mouse_report, true);
+    }
+    if (get_highest_layer(layer_state) == 0) {
+        /* Base only: a stroke that starts on the right edge and runs along it is the wheel. Until
+         * the driver knows which way the finger is going (about 1.5 mm) nothing moves. */
+        switch (cirque_pinnacle_edge_state()) {
+            case CIRQUE_PINNACLE_EDGE_SCROLL:
+                return tp_scroll(mouse_report, false);
+            case CIRQUE_PINNACLE_EDGE_PENDING:
+                mouse_report.x = 0;
+                mouse_report.y = 0;
+                return mouse_report;
+        }
     }
     if (tp_snipe) {
         static int16_t rem_x = 0, rem_y = 0;

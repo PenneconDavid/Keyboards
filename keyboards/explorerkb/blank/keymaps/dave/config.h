@@ -30,3 +30,13 @@
 #undef POINTING_DEVICE_GESTURES_SCROLL_ENABLE
 #define MOUSE_EXTENDED_REPORT
 #define CIRQUE_PINNACLE_TRACK_BY_TOUCH
+
+/* Dave 2026-12-09: the corner tap for right click is back, now done by the firmware (the driver
+ * patch; the corner is chosen in keymap.c), and a scroll strip on the right edge of the pad for
+ * the Base layer. With POINTING_DEVICE_ROTATION_270 the right edge is the sensor's low-Y side
+ * (side 2). The two sizes are percentages of the pad radius, measured from the centre: the corner
+ * starts 55 % out along its diagonal (about 9 mm deep), the strip 65 % out (about 7 mm wide).
+ * Neither has been tried on the pad yet; these are the numbers to change. */
+#define CIRQUE_PINNACLE_EDGE_SCROLL_SIDE 2
+#define CIRQUE_PINNACLE_CORNER_TAP_PCT 55
+#define CIRQUE_PINNACLE_EDGE_SCROLL_PCT 65

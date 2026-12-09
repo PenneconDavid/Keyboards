@@ -58,6 +58,7 @@ K.update({"~": S("`"), "!": S("1"), "@": S("2"), "#": S("3"), "$": S("4"), "%": 
           # custom keycodes of keymap `dave` (QK_KB_0 = 0x7E00): trackpad tuning, Steer lock, Drag lock
           "TP_FAST": 0x7E00, "TP_SLOW": 0x7E01, "TP_SNIPE": 0x7E02, "TP_TAPT": 0x7E03,
           "TP_TCHU": 0x7E04, "TP_TCHD": 0x7E05, "STLK": 0x7E06, "DRAG": 0x7E07,
+          "TP_CRNR": 0x7E08,  # moves the trackpad's right-click corner (firmware of 2026-12-09 on)
           "STEER": K["BTN2"]})  # Steer is Right click held; named apart only for the picture
 NAME = {v: k for k, v in K.items() if k != "STEER"}
 
@@ -92,7 +93,7 @@ LAYOUT = {
         right=["HOME PGDN PGUP  END  PSCR BSPC",
                "LEFT DOWN UP    RGHT DEL  CAPS",
                "INS  A-=  TO4   F6      TP_TCHD TP_TCHU",   # ARC, F6, touch sensitivity -/+
-               "TAB  __   S-TAB TP_SLOW TP_FAST --"],       # pointer speed -/+ on Down/Up
+               "TAB  __   S-TAB TP_SLOW TP_FAST TP_CRNR"],  # pointer speed -/+ on Down/Up, right-click corner
         knob_click="__"),
     3: dict(  # WoW (Fn + T; both top corners together = back to Base)
         left=["ESC  1  2  3  4    5",
@@ -101,7 +102,7 @@ LAYOUT = {
               "LCTL Z  X  STLK STEER SPC"],               # Steer lock, Steer (hold), Space as on the HPD
         right=["__  __  __ __ __  __",
                "__  __  __ __ __  __",
-               "__  __  __ __ __  __",
+               "`   __  __ __ __  __",                      # ` = David's auto-run key in WoW (2026-12-09)
                "C   ENT B  V  NUM PSCR"],
         knob_click="__"),
     4: dict(  # ARC (Fn + comma; both top corners together = back to Base). Left half = Corne ARC layer.

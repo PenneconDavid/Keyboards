@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 KEYMAP = os.path.join(ROOT, "keyboards", "crkbd", "keymaps", "keebv2", "keymap.c")
-FIRMWARE = "crkbd_rev1_keebv2_v4-3_2026-12-07.hex"
+FIRMWARE = "crkbd_rev1_keebv2_v4-4_2026-12-09.hex"
 
 # Layer shown underneath a transparent key. The ARC overlays sit on their game base
 # (ENTER_ARC = layer_move(_GAME_WASD) + layer_on(_ARC)); everything else sits on Base.

@@ -8,13 +8,14 @@ left half the rotary knob. USB `FEED:0000`, serial `vial:f64c2b3c`, Vial UID `39
 
 | What | File | State |
 |---|---|---|
+| **Built, not flashed** | `explorer_corner-tap-edge-scroll_2026-12-09.uf2` (sha256 `9d08817abd1110aa…`), both halves | Built 2026-12-09 at David's request, zero warnings: the 2026-12-07 build plus the corner tap for right click (every layer), a scroll strip on the right edge of the trackpad (Base only) and a key that moves the right-click corner (see "Trackpad"). **Not flashed, nothing in it tried on the pad.** It goes with the 2026-12-09 layout below |
 | **On the keyboard** | `explorer_tap-drag-steer_2026-12-07.uf2` (sha256 `7ff464aed993fdb0…`), both halves | Built 2026-12-07, zero warnings: the 2026-12-06 build plus three pointer fixes (see "Trackpad"). **Flashed on both halves 2026-12-08** by Claude at David's request (knob half, then trackpad half; each came back on USB with 6 layers). **Confirmed by David 2026-12-09:** "tested out the explorer board and it's good". He misses a way to right-click from the trackpad hand, in WoW and in general (the corner tap went with the 2026-12-06 build); options proposed that day, nothing changed yet. A rebuild on 2026-12-08 differed from this file only in the build-date stamp |
 | Before it | The 2026-12-06 build (not kept; same keys) | On the keyboard 2026-12-06 to 2026-12-08. David, 2026-12-07: tap-then-drag and Fn scrolling "worked fine", but the pointer "sometimes just stops" crossing the screen or near the pad edge, worse with Speed+ |
-| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The 2026-12-06 layout, written again after the 2026-12-08 flash (245/245 keys verified). Pointer speed and touch are back at their defaults until David sets them. A flash resets it: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
-| **Layer picture** | `layers.png` | The 2026-12-06 layout, drawn from `explorer_keymap.py` |
+| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The file now holds the **2026-12-09 layout**: the 2026-12-06 layout plus `` ` `` on WoW (David's auto-run key) and the right-click corner key on Fn. **On the keyboard: still the 2026-12-06 layout** (written after the 2026-12-08 flash, 245/245 keys verified); the new one goes on with the next flash. A flash resets the layout, pointer speed and touch: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
+| **Layer picture** | `layers.png` | The 2026-12-09 layout (two keys more than the keyboard has today), drawn from `explorer_keymap.py` |
 | Fallback | [`fallback/`](fallback/README.md) `explorer_6layer_trackpad-keys_389bacfa.uf2` with the 2026-12-04 layout | On the board 2026-12-04 to 2026-12-06. David, 2026-12-04: "All works"; 2026-12-06: "wasn't bad to play with" (WoW). Flash it back if the new build misbehaves |
 
-The factory firmware left `fallback/` on 2026-12-09, when David confirmed this build (in git at commit `33ef293`).
+The factory firmware stays in `fallback/` for good (David, 2026-12-09: "it may be helpful to have stored").
 
 ## Rules for this board
 
@@ -27,7 +28,7 @@ The factory firmware left `fallback/` on 2026-12-09, when David confirmed this b
 - **A firmware flash resets the stored keymap and the saved trackpad speed / touch settings.** Run
   `explorer_keymap.py apply` afterwards and set the speed again with Fn + Down / Up.
 
-## Layout (2026-12-06)
+## Layout (2026-12-09; on the keyboard after the next flash)
 
 Follows [LAYOUT-PREFERENCES.md](../../LAYOUT-PREFERENCES.md); the typing layers mirror the Eyelash
 Corne keymap v4.1 (`ZmkConfig/config/eyelash_corne.keymap`), adapted to the extra row. Source of
@@ -39,10 +40,13 @@ truth: `LAYOUT` in `explorer_keymap.py`; `tools/render_layers.py` redraws `layer
 - **2 Fn** (hold Bksp): F-keys and media left, navigation right. **While Fn is held, sliding on the
   trackpad scrolls** (finger up = scroll up). `Fn + T` = WoW, `Fn + ,` = ARC, `Fn + .` = F6.
   `Fn + Left click key` = Drag lock. `Fn + Down / Up` = pointer speed slower / faster.
-  `Fn + /` and `Fn + Tab` = touch sensitivity − / +.
+  `Fn + /` and `Fn + Tab` = touch sensitivity − / +. `Fn + →` (bottom-right corner key) = move
+  the trackpad's right-click corner (2026-12-09).
 - **3 WoW** (`Fn + T`): left half shifted down one row with 1–5 on top; bottom-left row Ctrl, Z, X,
   Steer lock, Steer (hold = Right click held), Space, as on the HPD. Right half passes through to
-  Base except its thumb row: C, Enter, B, V, Num Lock, PrtSc. Knob = scroll wheel.
+  Base except its thumb row: C, Enter, B, V, Num Lock, PrtSc, and (2026-12-09) `` ` `` on the inner
+  key of the row above it, where N is on Base: David's auto-run key in WoW, the same key as on the
+  Cornes. Knob = scroll wheel.
 - **4 ARC** (`Fn + ,`): left half is the Corne ARC layer (Esc Q W E M Tab / Shift A S D F G / Ctrl Z
   X C V B), thumbs R H Space, Alt on the outer corner; right half 1–5, 6–0, Esc. Knob = volume.
 - **Leaving WoW or ARC:** press both top outer corner keys together (top-left Esc + top-right). The
@@ -55,7 +59,18 @@ truth: `LAYOUT` in `explorer_keymap.py`; `tools/render_layers.py` redraws `layer
 
 - **Tap = click. Tap, then touch again within 0.2 s and slide = drag; lift to drop. Tap twice =
   double click.** The firmware reads finger positions (Cirque absolute mode) and does this itself;
-  the trackpad's corner tap for right-click no longer exists (Right click is on the left hand).
+  the chip's own corner tap for right-click went with the 2026-12-06 build.
+- **In the 2026-12-09 build (not flashed): a tap in the top-right corner = right click**, on every
+  layer. Tap there, then touch again and slide = drag with the right button (in WoW: steer). The
+  corner is the part of the pad more than 55 % of the radius out along the diagonal, about 9 mm
+  deep. `Fn + →` moves it: top right, bottom right, bottom left, top left, saved. The chip's old
+  corner was fixed in the sensor's own frame, which on this board (pad turned 270°) is most
+  likely the bottom right as David sees it; that is why the corner can be moved.
+- **In the 2026-12-09 build: on Base, a stroke that starts on the right edge of the pad and runs
+  along it scrolls** (finger up = scroll up, same speed as Fn scrolling). The strip is the part
+  more than 65 % of the radius out to the right, about 7 mm wide. A stroke that starts there but
+  heads across the pad moves the pointer as usual (decided over the first 1.5 mm). A tap in the
+  strip is still a click. Not on the other layers. Both sizes are in the keymap's `config.h`.
 - Curved overlay, 270° rotation, as stock.
 - Pointer fixes in the 2026-12-07 build, for the stops David saw on the 2026-12-06 build:
   circular scroll is off (absolute mode had switched it on: a stroke starting in the outer third
@@ -74,6 +89,7 @@ Custom keycodes added by keymap `dave`; in Vial they are under "User".
 | TP Touch+ / TP Touch− | `0x7E04` / `0x7E05` | Touch sensitivity (sensor ADC attenuation 4X to 1X; stock 2X), saved. Too high can cause phantom touches | Fn + Tab / `/` |
 | Steer lock | `0x7E06` | Tap: right button stays down. Tap again, press Steer, or leave WoW: let go | WoW, bottom-left row |
 | Drag lock | `0x7E07` | Tap: left button stays down. Tap again or press a click key: let go | Fn + Left click key |
+| TP Corner | `0x7E08` | Moves the right-click corner of the trackpad one step: top right, bottom right, bottom left, top left; saved. Needs the 2026-12-09 build | Fn + → (bottom-right corner key) |
 | TP Sniper | `0x7E02` | Hold: pointer at quarter speed | not placed (David rarely uses one) |
 | TP Tap | `0x7E03` | Toggle tap-to-click, saved | not placed |
 
@@ -81,12 +97,13 @@ Custom keycodes added by keymap `dave`; in Vial they are under "User".
 
 | Path | What it is |
 |---|---|
-| `explorer_tap-drag-steer_2026-12-07.uf2` | The firmware to flash: keymap `dave` of 2026-12-07 with the trackpad driver patch |
+| `explorer_tap-drag-steer_2026-12-07.uf2` | The firmware on the keyboard: keymap `dave` of 2026-12-07 with the trackpad driver patch |
+| `explorer_corner-tap-edge-scroll_2026-12-09.uf2` | Built, not flashed: keymap `dave` of 2026-12-09 (corner tap, edge scroll strip, corner key) |
 | `explorer_keymap.py` | Layout source of truth and tool: `backup <file>`, `apply`, `verify`, `restore <file>` over raw HID. Needs this firmware |
 | `flash_uf2.py` | Flashes the half on USB (see "Flashing") |
 | `layers.png` | Layer picture (dark background) |
-| `SHA256SUMS` | Hash of the firmware |
-| `fallback/` | The 2026-12-04 build, with its layout tool and picture |
+| `SHA256SUMS` | Hashes of the two firmware files |
+| `fallback/` | The 2026-12-04 build (with its layout tool and picture), and the factory firmware with its tool and keymap backups |
 | `tools/render_layers.py` | Redraws `layers.png` from `explorer_keymap.py` |
 
 The Python tools need the `hid` module with `libhidapi-0.dll` from QMK MSYS (they add

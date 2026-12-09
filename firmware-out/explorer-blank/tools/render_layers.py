@@ -24,18 +24,18 @@ LABEL = {"--": "","ESC": "Esc", "BSPC": "Bksp", "TAB": "Tab", "SPC": "Space", "E
          "S-TAB": "Shift\nTab", "A-=": "Alt+=", "TO0": "Exit", "TO3": "WoW", "TO4": "ARC",
          "TP_FAST": "Speed+", "TP_SLOW": "Speed−", "TP_TCHU": "Touch+", "TP_TCHD": "Touch−",
          "WH_U": "scroll up", "WH_D": "scroll down",
-         "STLK": "Steer\nlock", "STEER": "Steer\n(hold)", "DRAG": "Drag\nlock"}
-ACCENT = {"TO0", "TO3", "TO4", "TP_FAST", "TP_SLOW", "TP_TCHU", "TP_TCHD", "FN/BSPC", "SYM/SPC", "STLK", "STEER", "DRAG"}
-TITLES = {0: ("Layer 0 · Base", "always on"), 1: ("Layer 1 · Symbols", "hold left Space"),
+         "STLK": "Steer\nlock", "STEER": "Steer\n(hold)", "DRAG": "Drag\nlock", "TP_CRNR": "R-click\ncorner"}
+ACCENT = {"TO0", "TO3", "TO4", "TP_FAST", "TP_SLOW", "TP_TCHU", "TP_TCHD", "TP_CRNR", "FN/BSPC", "SYM/SPC", "STLK", "STEER", "DRAG"}
+TITLES = {0: ("Layer 0 · Base", "always on · sliding along the right edge of the trackpad scrolls"), 1: ("Layer 1 · Symbols", "hold left Space"),
           2: ("Layer 2 · Fn", "hold Bksp · while held, the trackpad scrolls"),
           3: ("Layer 3 · WoW", "Fn + T, stays on · leave: both top corners together"),
           4: ("Layer 4 · ARC", "Fn + comma, stays on · leave: both top corners together")}
 
 # A proposal script may set these before calling main(): a different header, keys to outline in
 # yellow as {(layer, row, index 0-11)}, and note lines under the last layer.
-HEADER = "Explorer Keyboard Blank · firmware of 2026-12-06"
+HEADER = "Explorer Keyboard Blank · firmware of 2026-12-09"
 SUBHEADER = ("dim = passes through to Base   ·   blank = unused   ·   layer 5 is an empty spare   ·   "
-             "trackpad: tap = click, tap then slide = drag")
+             "trackpad: tap = click, top-right corner tap = right click, tap then slide = drag")
 CHANGED = set()
 FOOTER = []
 CHG = "#e3b341"

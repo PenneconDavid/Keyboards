@@ -47,7 +47,8 @@ Thumbs are written outer -> inner on the left and inner -> outer on the right.
   layer (on the ESDF layers also left Esc + the top-right corner). The combo needs both keys within
   50 ms after 150 ms with no other key press, and only exists on the game
   layers (so Esc, Q and Backspace have no combo delay anywhere else). `=` sits right of `0` on the
-  game layers since 2026-12-07.
+  game layers since 2026-12-07, and `` ` `` (auto-run in WoW) on the inner key of their right
+  bottom row since 2026-12-09 (build v4-4, not flashed).
 - Game layers are plain keycodes only: no layer-taps, no GUI, no way into Fn or Symbols.
 
 ### What differs from the ZMK board

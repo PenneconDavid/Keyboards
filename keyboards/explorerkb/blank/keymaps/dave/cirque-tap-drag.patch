@@ -1,8 +1,8 @@
 diff --git a/drivers/sensors/cirque_pinnacle_gestures.c b/drivers/sensors/cirque_pinnacle_gestures.c
-index ae3eca71..b2f79451 100644
+index ae3eca71..19c72712 100644
 --- a/drivers/sensors/cirque_pinnacle_gestures.c
 +++ b/drivers/sensors/cirque_pinnacle_gestures.c
-@@ -31,6 +31,73 @@ static cirque_pinnacle_features_t features = {.tap_enable = true, .circular_scro
+@@ -31,6 +31,124 @@ static cirque_pinnacle_features_t features = {.tap_enable = true, .circular_scro
  #if defined(CIRQUE_PINNACLE_TAP_ENABLE) && CIRQUE_PINNACLE_POSITION_MODE
  static trackpad_tap_context_t tap;
  
@@ -13,18 +13,59 @@ index ae3eca71..b2f79451 100644
 + * that time keeps it down until that finger lifts (drag). If that second touch is itself a tap,
 + * the button goes up for one report and down again (double click). Positions arrive only while
 + * the sensor has new data, so the button state lives here and the driver asks for it every
-+ * report through cirque_pinnacle_tap_drag_button(). */
++ * report through cirque_pinnacle_tap_drag_button().
++ *
++ * Added 2026-12-09, both decided by where a touch starts:
++ * - Corner tap: a tap that starts in one corner of the pad presses button 2 instead of button 1
++ *   (cirque_pinnacle_tap_drag_is_right()). Tap-then-drag and double tap work the same with it.
++ *   The corner is the part of the pad more than CIRQUE_PINNACLE_CORNER_TAP_PCT percent of the
++ *   radius out along that corner's diagonal; which corner is set by cirque_pinnacle_set_tap_corner().
++ * - Edge strip: a touch that starts more than CIRQUE_PINNACLE_EDGE_SCROLL_PCT percent of the
++ *   radius out toward one side (CIRQUE_PINNACLE_EDGE_SCROLL_SIDE) is reported through
++ *   cirque_pinnacle_edge_state(): PENDING until the finger has moved about 1.5 mm, then SCROLL if
++ *   it moved mostly along the edge, NONE if it moved mostly across it. A touch that continues a
++ *   tap (a drag) is never an edge touch. The keymap decides what to do with the state.
++ * Positions here are in the sensor's own frame, before POINTING_DEVICE_ROTATION_*. */
 +enum { DRAG_IDLE, DRAG_TAPPED, DRAG_HELD, DRAG_RETAP };
 +static struct {
 +    uint8_t  state;
 +    bool     moved;
++    bool     right;     /* the tap that is down is a corner tap: button 2 */
++    bool     in_corner; /* the current touch started in the corner */
++    uint8_t  edge;      /* CIRQUE_PINNACLE_EDGE_* of the current touch */
 +    uint16_t touch_timer, tap_timer, x0, y0;
 +} drag;
++static uint8_t tap_corner = CIRQUE_PINNACLE_TAP_CORNER_NONE;
++
++void cirque_pinnacle_set_tap_corner(uint8_t corner) {
++    tap_corner = corner;
++}
++
++bool cirque_pinnacle_tap_drag_is_right(void) {
++    return drag.right;
++}
++
++uint8_t cirque_pinnacle_edge_state(void) {
++    return drag.edge;
++}
 +
 +static report_mouse_t trackpad_tap(report_mouse_t mouse_report, pinnacle_data_t touchData) {
 +    if (touchData.touchDown != tap.touchDown) {
 +        tap.touchDown = touchData.touchDown;
 +        if (touchData.touchDown) {
++            /* Offsets from the centre of the pad; both axes are scaled to 0..scale. */
++            int16_t r  = cirque_pinnacle_get_scale() / 2;
++            int16_t ox = (int16_t)touchData.xValue - r, oy = (int16_t)touchData.yValue - r;
++            int32_t diag = (int32_t)((tap_corner & 1) ? ox : -ox) + (int32_t)((tap_corner & 2) ? oy : -oy);
++            /* diag / sqrt(2) is the distance out along the diagonal */
++            drag.in_corner   = tap_corner < CIRQUE_PINNACLE_TAP_CORNER_NONE && diag * 100000L > (int32_t)r * CIRQUE_PINNACLE_CORNER_TAP_PCT * 1414L;
++            drag.edge        = CIRQUE_PINNACLE_EDGE_NONE;
++#        ifdef CIRQUE_PINNACLE_EDGE_SCROLL_SIDE
++            int16_t out = (CIRQUE_PINNACLE_EDGE_SCROLL_SIDE == 0) ? -ox : (CIRQUE_PINNACLE_EDGE_SCROLL_SIDE == 1) ? ox : (CIRQUE_PINNACLE_EDGE_SCROLL_SIDE == 2) ? -oy : oy;
++            if (drag.state != DRAG_TAPPED && (int32_t)out * 100 > (int32_t)r * CIRQUE_PINNACLE_EDGE_SCROLL_PCT) {
++                drag.edge = CIRQUE_PINNACLE_EDGE_PENDING;
++            }
++#        endif
 +            drag.x0          = touchData.xValue;
 +            drag.y0          = touchData.yValue;
 +            drag.moved       = false;
@@ -38,13 +79,23 @@ index ae3eca71..b2f79451 100644
 +                drag.state = is_tap ? DRAG_RETAP : DRAG_IDLE;
 +            } else if (is_tap) {
 +                drag.state = DRAG_TAPPED;
++                drag.right = drag.in_corner;
 +            }
 +            drag.tap_timer = timer_read();
++            drag.edge      = CIRQUE_PINNACLE_EDGE_NONE;
 +        }
 +    } else if (touchData.touchDown && !drag.moved) {
 +        uint16_t limit = cirque_pinnacle_get_scale() / 24;
-+        if (abs((int16_t)(touchData.xValue - drag.x0)) > limit || abs((int16_t)(touchData.yValue - drag.y0)) > limit) {
++        uint16_t dx = abs((int16_t)(touchData.xValue - drag.x0)), dy = abs((int16_t)(touchData.yValue - drag.y0));
++        if (dx > limit || dy > limit) {
 +            drag.moved = true;
++#        ifdef CIRQUE_PINNACLE_EDGE_SCROLL_SIDE
++            if (drag.edge == CIRQUE_PINNACLE_EDGE_PENDING) {
++                /* sides 0 and 1 are the low-X / high-X sides, so "along the edge" is Y there */
++                uint16_t along = (CIRQUE_PINNACLE_EDGE_SCROLL_SIDE < 2) ? dy : dx, across = (CIRQUE_PINNACLE_EDGE_SCROLL_SIDE < 2) ? dx : dy;
++                drag.edge = (along >= across) ? CIRQUE_PINNACLE_EDGE_SCROLL : CIRQUE_PINNACLE_EDGE_NONE;
++            }
++#        endif
 +        }
 +    }
 +    return mouse_report;
@@ -76,7 +127,7 @@ index ae3eca71..b2f79451 100644
  static report_mouse_t trackpad_tap(report_mouse_t mouse_report, pinnacle_data_t touchData) {
      if (touchData.touchDown != tap.touchDown) {
          tap.touchDown = touchData.touchDown;
-@@ -47,6 +114,7 @@ static report_mouse_t trackpad_tap(report_mouse_t mouse_report, pinnacle_data_t
+@@ -47,6 +165,7 @@ static report_mouse_t trackpad_tap(report_mouse_t mouse_report, pinnacle_data_t
  
      return mouse_report;
  }
@@ -85,10 +136,10 @@ index ae3eca71..b2f79451 100644
  void cirque_pinnacle_enable_tap(bool enable) {
      features.tap_enable = enable;
 diff --git a/drivers/sensors/cirque_pinnacle_gestures.h b/drivers/sensors/cirque_pinnacle_gestures.h
-index d2aa206b..653bb70b 100644
+index d2aa206b..9925fe8f 100644
 --- a/drivers/sensors/cirque_pinnacle_gestures.h
 +++ b/drivers/sensors/cirque_pinnacle_gestures.h
-@@ -41,6 +41,16 @@ typedef struct {
+@@ -41,6 +41,34 @@ typedef struct {
  
  /* Enable/disable tap gesture */
  void cirque_pinnacle_enable_tap(bool enable);
@@ -99,28 +150,49 @@ index d2aa206b..653bb70b 100644
 +#        ifndef CIRQUE_PINNACLE_DRAG_TERM
 +#            define CIRQUE_PINNACLE_DRAG_TERM CIRQUE_PINNACLE_TAPPING_TERM
 +#        endif
-+/* Whether button 1 should be down in this report; called once per report. */
++/* Whether the tap button should be down in this report; called once per report. */
 +bool cirque_pinnacle_tap_drag_button(void);
++/* Which button that is: true = button 2 (the tap started in the corner), false = button 1. */
++bool cirque_pinnacle_tap_drag_is_right(void);
++
++/* Corner tap (2026-12-09). The corner is named in the sensor's own frame: bit 0 = high-X side,
++ * bit 1 = high-Y side; CIRQUE_PINNACLE_TAP_CORNER_NONE turns it off (the default). */
++#        define CIRQUE_PINNACLE_TAP_CORNER_NONE 4
++#        ifndef CIRQUE_PINNACLE_CORNER_TAP_PCT
++#            define CIRQUE_PINNACLE_CORNER_TAP_PCT 55
++#        endif
++void cirque_pinnacle_set_tap_corner(uint8_t corner);
++
++/* Edge strip (2026-12-09), on when CIRQUE_PINNACLE_EDGE_SCROLL_SIDE is defined:
++ * 0 = low-X side, 1 = high-X side, 2 = low-Y side, 3 = high-Y side (sensor frame). */
++#        ifndef CIRQUE_PINNACLE_EDGE_SCROLL_PCT
++#            define CIRQUE_PINNACLE_EDGE_SCROLL_PCT 65
++#        endif
++enum { CIRQUE_PINNACLE_EDGE_NONE, CIRQUE_PINNACLE_EDGE_PENDING, CIRQUE_PINNACLE_EDGE_SCROLL };
++uint8_t cirque_pinnacle_edge_state(void);
 +#    endif
  #endif
  
  #ifdef CIRQUE_PINNACLE_CIRCULAR_SCROLL_ENABLE
 diff --git a/quantum/pointing_device/pointing_device_drivers.c b/quantum/pointing_device/pointing_device_drivers.c
-index bf131c6e..1cf4a7b0 100644
+index bf131c6e..58550a9d 100644
 --- a/quantum/pointing_device/pointing_device_drivers.c
 +++ b/quantum/pointing_device/pointing_device_drivers.c
-@@ -263,7 +263,9 @@ report_mouse_t cirque_pinnacle_get_report(report_mouse_t mouse_report) {
+@@ -263,7 +263,12 @@ report_mouse_t cirque_pinnacle_get_report(report_mouse_t mouse_report) {
      mouse_xy_report_t report_x = 0, report_y = 0;
      static uint16_t   x = 0, y = 0, last_scale = 0;
  
 -#        if defined(CIRQUE_PINNACLE_TAP_ENABLE)
 +#        if defined(CIRQUE_PINNACLE_TAP_ENABLE) && defined(CIRQUE_PINNACLE_TAP_DRAG_ENABLE)
-+    mouse_report.buttons        = pointing_device_handle_buttons(mouse_report.buttons, cirque_pinnacle_tap_drag_button(), POINTING_DEVICE_BUTTON1);
++    bool tap_down  = cirque_pinnacle_tap_drag_button();
++    bool tap_right = tap_down && cirque_pinnacle_tap_drag_is_right(); /* corner tap = button 2 */
++    mouse_report.buttons = pointing_device_handle_buttons(mouse_report.buttons, tap_down && !tap_right, POINTING_DEVICE_BUTTON1);
++    mouse_report.buttons = pointing_device_handle_buttons(mouse_report.buttons, tap_right, POINTING_DEVICE_BUTTON2);
 +#        elif defined(CIRQUE_PINNACLE_TAP_ENABLE)
      mouse_report.buttons        = pointing_device_handle_buttons(mouse_report.buttons, false, POINTING_DEVICE_BUTTON1);
  #        endif
  #        ifdef POINTING_DEVICE_GESTURES_CURSOR_GLIDE_ENABLE
-@@ -297,10 +299,22 @@ report_mouse_t cirque_pinnacle_get_report(report_mouse_t mouse_report) {
+@@ -297,10 +302,22 @@ report_mouse_t cirque_pinnacle_get_report(report_mouse_t mouse_report) {
      cirque_pinnacle_scale_data(&touchData, scale, scale);
  
      if (!cirque_pinnacle_gestures(&mouse_report, touchData)) {

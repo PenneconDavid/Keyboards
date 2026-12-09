@@ -25,6 +25,8 @@
  * (on the ESDF layers also the left Esc + the top-right corner). Combo, 50 ms window, 150 ms
  * prior idle, game layers only.
  * 2026-12-07 (David): = right of 0 on the game layers; the corner exit works on every game layer.
+ * 2026-12-09 (David): ` on the inner key of the right bottom row of the game layers (his auto-run
+ * key in WoW).
  *
  * VIA stays enabled (7 dynamic layers). VIA overrides this file after the first flash, so export a
  * dated JSON as firmware-out/wired-corne/via-layout-<date>.json after flashing and every live edit.
@@ -85,7 +87,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_GAME_WASD] = LAYOUT_split_3x6_3(
         KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_M,    KC_TAB,                    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_ESC,
         KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_LALT,                   KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_EQL,
-        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                      KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
+        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                      KC_GRV,  KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
                                             KC_R,    KC_H,    KC_SPC,           TO(_BASE), KC_ENT, KC_NO
     ),
 
@@ -110,7 +112,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_GAME_ESDF] = LAYOUT_split_3x6_3(
         KC_TAB,  KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_R,                      KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_ESC,
         KC_M,    KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,                      KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_EQL,
-        KC_LALT, KC_LCTL, KC_X,    KC_C,    KC_V,    KC_B,                      KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
+        KC_LALT, KC_LCTL, KC_X,    KC_C,    KC_V,    KC_B,                      KC_GRV,  KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
                                             KC_R,    KC_H,    KC_SPC,           TO(_BASE), KC_ENT, KC_NO
     ),
 
