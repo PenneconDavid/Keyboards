@@ -42,13 +42,16 @@ To redraw a layer picture after a keymap change: `python firmware-out/<keyboard>
 The pictures show what the firmware source says. Edits made on a board in VIA, Vial or ZMK Studio
 are stored on the board and are not in the pictures.
 
-## Wired Corne hardware (confirmed by David, 2026-11-02)
+## Wired Corne hardware (confirmed by David, 2026-11-02; switches corrected 2026-12-09)
 
-- Switches: **Kailh Choc V2 Red** (low-profile; V2, not V1).
-- Keycaps: **low-profile keycaps**; exact brand and profile not yet recorded.
+- Switches: **Kailh Choc V1 Red** (low-profile, linear, 50 gf). Recorded as V2 until 2026-12-09,
+  when David's photo of one showed the two-slot V1 stem. Replacements must be Choc V1.
+- Keycaps: **low-profile keycaps**; David thinks they are FreeKittens Kailh caps (brand not verified).
 - Role: compact wired/travel Corne. David likes its appearance and portability, but types more
   comfortably on the wireless MX board's deeper travel, greater resistance and concave caps.
-- Wireless reference: **Akko V3 Matcha Green Pro switches with Cherry keycaps** (exact keycap set/manufacturer not confirmed).
+- Wireless reference: **Akko V3 Matcha Green Pro switches with Drop + The Lord of the Rings MT3 Dwarvish
+  keycaps** (MT3 profile, PBT; David, 2026-12-09). Switches and keycaps of every board, and the spare
+  switches, are in the vault note `Custom Keyboards Reference.md`, update of 2026-12-09.
 - David likes the current layers and normally uses approximately 45-degree tenting with
   UGREEN MagSafe stands (Amazon ASIN B0CMHT5LZ5); he has printed tents for the wired Corne but likes them less. Screw-on or fold-out feet
   are alternatives he would consider; do not recommend another fixed printed tent as the default.
