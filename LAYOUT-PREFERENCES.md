@@ -58,4 +58,4 @@ the Cornes' OLEDs / stick / ARC layers, the Explorer's touch-sensitivity keys, R
 | Wireless Corne | Until its 2026-12-07 dongle build is flashed: on the ESDF layers the exit is left Esc (second key) + top-right corner, not both corners. (Its GAME_WASD exit that did not fire was a layer order changed by accident in ZMK Studio; David put it back 2026-12-07.) The wired Corne is in line since its v4-3 flash of 2026-12-07 | If David flashes the dongle; optional |
 | HPD (`pc_tv_v5`) | Exit is Fn + B, not the corners (its corners are Esc and Backspace) | Next HPD build |
 | HPD | Knob is volume on Fn as well as Base (keeps volume reachable in games) | Kept on purpose |
-| Explorer | None: in line since the 2026-12-06 build (flashed 2026-12-06) | — |
+| Explorer | None: in line since the 2026-12-06 build (on the keyboard now: its 2026-12-07 pointer fix, flashed 2026-12-08) | — |

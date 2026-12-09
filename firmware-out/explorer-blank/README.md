@@ -4,17 +4,17 @@ DreaM117er "Explorer Keyboard Blank": wired 4x6 split from AliExpress (Lucky Boy
 3256810087034371), RP2040 in each half, Vial-QMK. Right half carries the 40 mm Cirque trackpad,
 left half the rotary knob. USB `FEED:0000`, serial `vial:f64c2b3c`, Vial UID `39bf389fc8bdefa0`.
 
-## Status (2026-12-07)
+## Status (2026-12-09)
 
 | What | File | State |
 |---|---|---|
-| **Firmware to flash** | `explorer_tap-drag-steer_2026-12-07.uf2` (sha256 `7ff464aed993fdb0…`), both halves | Built 2026-12-07, zero warnings. **Not flashed yet.** The 2026-12-06 build plus three pointer fixes (see "Trackpad") |
-| **On the keyboard now** | The 2026-12-06 build (not kept; same keys) | Flashed 2026-12-06. David, 2026-12-07: tap-then-drag and Fn scrolling "worked fine", but the pointer "sometimes just stops" crossing the screen or near the pad edge, worse with Speed+ |
-| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The 2026-12-06 layout, on the keyboard since 2026-12-06 (245/245 keys verified). A flash resets it: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
+| **On the keyboard** | `explorer_tap-drag-steer_2026-12-07.uf2` (sha256 `7ff464aed993fdb0…`), both halves | Built 2026-12-07, zero warnings: the 2026-12-06 build plus three pointer fixes (see "Trackpad"). **Flashed on both halves 2026-12-08** by Claude at David's request (knob half, then trackpad half; each came back on USB with 6 layers). **Confirmed by David 2026-12-09:** "tested out the explorer board and it's good". He misses a way to right-click from the trackpad hand, in WoW and in general (the corner tap went with the 2026-12-06 build); options proposed that day, nothing changed yet. A rebuild on 2026-12-08 differed from this file only in the build-date stamp |
+| Before it | The 2026-12-06 build (not kept; same keys) | On the keyboard 2026-12-06 to 2026-12-08. David, 2026-12-07: tap-then-drag and Fn scrolling "worked fine", but the pointer "sometimes just stops" crossing the screen or near the pad edge, worse with Speed+ |
+| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The 2026-12-06 layout, written again after the 2026-12-08 flash (245/245 keys verified). Pointer speed and touch are back at their defaults until David sets them. A flash resets it: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
 | **Layer picture** | `layers.png` | The 2026-12-06 layout, drawn from `explorer_keymap.py` |
 | Fallback | [`fallback/`](fallback/README.md) `explorer_6layer_trackpad-keys_389bacfa.uf2` with the 2026-12-04 layout | On the board 2026-12-04 to 2026-12-06. David, 2026-12-04: "All works"; 2026-12-06: "wasn't bad to play with" (WoW). Flash it back if the new build misbehaves |
 
-When David confirms the new build, the factory files leave `fallback/`.
+The factory firmware left `fallback/` on 2026-12-09, when David confirmed this build (in git at commit `33ef293`).
 
 ## Rules for this board
 
@@ -86,7 +86,7 @@ Custom keycodes added by keymap `dave`; in Vial they are under "User".
 | `flash_uf2.py` | Flashes the half on USB (see "Flashing") |
 | `layers.png` | Layer picture (dark background) |
 | `SHA256SUMS` | Hash of the firmware |
-| `fallback/` | The 2026-12-04 build (with its layout tool and picture), and the factory firmware until the new build is confirmed |
+| `fallback/` | The 2026-12-04 build, with its layout tool and picture |
 | `tools/render_layers.py` | Redraws `layers.png` from `explorer_keymap.py` |
 
 The Python tools need the `hid` module with `libhidapi-0.dll` from QMK MSYS (they add
