@@ -22,5 +22,5 @@ USB by `firmware-out/explorer-blank/explorer_keymap.py`; build, flash and rollba
 `firmware-out/explorer-blank/README.md`.
 
 These files, with the patch applied, are what `explorer_corner-tap-edge-scroll_2026-12-09.uf2` was
-built from (2026-12-09; not flashed). The version behind `explorer_tap-drag-steer_2026-12-07.uf2`,
-the firmware on the keyboard, is in git at commit `d05fc88`. The 2026-11-24 version (the firmware in `fallback/`) is in git history.
+built from (2026-12-09; flashed that day). The version behind `explorer_tap-drag-steer_2026-12-07.uf2`,
+the build before it, is in git at commit `d05fc88`. The 2026-11-24 version (the firmware in `fallback/`) is in git history.
