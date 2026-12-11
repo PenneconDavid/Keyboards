@@ -36,6 +36,7 @@ this page first.
 | WoW | Cornes: `GAME_WASD` / `GAME_ESDF` (David, 2026-12-07: the Cornes' "game" layers stay his WoW layers; no renames) | Fn + `.` / Fn + `/` |
 | FPS | Cornes: `ARC` / `ARC_E`; Explorer: `ARC` (David, 2026-12-07: the Arc layers are his FPS layers) | Fn + `,` / Fn + outer bottom-right key |
 | Other games | HPD: `WASD` / `ESDF` | Fn + W / Fn + E |
+| Any game (generic) | dovetail42: `Game`, with `GameNum` held on the left middle thumb | System (both middle thumbs) + G |
 
 ## 3. Pointer boards (HPD trackball, Explorer trackpad)
 
@@ -69,3 +70,6 @@ the Cornes' OLEDs / stick / ARC layers, the Explorer's touch-sensitivity keys, R
 | Wired Corne | Until v4-4 is flashed (or the key is set in VIA): no `` ` `` on the game layers | When David asks for the flash |
 | Wireless Corne | Until a dongle build with it is flashed (or the key is set in ZMK Studio): no `` ` `` on the game layers | David's choice |
 | HPD (`pc_tv_v5`) | No `` ` `` auto-run key on WoW (asked for on the Cornes and the Explorer only) | If David asks |
+| dovetail42 (the wireless MX Corne with 42 keys; product keymap, built 2026-12-10, not flashed) | Symbols is held with the **right** middle thumb, not the left: one layer key per thumb, the Corne convention. David chose it on 2026-12-10 for the keymap the product ships with ("generally and universally intuitive ... to attract new users"). Numbers (its Fn) is on the left thumb | Kept on purpose |
+| dovetail42 | No WoW or FPS layers and no `` ` `` auto-run key: it ships one generic `Game` layer (David, 2026-12-10), whose right half is Base | If David wants his own game layers on his unit (spare ZMK Studio layers, or a personal build) |
+| dovetail42 | In line otherwise: both layer keys are plain hold keys, no layer switches on by itself (System is both thumbs held), both top corners leave `Game` and `GameNum`, G opens no other game on any board, volume is on `GameNum` | — |

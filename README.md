@@ -4,7 +4,7 @@ Start here for any of David's keyboards. This repo holds the QMK and Vial boards
 HPD v2, Explorer). The wireless ZMK boards live in the sister repo
 `C:\Users\dseib\Documents\Projects\Hardware\ZmkConfig`, which has its own README.
 
-## The four keyboards (as of 2026-12-06)
+## The keyboards (four in use, one waiting for parts; as of 2026-12-10)
 
 Each keyboard has one home folder. Its top level holds only what you need: `README.md` (what is
 on the board, how to flash), the firmware file, and `layers.png` (every layer in one dark
@@ -16,6 +16,7 @@ picture). `fallback/` holds one older version kept on purpose; `tools/` holds th
 | **Wired Corne** (Keebmaker 42-key, QMK/VIA; travel board) | [`firmware-out/wired-corne/`](firmware-out/wired-corne/README.md) | `crkbd_rev1_keebv2_v4-3_2026-12-07.hex` (keymap matches the wireless Corne, `=` on the game layers, corner exit on every game layer; flashed on both halves 2026-12-07). Beside it `crkbd_rev1_keebv2_v4-4_2026-12-09.hex`: adds `` ` `` on the game layers, **built, not flashed** | `fallback/` v4-1 of 2026-10-18 |
 | **Ergohaven HPD v2** (Vial-QMK; knob left, trackball right) | [`firmware-out/hpd-v2/`](firmware-out/hpd-v2/README.md) | `hpd_v2_pc_tv_v5.uf2` (WoW layer with Steer keys, Left click on the inner left thumb, knob = wheel off Base); on the keyboard, tried 2026-12-06 | `fallback/` `pc_tv_v4` |
 | **DreaM117er Explorer Keyboard Blank** (Vial-QMK; knob left, trackpad right) | [`firmware-out/explorer-blank/`](firmware-out/explorer-blank/README.md) | `explorer_corner-tap-edge-scroll_2026-12-09.uf2` (corner tap = right click, scroll strip on Base, `` ` `` on WoW; flashed on both halves 2026-12-09, not yet tried by David). Beside it `explorer_tap-drag-steer_2026-12-07.uf2`, the build before it, confirmed by David 2026-12-09 | `fallback/` the 2026-12-04 build and the factory firmware |
+| **dovetail42** (wireless MX Corne with 42 keys; ZMK, no dongle; Typeractive PCB, nice!nano v2 + nice!view; first product board, **parts not here yet**; called "Corne 42" until David named it 2026-12-10) | `ZmkConfig\firmware-out\dovetail42\` ([README](../ZmkConfig/firmware-out/dovetail42/README.md)) | `dovetail42_left.uf2`, `dovetail42_right.uf2`, `settings_reset_nice_nano.uf2`, with `layers.png`. First keymap of 2026-12-10 (product default, 6 layers + 4 spare for ZMK Studio): **built, not flashed, not tested** | None yet |
 
 Not David's: the **Eyelash Sofle** (his brother Jesse's since Christmas 2025) is built by
 ZmkConfig; its vendor UF2s are in `ZmkConfig\docs\sofle-dongle-firmware\`.
