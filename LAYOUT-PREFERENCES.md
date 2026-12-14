@@ -75,11 +75,8 @@ the Cornes' OLEDs / stick, the Explorer's touch-sensitivity keys, RGB.
 
 | Board | Differs | When to fix |
 |---|---|---|
-| Wireless Corne | Until its 2026-12-14 dongle build is flashed: it still has the `ARC` / `ARC_E` layers, `6-0` instead of letters on the right half of the game layers, no More layer and no `` ` ``; and on the ESDF layers the exit is left Esc (second key) + top-right corner, not both corners | When David flashes the dongle (then restore stock settings in ZMK Studio) |
 | HPD (`pc_tv_v5`) | Exit is Fn + B, not the corners (its corners are Esc and Backspace) | Next HPD build |
 | HPD | Knob is volume on Fn as well as Base (keeps volume reachable in games) | Kept on purpose |
-| Explorer | Until the 2026-12-14 layout is written to it (`explorer_keymap.py apply`, no new firmware): layer 4 is still `ARC` with `6-0` on its right half, and there is no More layer. Otherwise in line since the 2026-12-09 build (flashed 2026-12-09, not yet tried) | When David plugs in the trackpad half and asks |
-| Wired Corne | Until v4-5 (2026-12-14) is flashed: it still has the `ARC` / `ARC_E` layers, `6-0` instead of letters on the right half of the game layers, no More layer and no `` ` `` | When David asks for the flash |
 | HPD (`pc_tv_v5`) | No `` ` `` auto-run key on WoW (asked for on the Cornes and the Explorer only) | If David asks |
 | HPD (`pc_tv_v5`) | Its `WASD` / `ESDF` layers do not have the 2026-12-14 right half or a More layer (the HPD has a number row; not asked for) | If David asks |
 | Cornes | No Alt on `GAME_WASD` (the ARC mapping has none; David's choice, 2026-12-14). `GAME_ESDF` has no Z | If a game needs one: Alt on the middle left thumb with H moving right, Z on More |

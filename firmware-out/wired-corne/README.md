@@ -7,11 +7,11 @@ Keebmaker Corne sold as "v4.1"; really two ATmega32U4 Pro Micros (Caterina bootl
 
 | What | File | State |
 |---|---|---|
-| **Built, not flashed** | `crkbd_rev1_keebv2_v4-5_2026-12-14.hex` (sha256 `4c135c7728844abf…`), same file for both halves | Built 2026-12-14 at David's request, after he tested v4-3: the game layers below. 28,250 of 28,672 bytes. **Not flashed, not tested on hardware.** It replaces v4-4 (2026-12-09, `` ` `` on the game layers, never flashed; v4-5 has that key too), which is in git history |
-| **On the board** | `crkbd_rev1_keebv2_v4-3_2026-12-07.hex` (sha256 `be8915398bf9f509…`), same file on both halves | Built 2026-12-07: v4-2 (keymap caught up with the wireless Corne, same OLED graphics) plus `=` on the game layers and the corner exit on every game layer. 28,382 of 28,672 bytes. **Flashed on both halves 2026-12-07** by Claude at David's request with `tools/flash_hex.py`; avrdude read each half back and the new keymap was read from both over VIA. Not yet tried by David |
-| **Layer picture** | `layers.png` | Shows v4-5 (the board still has v4-3, with the ARC layers and `6-0` on the home row), dark background, one column |
+| **On the board** | `crkbd_rev1_keebv2_v4-5_2026-12-14.hex` (sha256 `4c135c7728844abf…`), same file on both halves | Built 2026-12-14 at David's request, after he tested v4-3: the game layers below. 28,250 of 28,672 bytes. **Flashed on both halves 2026-12-14** by Claude at David's request (avrdude, Caterina bootloader; all 28,250 bytes read back and verified on each half). Not yet tried by David. It replaces v4-4 (2026-12-09, `` ` `` on the game layers, never flashed; v4-5 has that key too), which is in git history |
+| Before it (go back to this one if v4-5 misbehaves; moves to `fallback/` once David confirms v4-5) | `crkbd_rev1_keebv2_v4-3_2026-12-07.hex` (sha256 `be8915398bf9f509…`), same file on both halves | On the board 2026-12-07 to 2026-12-14. Built 2026-12-07: v4-2 (keymap caught up with the wireless Corne, same OLED graphics) plus `=` on the game layers and the corner exit on every game layer. 28,382 of 28,672 bytes. **Flashed on both halves 2026-12-07** by Claude at David's request with `tools/flash_hex.py`; avrdude read each half back and the new keymap was read from both over VIA. Not yet tried by David |
+| **Layer picture** | `layers.png` | Shows v4-5, dark background, one column |
 | Fallback | [`fallback/`](fallback/README.md) `crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` | On the board from 2026-10-18 to 2026-12-07 (read from both halves before the flash: v4-1's keymap with no VIA edits). Differs from v4-3 in the keys below |
-| Live VIA layout | none saved; the flash reset VIA to v4-3's keymap | VIA edits override the firmware keymap; flashing a new build resets VIA to that build's keymap. After a live edit in VIA, save an export here as `via-layout-<date>.json` |
+| Live VIA layout | none saved; the 2026-12-14 flash reset VIA to v4-5's keymap | VIA edits override the firmware keymap; flashing a new build resets VIA to that build's keymap. After a live edit in VIA, save an export here as `via-layout-<date>.json` |
 
 ![Layers](layers.png)
 
@@ -19,7 +19,7 @@ Keebmaker Corne sold as "v4.1"; really two ATmega32U4 Pro Micros (Caterina bootl
 
 Six layers instead of seven: Base, Symbols, Fn, Game WASD, Game ESDF, More.
 
-| Layer | Key | v4-3 (on the board) | v4-5 |
+| Layer | Key | v4-3 | v4-5 (on the board) |
 |---|---|---|---|
 | ARC, ARC-E | whole layer | overlays on the two game layers | removed; their two entry keys on Fn are empty |
 | Game WASD | G key | Alt | G (the ARC mapping; no Alt on this layer) |
@@ -55,7 +55,8 @@ needs no reset button (used on 2026-12-07).
 
 | Path | What it is |
 |---|---|
-| `crkbd_rev1_keebv2_v4-3_2026-12-07.hex`, `layers.png` | The firmware and its picture |
+| `crkbd_rev1_keebv2_v4-5_2026-12-14.hex`, `layers.png` | The firmware and its picture |
+| `crkbd_rev1_keebv2_v4-3_2026-12-07.hex` | The build before it, until v4-5 is confirmed |
 | `FLASH-WIRED-CORNE.md` | Flashing procedure, hardware checklist, rollback |
 | `fallback/` | One previous version kept on purpose |
 | `tools/render_layers.py` | Redraws `layers.png` from `keyboards/crkbd/keymaps/keebv2/keymap.c` |
