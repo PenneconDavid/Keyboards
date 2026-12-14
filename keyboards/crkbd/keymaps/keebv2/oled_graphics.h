@@ -133,9 +133,15 @@ static void decode_graphic(const uint8_t *stream, uint16_t remaining, uint16_t w
     }
 }
 
+// card_stream holds seven cards: 0 BASE, 1 SYM, 2 WASD, 3 FN, 4 ARC, 5 ESDF, 6 ARC-E. The two ARC
+// cards have had no layer since 2026-12-14. While More is held the card of the game layer
+// underneath stays up.
 static void render_card(uint8_t layer) {
-    if (layer > _ARC_E) layer = _BASE;
-    decode_graphic(card_stream, (uint16_t)(layer + 1) * 512, 512, 0, OLED_LEFT_FLIP);
+    if (layer == _GAME_MORE) layer = layer_state_is(_GAME_ESDF) ? _GAME_ESDF : _GAME_WASD;
+    uint8_t card = layer;
+    if (layer == _GAME_ESDF) card = 5;
+    else if (layer > _FN) card = 0;
+    decode_graphic(card_stream, (uint16_t)(card + 1) * 512, 512, 0, OLED_LEFT_FLIP);
 }
 
 bool oled_task_user(void) {

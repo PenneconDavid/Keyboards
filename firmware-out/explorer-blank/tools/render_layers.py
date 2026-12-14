@@ -21,20 +21,21 @@ LABEL = {"--": "","ESC": "Esc", "BSPC": "Bksp", "TAB": "Tab", "SPC": "Space", "E
          "MUTE": "Mute", "VOLU": "Vol+", "VOLD": "Vol−", "MNXT": "Next", "MPRV": "Prev", "MPLY": "Play",
          "BTN1": "Left\nclick", "BTN2": "Right\nclick", "LCTL": "Ctrl", "LSFT": "Shift", "LALT": "Alt",
          "LGUI": "Win", "SFT/CAPS": "Shift\n2×Caps", "FN/BSPC": "Bksp\nhold Fn", "SYM/SPC": "Space\nhold Sym",
-         "S-TAB": "Shift\nTab", "A-=": "Alt+=", "TO0": "Exit", "TO3": "WoW", "TO4": "ARC",
+         "S-TAB": "Shift\nTab", "A-=": "Alt+=", "TO0": "Exit", "TO3": "WoW", "TO4": "Game", "MO5": "More\nhold",
          "TP_FAST": "Speed+", "TP_SLOW": "Speed−", "TP_TCHU": "Touch+", "TP_TCHD": "Touch−",
          "WH_U": "scroll up", "WH_D": "scroll down",
          "STLK": "Steer\nlock", "STEER": "Steer\n(hold)", "DRAG": "Drag\nlock", "TP_CRNR": "R-click\ncorner"}
-ACCENT = {"TO0", "TO3", "TO4", "TP_FAST", "TP_SLOW", "TP_TCHU", "TP_TCHD", "TP_CRNR", "FN/BSPC", "SYM/SPC", "STLK", "STEER", "DRAG"}
+ACCENT = {"TO0", "TO3", "TO4", "MO5", "TP_FAST", "TP_SLOW", "TP_TCHU", "TP_TCHD", "TP_CRNR", "FN/BSPC", "SYM/SPC", "STLK", "STEER", "DRAG"}
 TITLES = {0: ("Layer 0 · Base", "always on · sliding along the right edge of the trackpad scrolls"), 1: ("Layer 1 · Symbols", "hold left Space"),
           2: ("Layer 2 · Fn", "hold Bksp · while held, the trackpad scrolls"),
           3: ("Layer 3 · WoW", "Fn + T, stays on · leave: both top corners together"),
-          4: ("Layer 4 · ARC", "Fn + comma, stays on · leave: both top corners together")}
+          4: ("Layer 4 · Game", "Fn + comma, stays on · leave: both top corners together"),
+          5: ("Layer 5 · More", "in Game: hold the More key · only the right half changes")}
 
 # A proposal script may set these before calling main(): a different header, keys to outline in
 # yellow as {(layer, row, index 0-11)}, and note lines under the last layer.
-HEADER = "Explorer Keyboard Blank · firmware of 2026-12-09"
-SUBHEADER = ("dim = passes through to Base   ·   blank = unused   ·   layer 5 is an empty spare   ·   "
+HEADER = "Explorer Keyboard Blank · layout of 2026-12-14 · firmware of 2026-12-09"
+SUBHEADER = ("dim = key from the layer underneath   ·   blank = unused   ·   "
              "trackpad: tap = click, top-right corner tap = right click, tap then slide = drag")
 CHANGED = set()
 FOOTER = []
@@ -80,8 +81,11 @@ def main(out):
                 x = PAD + i * (KW + GAP) + (SPLIT - GAP if i >= 6 else 0)
                 ky = y0 + r * (KH + GAP)
                 passthrough = n == "__"
-                if passthrough:  # show what the Base layer gives at this position, dimmed
-                    n = (base["left"][r].split() + base["right"][r].split())[i]
+                if passthrough:  # show what the layer underneath gives at this position, dimmed
+                    under = ek.LAYOUT[getattr(ek, "UNDER", {}).get(layer, 0)]
+                    n = (under["left"][r].split() + under["right"][r].split())[i]
+                    if n == "__":
+                        n = (base["left"][r].split() + base["right"][r].split())[i]
                 label = LABEL.get(n, n)
                 chg = (layer, r, i) in CHANGED
                 if n == "--":

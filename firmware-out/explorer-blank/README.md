@@ -11,8 +11,8 @@ left half the rotary knob. USB `FEED:0000`, serial `vial:f64c2b3c`, Vial UID `39
 | **On the keyboard** | `explorer_corner-tap-edge-scroll_2026-12-09.uf2` (sha256 `9d08817abd1110aa…`), both halves | Built 2026-12-09 at David's request, zero warnings: the 2026-12-07 build plus the corner tap for right click (every layer), a scroll strip on the right edge of the trackpad (Base only) and a key that moves the right-click corner (see "Trackpad"). **Flashed on both halves 2026-12-09** by Claude at David's request (knob half, then trackpad half; each came back on USB with 6 layers). **Not yet tried by David: the corner tap, the scroll strip and the corner key have never been used on the pad** |
 | Before it (go back to this one if the new build misbehaves) | `explorer_tap-drag-steer_2026-12-07.uf2` (sha256 `7ff464aed993fdb0…`), both halves | Built 2026-12-07, zero warnings: the 2026-12-06 build plus three pointer fixes (see "Trackpad"). On the keyboard 2026-12-08 to 2026-12-09. **Confirmed by David 2026-12-09:** "tested out the explorer board and it's good". He misses a way to right-click from the trackpad hand, in WoW and in general (the corner tap went with the 2026-12-06 build); options proposed that day, nothing changed yet. A rebuild on 2026-12-08 differed from this file only in the build-date stamp |
 | Before it | The 2026-12-06 build (not kept; same keys) | On the keyboard 2026-12-06 to 2026-12-08. David, 2026-12-07: tap-then-drag and Fn scrolling "worked fine", but the pointer "sometimes just stops" crossing the screen or near the pad edge, worse with Speed+ |
-| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The file now holds the **2026-12-09 layout**: the 2026-12-06 layout plus `` ` `` on WoW (David's auto-run key) and the right-click corner key on Fn. **Written to the keyboard after the 2026-12-09 flash** (245/245 keys verified; the two new keys read back). Pointer speed, touch and the right-click corner are at their defaults (corner: top right) until David sets them. On the 2026-12-07 build the same layout works; its corner key does nothing there. A flash resets the layout, pointer speed and touch: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
-| **Layer picture** | `layers.png` | The 2026-12-09 layout, drawn from `explorer_keymap.py` |
+| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The file now holds the **2026-12-14 layout** (David's request that day): layer 4 is called Game and has the Cornes' new right half (letters under 1-5), and layer 5 is More (6-0, `-`, F-keys while its key is held). **Not written to the keyboard yet**: plug USB into the trackpad half and run `python explorer_keymap.py apply`; no new firmware is needed. On the keyboard today: the 2026-12-09 layout, which is the 2026-12-06 layout plus `` ` `` on WoW (David's auto-run key) and the right-click corner key on Fn. **Written to the keyboard after the 2026-12-09 flash** (245/245 keys verified; the two new keys read back). Pointer speed, touch and the right-click corner are at their defaults (corner: top right) until David sets them. On the 2026-12-07 build the same layout works; its corner key does nothing there. A flash resets the layout, pointer speed and touch: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
+| **Layer picture** | `layers.png` | The 2026-12-14 layout (not on the keyboard yet), drawn from `explorer_keymap.py` |
 | Fallback | [`fallback/`](fallback/README.md) `explorer_6layer_trackpad-keys_389bacfa.uf2` with the 2026-12-04 layout | On the board 2026-12-04 to 2026-12-06. David, 2026-12-04: "All works"; 2026-12-06: "wasn't bad to play with" (WoW). Flash it back if the new build misbehaves |
 
 The factory firmware stays in `fallback/` for good (David, 2026-12-09: "it may be helpful to have stored").
@@ -38,7 +38,7 @@ truth: `LAYOUT` in `explorer_keymap.py`; `tools/render_layers.py` redraws `layer
   left click, Alt, Win, Bksp (hold = Fn), Space (hold = Symbols) | Space, Enter, arrows.
 - **1 Symbols** (hold left Space): symbols left, numpad right.
 - **2 Fn** (hold Bksp): F-keys and media left, navigation right. **While Fn is held, sliding on the
-  trackpad scrolls** (finger up = scroll up). `Fn + T` = WoW, `Fn + ,` = ARC, `Fn + .` = F6.
+  trackpad scrolls** (finger up = scroll up). `Fn + T` = WoW, `Fn + ,` = Game, `Fn + .` = F6.
   `Fn + Left click key` = Drag lock. `Fn + Down / Up` = pointer speed slower / faster.
   `Fn + /` and `Fn + Tab` = touch sensitivity − / +. `Fn + →` (bottom-right corner key) = move
   the trackpad's right-click corner (2026-12-09).
@@ -47,12 +47,15 @@ truth: `LAYOUT` in `explorer_keymap.py`; `tools/render_layers.py` redraws `layer
   Base except its thumb row: C, Enter, B, V, Num Lock, PrtSc, and (2026-12-09) `` ` `` on the inner
   key of the row above it, where N is on Base: David's auto-run key in WoW, the same key as on the
   Cornes. Knob = scroll wheel.
-- **4 ARC** (`Fn + ,`): left half is the Corne ARC layer (Esc Q W E M Tab / Shift A S D F G / Ctrl Z
-  X C V B), thumbs R H Space, Alt on the outer corner; right half 1–5, 6–0, Esc. Knob = volume.
-- **Leaving WoW or ARC:** press both top outer corner keys together (top-left Esc + top-right). The
+- **4 Game** (`Fn + ,`; called ARC until 2026-12-14): left half is the Cornes' Game WASD layer (Esc
+  Q W E M Tab / Shift A S D F G / Ctrl Z X C V B), thumbs R H Space, Alt on the outer corner.
+  Right half as on the Cornes: `1 2 3 4 5 Esc` / `Y U I O P =` / `` ` J K L N T``, bottom row
+  Enter and More (hold). Knob = volume.
+- **5 More** (in Game, hold the third key of the right bottom row): the right half becomes
+  `6 7 8 9 0` / `F1 F2 F3 F4 F5 -` / `F6 F7 F8 F9 F10 F12`.
+- **Leaving WoW or Game:** press both top outer corner keys together (top-left Esc + top-right). The
   first of the two is sent as a normal key, the second is not. No single-key exit.
-- **5:** empty spare.
-- **Knob:** volume on Base and ARC, scroll wheel on Symbols, Fn and WoW; press = mute. The scroll
+- **Knob:** volume on Base, Game and More, scroll wheel on Symbols, Fn and WoW; press = mute. The scroll
   direction was a guess (the turn that raises volume scrolls down); swap the pair in `ENCODERS`.
 
 ## Trackpad

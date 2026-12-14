@@ -34,21 +34,22 @@ Thumbs are written outer -> inner on the left and inner -> outer on the right.
 |---|---|---|---|
 | 0 | `_BASE` | default | QWERTY. Home-row pinky is `TD(0)`: tap Shift, double-tap Caps Lock. Thumbs: GUI, **Backspace (hold = Fn)**, **Space (hold = Symbols)** / Space, Enter, RAlt |
 | 1 | `_SYM` | hold Space | Left `~ ! @ # $ %`, `` ` [ ] ( ) \ ``, `Ctrl { } ^ & \|`. Right numpad `7 8 9 / * Del`, `4 5 6 - + =`, `1 2 3 0 . _`. Right thumbs Tab, Enter, Shift+Tab |
-| 2 | `_GAME_WASD` | Fn + `WASD` | `Esc Q W E M Tab` / `Shift A S D F Alt` / `Ctrl Z X C V B`; thumbs R, H, Space. Right half: `1 2 3 4 5 Esc` / `6 7 8 9 0 -` / inert; thumbs `TO(0)`, Enter, inert |
-| 3 | `_FN` | hold Backspace | F1-F12; `Home PgDn PgUp End PrtSc Bksp`; `Left Down Up Right Del Caps`; bottom left `RM_TOGG RM_NEXT - Mute Vol- Vol+` (RGB Matrix toggle / next effect); bottom right `Ins Alt+= ARC WASD ESDF ARC-E`; right thumbs Tab, (Enter), Shift+Tab |
-| 4 | `_ARC` | Fn + `ARC` | Overlay on 2: one key, `G` back on the G key. Result is the original gaming layer key for key |
-| 5 | `_GAME_ESDF` | Fn + `ESDF` | `Tab Esc Q W E R` / `M Shift A S D F` / `Alt Ctrl X C V B`; thumbs R, H, Space; right half as layer 2. Hand sits on ESDF, keys send plain WASD |
-| 6 | `_ARC_E` | Fn + `ARC-E` | Overlay on 5: empty today |
+| 2 | `_GAME_WASD` | Fn + `WASD` | `Esc Q W E M Tab` / `Shift A S D F G` / `Ctrl Z X C V B`; thumbs R, H, Space. No Alt. Right half: `1 2 3 4 5 Esc` / `Y U I O P =` / `` ` J K L N T``; thumbs `TO(0)`, Enter, `MO(5)` (More) |
+| 3 | `_FN` | hold Backspace | F1-F12; `Home PgDn PgUp End PrtSc Bksp`; `Left Down Up Right Del Caps`; bottom left `RM_TOGG RM_NEXT - Mute Vol- Vol+` (RGB Matrix toggle / next effect); bottom right `Ins Alt+= - WASD ESDF -`; right thumbs Tab, (Enter), Shift+Tab |
+| 4 | `_GAME_ESDF` | Fn + `ESDF` | `Tab Esc Q W E G` / `M Shift A S D F` / `Alt Ctrl X C V B`; thumbs R, H, Space; right half as layer 2. Hand sits on ESDF, keys send plain WASD |
+| 5 | `_GAME_MORE` | in a game, hold the right outer thumb | Right half only: `6 7 8 9 0` / `F1 F2 F3 F4 F5 -` / `F6 F7 F8 F9 F10 F12` |
 
-- **Enter a game**: hold Backspace, tap one of `ARC` / `WASD` / `ESDF` / `ARC-E` (Fn, right-hand
-  bottom row). `ARC` and `ARC-E` are custom keycodes `USER00` / `USER01` (`layer_move` to the game
-  base, then the overlay on top). `WASD` / `ESDF` are plain `TO()`.
+Until 2026-12-14 there were two more layers, `_ARC` and `_ARC_E` (overlays on the game layers);
+David cut them and `_GAME_WASD` took the ARC mapping.
+
+- **Enter a game**: hold Backspace, tap `WASD` or `ESDF` (Fn, right-hand bottom row). Both are
+  plain `TO()`.
 - **Leave a game**: right inner thumb (`TO(0)`), or **both top corner keys together** on any game
   layer (on the ESDF layers also left Esc + the top-right corner). The combo needs both keys within
   50 ms after 150 ms with no other key press, and only exists on the game
   layers (so Esc, Q and Backspace have no combo delay anywhere else). `=` sits right of `0` on the
   game layers since 2026-12-07, and `` ` `` (auto-run in WoW) on the inner key of their right
-  bottom row since 2026-12-09 (build v4-4, not flashed).
+  bottom row since 2026-12-09 (in build v4-5, not flashed).
 - Game layers are plain keycodes only: no layer-taps, no GUI, no way into Fn or Symbols.
 
 ### What differs from the ZMK board
@@ -66,14 +67,14 @@ Everything else is 1:1, including the Fn thumb `Tab / (Enter) / Shift+Tab` Excel
 
 ## VIA
 
-VIA stays enabled with seven dynamic layers. After the first flash, **VIA's EEPROM copy wins over
+VIA stays enabled with six dynamic layers. After the first flash, **VIA's EEPROM copy wins over
 `keymap.c`**, so:
 
-1. After flashing, open https://usevia.app, check all seven layers, then **Save** a dated export to
+1. After flashing, open https://usevia.app, check all six layers, then **Save** a dated export to
    `firmware-out/wired-corne/via-layout-<yyyy-MM-dd>.json` and commit it.
 2. After every live edit in VIA, export again. If an edit is meant to stay, mirror it into
    `keymap.c` (and into the ZMK keymap).
-3. VIA shows the custom bits as `TD(0)` (Shift/Caps), `USER00` / `USER01` (ARC / ARC-E) and
+3. VIA shows the custom bits as `TD(0)` (Shift/Caps) and
    `RM_TOGG` / `RM_NEXT` (older VIA builds print the raw hex for these).
 
 The last export before this port (`layouts/via/crkbd.layout.2026-05-10.json`, old 4-layer map) was
@@ -81,9 +82,10 @@ removed on 2026-12-06; it is in git at tag `before-cleanup-2026-12-06`.
 
 ## OLEDs
 
-Left (master): a distinct static card for the highest active layer: BASE, SYM, WASD, FN, ARC,
-ESDF or ARC-E. Cards change on layer transitions rather than cycling independently. ARC and
-ARC-E include an arc icon and identify the underlying WASD/ESDF hand position.
+Left (master): a distinct static card for the highest active layer: BASE, SYM, WASD, FN or
+ESDF. Cards change on layer transitions rather than cycling independently. While More is held
+the card of the game layer underneath stays up. The art file still holds the ARC and ARC-E
+cards of the layers cut on 2026-12-14; nothing shows them.
 
 Right (slave): Luna, with the original two-frame sit/walk/run/bark/sneak sprites. Speed thresholds
 are 10 and 40 WPM. Caps Lock selects bark; Ctrl selects sneak. Space jumps while held and for

@@ -13,7 +13,7 @@
 #define QK_LAYER_TAP_GET_TAP_KEYCODE(k) ((k)&0xff)
 typedef enum { OLED_ROTATION_0, OLED_ROTATION_90, OLED_ROTATION_180, OLED_ROTATION_270 } oled_rotation_t;
 typedef struct { struct {bool pressed;} event; struct {uint8_t count;} tap;} keyrecord_t;
-enum {_BASE, _SYM, _GAME_WASD, _FN, _ARC, _GAME_ESDF, _ARC_E};
+enum {_BASE, _SYM, _GAME_WASD, _FN, _GAME_ESDF, _GAME_MORE};
 static bool master=true, display_on=true, caps=false, rpc_ok=true;
 static uint32_t now=1000, idle=0;
 static uint8_t mods=0, weak=0, wpm=0, layer_state=0, default_layer_state=0;
@@ -34,6 +34,7 @@ static void oled_on(void){display_on=true;}
 static void oled_write_raw_byte(uint8_t value,uint16_t index){assert(index<512);framebuffer[index]=value;write_calls++;}
 typedef struct {uint8_t *current_element; uint16_t remaining_element_count;} oled_buffer_reader_t;
 oled_buffer_reader_t oled_read_raw(uint16_t index){assert(index<512);return (oled_buffer_reader_t){framebuffer+index,512-index};}
+static bool layer_state_is(uint8_t layer){return layer_state&(1u<<layer);}
 static uint8_t get_highest_layer(uint8_t mask){uint8_t v=0;while(mask>>1){mask>>=1;v++;}return v;}
 #include "../../../keyboards/crkbd/keymaps/keebv2/oled_graphics.h"
 #include "luna_expected.h"
@@ -65,9 +66,15 @@ int main(void){
     }
   }
   memset(framebuffer,0,512);
-  uint8_t cards[7][512];
-  for(unsigned l=0;l<7;l++){layer_state=1u<<l;now+=100;oled_task_user();memcpy(cards[l],framebuffer,512);assert(!memcmp(cards[l],expected_cards[l],512));}
-  for(unsigned a=0;a<7;a++)for(unsigned b=a+1;b<7;b++)assert(memcmp(cards[a],cards[b],512));
+  /* Six layers since 2026-12-14. The art still holds seven cards (4 = ARC and 6 = ARC-E are unused):
+     ESDF shows card 5, More shows the card of the game layer underneath (WASD when none is on). */
+  const uint8_t card_of[6]={0,1,2,3,5,2};
+  uint8_t cards[6][512];
+  for(unsigned l=0;l<6;l++){layer_state=1u<<l;now+=100;oled_task_user();memcpy(cards[l],framebuffer,512);assert(!memcmp(cards[l],expected_cards[card_of[l]],512));}
+  for(unsigned a=0;a<5;a++)for(unsigned b=a+1;b<5;b++)assert(memcmp(cards[a],cards[b],512));
+  /* The card is redrawn when the highest layer changes, so enter More from the game layer as on the keyboard. */
+  layer_state=1u<<_GAME_ESDF;now+=100;oled_task_user();layer_state|=1u<<_GAME_MORE;now+=100;oled_task_user();assert(!memcmp(framebuffer,expected_cards[5],512));
+  layer_state=1u<<_GAME_WASD;now+=100;oled_task_user();layer_state|=1u<<_GAME_MORE;now+=100;oled_task_user();assert(!memcmp(framebuffer,expected_cards[2],512));
   assert(oled_init_user(OLED_ROTATION_0)==OLED_ROTATION_270);
   master=false;assert(oled_init_user(OLED_ROTATION_180)==OLED_ROTATION_270);
   const uint8_t speeds[3]={0,20,60};
@@ -93,6 +100,6 @@ int main(void){
   mods=1;caps=true;idle=60000;now+=100;housekeeping_task_user();assert(last_packet[1]==(PET_CTRL|PET_CAPS|PET_SLEEP));
   attempts=rpc_calls;now+=100;housekeeping_task_user();assert(rpc_calls==attempts);now+=500;housekeeping_task_user();assert(rpc_calls==attempts+1);
   idle=0;mods=0;caps=false;now+=100;housekeeping_task_user();assert(!last_packet[1]);
-  printf("PASS: seven distinct cards; rotation; five Luna poses; Caps precedence; jump and landing band cleanup; slave and master sleep/wake; LT Space tap/hold; RPC retries, state changes and heartbeat; framebuffer bounds (%u writes).\n",write_calls);
+  printf("PASS: five layer cards (WASD and ESDF also under More); rotation; five Luna poses; Caps precedence; jump and landing band cleanup; slave and master sleep/wake; LT Space tap/hold; RPC retries, state changes and heartbeat; framebuffer bounds (%u writes).\n",write_calls);
   return 0;
 }

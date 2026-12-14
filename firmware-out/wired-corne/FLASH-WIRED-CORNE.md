@@ -4,7 +4,8 @@ For the Keebmaker Corne 42-key, sold as "v4.1" but built on two **ATmega32U4 Pro
 **Caterina** bootloader. QMK target `crkbd` (= `crkbd/rev1`), never `rev4_1`. One `.hex` file goes
 on **both** halves.
 
-Updated 2026-10-18 for the ZMK v4.1 layout with seven layer cards (left) and Luna (right).
+Updated 2026-10-18 for the ZMK v4.1 layout with layer cards (left) and Luna (right); 2026-12-14
+for v4-5, which has six layers (the ARC layers are gone).
 The first OLED build was tested by the user: Luna was upside-down at the north end. This new
 build turns only the right OLED 180 degrees. It is compiled and host-checked; the corrected right
 orientation was confirmed by the user on 2026-10-18 ("this looks good now").
@@ -21,8 +22,8 @@ orientation was confirmed by the user on 2026-10-18 ("this looks good now").
 ## Rules for this board
 
 **Before flashing:** save any current live VIA edits to `firmware-out\wired-corne\via-layout-<date>.json`.
-The packaged firmware keeps the seven-layer source layout, but a new firmware build can reset
-VIA's EEPROM map. Re-import only a compatible seven-layer export after checking it.
+The packaged firmware keeps the six-layer source layout, but a new firmware build can reset
+VIA's EEPROM map. Re-import only a compatible six-layer export after checking it.
 
 1. **Never plug or unplug the TRRS cable while USB is connected.** The TRRS plug can short VCC to
    GND as it slides in and that kills Pro Micros. USB out first, always.
@@ -35,7 +36,7 @@ VIA's EEPROM map. Re-import only a compatible seven-layer export after checking 
 4. **The same hex on both halves.** The halves agree on a serial protocol; mixing builds gives a
    dead or lagging right half.
 5. **Flashing a newly dated VIA build can reset the VIA keymap.** VIA stamps its EEPROM with the firmware's
-   build date; a new build does not match, so on first boot the board reloads all seven layers from
+   build date; a new build does not match, so on first boot the board reloads all six layers from
    `keymap.c`. Live edits made in VIA since the last export are gone.
 
 ## Entering the bootloader (Caterina)
@@ -108,15 +109,15 @@ v4-3 flash on 2026-12-07. The keebv2 builds do not answer VIA's own "jump to boo
 3. Home-row pinky: tap = Shift (hold and type a capital), double-tap = Caps Lock, double-tap again
    to clear.
 4. Hold Space: numbers on the right hand. Hold Backspace: F-keys. Hold Backspace and tap the
-   right-hand bottom row third key from the left (`ARC`): the left OLED switches to the ARC/WASD card.
-   Leave with the right inner thumb, then re-enter and leave with left Esc + top-right key together.
-   Also enter WASD, ESDF and ARC-E and confirm each has its own card; Symbols and Fn should show
-   SYM and FN while held.
+   right-hand bottom row fourth key from the left (`WASD`): the left OLED switches to the WASD card.
+   Leave with the right inner thumb, then re-enter and leave with both top corner keys together.
+   Also enter ESDF and confirm it has its own card; in a game hold the right outer thumb (More)
+   and check 6-0 on the top row. Symbols and Fn should show SYM and FN while held.
    On the right, type slowly then quickly to check sit/walk/run, hold Ctrl for sneak, enable Caps
    Lock for bark, and press Space for jump. A Symbols hold should not jump. Release Space and
    confirm clean landing. After 60 seconds of no input both displays should sleep; type on either
    half to wake them. Check PC sleep/wake as well.
-5. Open https://usevia.app in Chrome or Edge, **Authorize device**, pick the Corne, check all seven
+5. Open https://usevia.app in Chrome or Edge, **Authorize device**, pick the Corne, check all six
    layers look like the README table, then **Save + Load → Save** to
    `firmware-out\wired-corne\via-layout-<today's date>.json` and commit it.
 6. If everything works, update the Status table in `README.md`. The build that was on the board

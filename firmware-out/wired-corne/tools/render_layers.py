@@ -15,22 +15,21 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 KEYMAP = os.path.join(ROOT, "keyboards", "crkbd", "keymaps", "keebv2", "keymap.c")
-FIRMWARE = "crkbd_rev1_keebv2_v4-4_2026-12-09.hex"
+FIRMWARE = "crkbd_rev1_keebv2_v4-5_2026-12-14.hex"
 
-# Layer shown underneath a transparent key. The ARC overlays sit on their game base
-# (ENTER_ARC = layer_move(_GAME_WASD) + layer_on(_ARC)); everything else sits on Base.
-UNDER = {"_ARC": "_GAME_WASD", "_ARC_E": "_GAME_ESDF"}
+# Layer shown underneath a transparent key. More is held on top of a game layer (drawn over
+# Game WASD; its left half is whichever game layer is on); everything else sits on Base.
+UNDER = {"_GAME_MORE": "_GAME_WASD"}
 TITLES = {
     "_BASE": ("Base", "always on"),
     "_SYM": ("Symbols", "hold left Space"),
     "_FN": ("Fn", "hold Bksp"),
     "_GAME_WASD": ("Game WASD", "Fn + WASD key, stays on"),
-    "_ARC": ("ARC", "Fn + ARC key  ·  overlay on Game WASD"),
     "_GAME_ESDF": ("Game ESDF", "Fn + ESDF key, stays on  ·  keys send WASD"),
-    "_ARC_E": ("ARC-E", "Fn + ARC-E key  ·  overlay on Game ESDF, nothing changed yet"),
+    "_GAME_MORE": ("More", "in a game: hold the right outer thumb  ·  only the right half changes"),
 }
-# Two columns: everyday layers left, game layers right.
-COLUMNS = [["_BASE", "_SYM", "_FN", None], ["_GAME_WASD", "_ARC", "_GAME_ESDF", "_ARC_E"]]
+# One column, top to bottom (David, 2026-12-14): everyday layers first, then the game layers.
+COLUMNS = [["_BASE", "_SYM", "_FN", "_GAME_WASD", "_GAME_ESDF", "_GAME_MORE", None]]  # None = the notes block
 
 KC = {"ESC": "Esc", "BSPC": "Bksp", "TAB": "Tab", "SPC": "Space", "ENT": "Enter", "DEL": "Del",
       "CAPS": "Caps", "PSCR": "PrtSc", "INS": "Ins", "HOME": "Home", "END": "End", "PGUP": "PgUp",
@@ -45,8 +44,8 @@ SPECIAL = {"SFT_CAP": ("Shift\n2×Caps", "key"),
            "LT(_FN,KC_BSPC)": ("Bksp\nhold Fn", "accent"),
            "LT(_SYM,KC_SPC)": ("Space\nhold Sym", "accent"),
            "TO(_BASE)": ("Exit", "accent"), "TO(_GAME_WASD)": ("WASD", "accent"),
-           "TO(_GAME_ESDF)": ("ESDF", "accent"), "ENTER_ARC": ("ARC", "accent"),
-           "ENTER_ARC_E": ("ARC-E", "accent"), "RM_TOGG": ("RGB\non/off", "key"),
+           "TO(_GAME_ESDF)": ("ESDF", "accent"), "MO(_GAME_MORE)": ("More\nhold", "accent"),
+           "RM_TOGG": ("RGB\non/off", "key"),
            "RM_NEXT": ("RGB\neffect", "key"), "S(KC_TAB)": ("Shift\nTab", "key"),
            "A(KC_EQL)": ("Alt+=", "key"), "KC_TRNS": ("", "trans"), "KC_NO": ("", "none")}
 
@@ -180,11 +179,11 @@ def main(out):
     layers = parse_keymap(KEYMAP)
     order = list(layers)  # file order = layer numbers (enum custom_layers)
     rows = max(len(col) for col in COLUMNS)
-    width = PAD * 2 + 2 * BLOCK_W + COLGAP
+    width = PAD * 2 + len(COLUMNS) * BLOCK_W + (len(COLUMNS) - 1) * COLGAP
     height = PAD + 96 + rows * BLOCK_H + PAD - 34
     img = Image.new("RGB", (width, height), BG)
     d = ImageDraw.Draw(img)
-    d.text((PAD, PAD - 8), "Wired Corne (Keebmaker, 42 keys) · keymap keebv2, 7 layers", font=font(32, True), fill=TEXT)
+    d.text((PAD, PAD - 8), "Wired Corne (Keebmaker, 42 keys) · keymap keebv2, 6 layers", font=font(32, True), fill=TEXT)
     d.text((PAD, PAD + 34), "dim = key from the layer underneath   ·   blank = no action   ·   blue = layer keys",
            font=F_SUB, fill=DIM)
     for ci, col in enumerate(COLUMNS):
@@ -197,8 +196,8 @@ def main(out):
             notes = [
                 ("How the layers connect", TEXT, F_TITLE),
                 ("Hold Bksp = Fn.   Hold left Space = Symbols.", TEXT, F_SUB),
-                ("Start a game: Fn + ARC / WASD / ESDF / ARC-E (right bottom row).", TEXT, F_SUB),
-                ("Leave a game: inner right thumb (Exit), or left Esc + top-right Esc together.", TEXT, F_SUB),
+                ("Start a game: Fn + WASD / ESDF (right bottom row).   In a game: hold the right outer thumb = More.", TEXT, F_SUB),
+                ("Leave a game: inner right thumb (Exit), or both top outer corner keys together.", TEXT, F_SUB),
                 ("Volume and mute are on Fn (this board has no knob or stick).", TEXT, F_SUB),
                 ("", TEXT, F_SUB),
                 ("Firmware: " + FIRMWARE, DIM, F_SUB),

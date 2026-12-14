@@ -7,14 +7,14 @@
 #define SPLIT_ACTIVITY_ENABLE
 #define SPLIT_TRANSACTION_IDS_USER KEEB_PET_STATE
 
-// Flash budget (ATmega32U4, 28 KiB usable): the 7-layer map with VIA, combos, tap dance, per-key
+// Flash budget (ATmega32U4, 28 KiB usable): the 6-layer map with VIA, combos, tap dance, per-key
 // RGB and OLED graphics use these invisible trims (see also rules.mk).
-#define LAYER_STATE_8BIT      // 7 layers fit in 8 bits; smaller layer code throughout
+#define LAYER_STATE_8BIT      // 6 layers fit in 8 bits; smaller layer code throughout
 #define NO_ACTION_ONESHOT     // no one-shot keys in this layout
 
-// VIA: seven dynamic layers (Base, Symbols, GAME_WASD, Fn, ARC, GAME_ESDF, ARC_E).
-// 7 x 96 bytes of the 1 KiB EEPROM; the rest is the VIA macro buffer.
-#define DYNAMIC_KEYMAP_LAYER_COUNT 7
+// VIA: six dynamic layers (Base, Symbols, GAME_WASD, Fn, GAME_ESDF, GAME_MORE).
+// 6 x 96 bytes of the 1 KiB EEPROM; the rest is the VIA macro buffer.
+#define DYNAMIC_KEYMAP_LAYER_COUNT 6
 
 // Game exit combo (keymap.c): keys are matched by their Base-layer keycodes, must land within
 // 50 ms, and combo_should_trigger() gates them to the game layers (+150 ms prior idle).

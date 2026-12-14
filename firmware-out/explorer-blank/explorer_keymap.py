@@ -1,7 +1,7 @@
 """Explorer Keyboard Blank (DreaM117er, Vial) keymap tool.
 
     python explorer_keymap.py backup <file.json>   save keymap, encoders, tap dances, layout options
-    python explorer_keymap.py apply                write the 2026-12-06 layout (Base/Symbols/Fn/WoW/ARC)
+    python explorer_keymap.py apply                write the 2026-12-14 layout (Base/Symbols/Fn/WoW/Game/More)
     python explorer_keymap.py verify               compare the keyboard against the layout below
     python explorer_keymap.py restore <file.json>  write a backup back to the keyboard
 
@@ -55,6 +55,7 @@ K.update({"~": S("`"), "!": S("1"), "@": S("2"), "#": S("3"), "$": S("4"), "%": 
           "SYM/SPC": 0x4000 | (1 << 8) | K["SPC"],    # LT(1, Space)
           "SFT/CAPS": 0x5700,                          # TD(0): Shift, double tap = Caps Lock
           "TO0": 0x5200, "TO3": 0x5203, "TO4": 0x5204,
+          "MO5": 0x5225,                               # MO(5): More, held in the Game layer
           # custom keycodes of keymap `dave` (QK_KB_0 = 0x7E00): trackpad tuning, Steer lock, Drag lock
           "TP_FAST": 0x7E00, "TP_SLOW": 0x7E01, "TP_SNIPE": 0x7E02, "TP_TAPT": 0x7E03,
           "TP_TCHU": 0x7E04, "TP_TCHD": 0x7E05, "STLK": 0x7E06, "DRAG": 0x7E07,
@@ -92,7 +93,7 @@ LAYOUT = {
               "__   DRAG __   __   __   __"],              # Drag lock on the Left click key
         right=["HOME PGDN PGUP  END  PSCR BSPC",
                "LEFT DOWN UP    RGHT DEL  CAPS",
-               "INS  A-=  TO4   F6      TP_TCHD TP_TCHU",   # ARC, F6, touch sensitivity -/+
+               "INS  A-=  TO4   F6      TP_TCHD TP_TCHU",   # Game, F6, touch sensitivity -/+
                "TAB  __   S-TAB TP_SLOW TP_FAST TP_CRNR"],  # pointer speed -/+ on Down/Up, right-click corner
         knob_click="__"),
     3: dict(  # WoW (Fn + T; both top corners together = back to Base)
@@ -105,22 +106,36 @@ LAYOUT = {
                "`   __  __ __ __  __",                      # ` = David's auto-run key in WoW (2026-12-09)
                "C   ENT B  V  NUM PSCR"],
         knob_click="__"),
-    4: dict(  # ARC (Fn + comma; both top corners together = back to Base). Left half = Corne ARC layer.
+    4: dict(  # Game (Fn + comma; both top corners together = back to Base). Called ARC until
+        # 2026-12-14. Left half = the Cornes' Game WASD layer, plus Alt on the outer bottom key.
+        # Right half = the Cornes' game right half: 1-5, then the letters the left half lacks.
         left=["ESC  Q  W  E  M  TAB",
               "LSFT A  S  D  F  G",
               "LCTL Z  X  C  V  B",
               "LALT -- -- R  H  SPC"],
-        right=["1   2   3  4  5  ESC",
-               "6   7   8  9  0  --",
-               "--  --  -- -- -- --",
-               "--  ENT -- -- -- --"],
+        right=["1   2   3   4  5  ESC",
+               "Y   U   I   O  P  =",
+               "`   J   K   L  N  T",
+               "--  ENT MO5 -- -- --"],                     # More (hold) on the third key, as on the Cornes
         knob_click="__"),
-}  # layer 5 is a spare and is left as the firmware default (transparent)
+    5: dict(  # More (in Game, hold the third key of the right bottom row). Only the right half changes.
+        left=["__ __ __ __ __ __",
+              "__ __ __ __ __ __",
+              "__ __ __ __ __ __",
+              "__ __ __ __ __ __"],
+        right=["6   7   8   9   0   __",
+               "F1  F2  F3  F4  F5  -",
+               "F6  F7  F8  F9  F10 F12",                   # F12 = Steam screenshot
+               "__  __  __  __  __  __"],
+        knob_click="__"),
+}  # every layer is written (layer 5 was an empty spare until 2026-12-14)
+# In the picture a transparent key shows this layer instead of Base.
+UNDER = {5: 4}
 # Knob rotation per layer as (counter-clockwise slot, clockwise slot). Layer 0 is as the board
 # shipped (volume, with Volume Up in the ccw slot). Scroll Down shares that slot, so turning the knob the
 # way that raises volume scrolls down. Swap the pair to reverse the scroll direction.
 ENCODERS = {0: ("VOLU", "VOLD"), 1: ("WH_D", "WH_U"), 2: ("WH_D", "WH_U"),
-            3: ("WH_D", "WH_U"), 4: ("VOLU", "VOLD")}
+            3: ("WH_D", "WH_U"), 4: ("VOLU", "VOLD"), 5: ("VOLU", "VOLD")}
 TAP_DANCE = {0: dict(on_tap="LSFT", on_hold="LSFT", on_double_tap="CAPS", on_tap_hold="LSFT", term=200)}
 
 

@@ -27,15 +27,15 @@ def font(size, bold=False):
 
 
 def main(out):
-    rows = (len(SHEETS) + 1) // 2
-    img = Image.new("RGB", (2 * W, HEAD + rows * H), BG)
+    rows = len(SHEETS)  # one column, top to bottom (David, 2026-12-14)
+    img = Image.new("RGB", (W, HEAD + rows * H), BG)
     d = ImageDraw.Draw(img)
     d.text((45, 24), TITLE, font=font(40, True), fill=INK)
     d.text((45, 80), SUB, font=font(22), fill=MUTED)
     for i, layer in enumerate(SHEETS):
         sheet = Image.open(os.path.join(SHEET_DIR, "layer-%02d.png" % layer)).convert("RGB")
         assert sheet.size == (W, H), sheet.size
-        img.paste(sheet, ((i % 2) * W, HEAD + (i // 2) * H))
+        img.paste(sheet, (0, HEAD + i * H))
     img.save(out)
     print("wrote %s (%dx%d), layers %s" % (os.path.normpath(out), img.width, img.height, SHEETS))
 
