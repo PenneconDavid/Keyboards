@@ -1,7 +1,7 @@
 """Explorer Keyboard Blank (DreaM117er, Vial) keymap tool.
 
     python explorer_keymap.py backup <file.json>   save keymap, encoders, tap dances, layout options
-    python explorer_keymap.py apply                write the 2026-12-14 layout (Base/Symbols/Fn/WoW/Game/More)
+    python explorer_keymap.py apply                write the 2026-12-15 layout (Base/Symbols/Fn/WoW/Game/More)
     python explorer_keymap.py verify               compare the keyboard against the layout below
     python explorer_keymap.py restore <file.json>  write a backup back to the keyboard
 
@@ -108,14 +108,14 @@ LAYOUT = {
         knob_click="__"),
     4: dict(  # Game (Fn + comma; both top corners together = back to Base). Called ARC until
         # 2026-12-14. Left half = the Cornes' Game WASD layer, plus Alt on the outer bottom key.
-        # Right half = the Cornes' game right half: 1-5, then the letters the left half lacks.
-        left=["ESC  Q  W  E  M  TAB",
+        # Right half = the Cornes' game right half: letters on their Base keys, T on H, 1-5 below.
+        left=["ESC  Q  W  E  M  H",
               "LSFT A  S  D  F  G",
               "LCTL Z  X  C  V  B",
-              "LALT -- -- R  H  SPC"],
-        right=["1   2   3   4  5  ESC",
-               "Y   U   I   O  P  =",
-               "`   J   K   L  N  T",
+              "LALT -- -- R  TAB SPC"],
+        right=["Y   U   I   O  P  ESC",
+               "T   J   K   L  `  =",
+               "N   1   2   3  4  5",
                "--  ENT MO5 -- -- --"],                     # More (hold) on the third key, as on the Cornes
         knob_click="__"),
     5: dict(  # More (in Game, hold the third key of the right bottom row). Only the right half changes.
@@ -123,9 +123,9 @@ LAYOUT = {
               "__ __ __ __ __ __",
               "__ __ __ __ __ __",
               "__ __ __ __ __ __"],
-        right=["6   7   8   9   0   __",
-               "F1  F2  F3  F4  F5  -",
-               "F6  F7  F8  F9  F10 F12",                   # F12 = Steam screenshot
+        right=["F1  F2  F3  F4  F5  F6",
+               "F7  F8  F9  F10 F11 F12",                   # F12 = Steam screenshot
+               "-   6   7   8   9   0",
                "__  __  __  __  __  __"],
         knob_click="__"),
 }  # every layer is written (layer 5 was an empty spare until 2026-12-14)

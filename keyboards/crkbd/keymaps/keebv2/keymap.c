@@ -12,12 +12,12 @@
  * Layers
  *   0 _BASE       QWERTY. Thumbs: GUI | Fn/Bksp | Symbols/Space || Space | Enter | RAlt
  *   1 _SYM        hold Space. Symbols left, numpad right, Tab / Enter / Shift+Tab on the right thumbs.
- *   2 _GAME_WASD  gaming left half key for key (Tab on T, M on R, G on G, thumbs R H Space);
- *                 right half = 1-5, Esc, the letters the left half lacks, =, `, exit, Enter, More.
+ *   2 _GAME_WASD  gaming left half (H on T, M on R, G on G, thumbs R Tab Space); right half =
+ *                 the letters the left half lacks, `, =, 1-5, Esc, exit, Enter, More.
  *   3 _FN         hold Backspace. F-keys, nav, lighting/media, Excel helpers, game selectors.
  *   4 _GAME_ESDF  hand on ESDF (keys send WASD); Esc/Shift/Ctrl on the pinky column;
- *                 far-left Tab, M, Alt; G above F; thumbs R H Space.
- *   5 _GAME_MORE  in a game, hold the right outer thumb: 6-0, -, F1-F10, F12 on the right half.
+ *                 far-left H, M, Alt; G above F; thumbs R Tab Space; Z top right.
+ *   5 _GAME_MORE  in a game, hold the right outer thumb: F1-F12, - and 6-0 on the right half.
  *
  * Enter a game: hold Backspace (Fn) and tap WASD / ESDF on the right bottom row.
  * Leave a game: right inner thumb (TO(0)), or both top corner keys together on any game layer
@@ -30,6 +30,10 @@
  * (G on the G key, where Alt was; no Alt on this layer). _GAME_ESDF: G above F (was a second R).
  * Right half of both game layers: 1 2 3 4 5 Esc / Y U I O P = / ` J K L N T; the 6-0 row moved to
  * the new _GAME_MORE layer, held with the right outer thumb. Same as the wireless Corne.
+ * 2026-12-15 (David): game layers: H and Tab swapped (Tab on the middle left thumb). Right half:
+ * letters on their Base keys (Y U I O P / J K L / N), T on the H key, ` and = on the ; and ' keys,
+ * 1-5 on the bottom row from the M key outward; top-right corner Esc on WASD, Z on ESDF. _GAME_MORE:
+ * F1-F6 on the top row, F7-F12 on the home row, - on the N key and 6-0 over 1-5.
  *
  * VIA stays enabled (6 dynamic layers). VIA overrides this file after the first flash, so export a
  * dated JSON as firmware-out/wired-corne/via-layout-<date>.json after flashing and every live edit.
@@ -60,11 +64,11 @@ tap_dance_action_t tap_dance_actions[] = {
 
 #define SFT_CAP TD(TD_SFT_CAPS)
 
-// Right half in both game layers: slots 1-5 on the top row, Esc in the top-right corner (also half
-// of the exit combo), then every letter the left half lacks (Y U I O P one row lower than on Base,
-// J K L under U I O as on Base, then N and T), = on the outer home-row key and ` on the inner bottom
-// key. Right thumbs: exit (inner), Enter (middle), hold for _GAME_MORE (outer).
-// Left thumbs: R (reload), H (put item away), Space.
+// Right half in both game layers: every letter the left half lacks on its Base key (Y U I O P,
+// J K L, N), T on the H key, ` on the ; key, = on the ' key, number slots 1-5 on the bottom row from
+// the M key outward. Top-right corner (also half of the exit combo): Esc on WASD, Z on ESDF.
+// Right thumbs: exit (inner), Enter (middle), hold for _GAME_MORE (outer).
+// Left thumbs: R (reload), Tab (inventory), Space.
 // (Written out per layer: the LAYOUT macro cannot take comma-containing macros as arguments.)
 // Game layers use plain keycodes only: no layer-taps, no GUI, no way to Fn/Symbols inside a game.
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -83,10 +87,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_GAME_WASD] = LAYOUT_split_3x6_3(
-        KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_M,    KC_TAB,                    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_ESC,
-        KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_EQL,
-        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                      KC_GRV,  KC_J,    KC_K,    KC_L,    KC_N,    KC_T,
-                                            KC_R,    KC_H,    KC_SPC,           TO(_BASE), KC_ENT, MO(_GAME_MORE)
+        KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_M,    KC_H,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_ESC,
+        KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_T,    KC_J,    KC_K,    KC_L,    KC_GRV,  KC_EQL,
+        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                      KC_N,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,
+                                            KC_R,    KC_TAB,  KC_SPC,           TO(_BASE), KC_ENT, MO(_GAME_MORE)
     ),
 
     [_FN] = LAYOUT_split_3x6_3(
@@ -97,21 +101,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     // Hand on ESDF; the keys SEND vanilla WASD so no game needs rebinding. Esc, Shift and Ctrl sit
-    // on the pinky column (physical Q/A/Z). Far-left column: Tab (inventory), M (map), Alt (dodge).
-    // The key above F is G (R was there too until 2026-12-14, a duplicate of the thumb). No Z.
+    // on the pinky column (physical Q/A/Z). Far-left column: H, M (map), Alt (dodge).
+    // The key above F is G (R was there too until 2026-12-14, a duplicate of the thumb).
+    // Z is the top-right corner key.
     [_GAME_ESDF] = LAYOUT_split_3x6_3(
-        KC_TAB,  KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_G,                      KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_ESC,
-        KC_M,    KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_EQL,
-        KC_LALT, KC_LCTL, KC_X,    KC_C,    KC_V,    KC_B,                      KC_GRV,  KC_J,    KC_K,    KC_L,    KC_N,    KC_T,
-                                            KC_R,    KC_H,    KC_SPC,           TO(_BASE), KC_ENT, MO(_GAME_MORE)
+        KC_H,    KC_ESC,  KC_Q,    KC_W,    KC_E,    KC_G,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_Z,
+        KC_M,    KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,                      KC_T,    KC_J,    KC_K,    KC_L,    KC_GRV,  KC_EQL,
+        KC_LALT, KC_LCTL, KC_X,    KC_C,    KC_V,    KC_B,                      KC_N,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,
+                                            KC_R,    KC_TAB,  KC_SPC,           TO(_BASE), KC_ENT, MO(_GAME_MORE)
     ),
 
-    // Held with the right outer thumb on either game layer. Only the right half changes: 6-0 where
-    // 1-5 are, -, F1-F10 and F12 (the Steam screenshot key).
+    // Held with the right outer thumb on either game layer. Only the right half changes: F1-F12
+    // on the top two rows (F12 is the Steam screenshot key), - on the N key, 6-0 where 1-5 are.
     [_GAME_MORE] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_MINS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F12,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_MINS, KC_6,    KC_7,    KC_8,    KC_9,    KC_0,
                                             KC_TRNS, KC_TRNS, KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS
     ),
 };
