@@ -34,10 +34,10 @@ Thumbs are written outer -> inner on the left and inner -> outer on the right.
 |---|---|---|---|
 | 0 | `_BASE` | default | QWERTY. Home-row pinky is `TD(0)`: tap Shift, double-tap Caps Lock. Thumbs: GUI, **Backspace (hold = Fn)**, **Space (hold = Symbols)** / Space, Enter, RAlt |
 | 1 | `_SYM` | hold Space | Left `~ ! @ # $ %`, `` ` [ ] ( ) \ ``, `Ctrl { } ^ & \|`. Right numpad `7 8 9 / * Del`, `4 5 6 - + =`, `1 2 3 0 . _`. Right thumbs Tab, Enter, Shift+Tab |
-| 2 | `_GAME_WASD` | Fn + `WASD` | `Esc Q W E M Tab` / `Shift A S D F G` / `Ctrl Z X C V B`; thumbs R, H, Space. No Alt. Right half: `1 2 3 4 5 Esc` / `Y U I O P =` / `` ` J K L N T``; thumbs `TO(0)`, Enter, `MO(5)` (More) |
+| 2 | `_GAME_WASD` | Fn + `WASD` | `Esc Q W E M H` / `Shift A S D F G` / `Ctrl Z X C V B`; thumbs R, Tab, Space. No Alt. Right half: `Y U I O P Esc` / `` T J K L ` = `` / `N 1 2 3 4 5`; thumbs `TO(0)`, Enter, `MO(5)` (More) |
 | 3 | `_FN` | hold Backspace | F1-F12; `Home PgDn PgUp End PrtSc Bksp`; `Left Down Up Right Del Caps`; bottom left `RM_TOGG RM_NEXT - Mute Vol- Vol+` (RGB Matrix toggle / next effect); bottom right `Ins Alt+= - WASD ESDF -`; right thumbs Tab, (Enter), Shift+Tab |
-| 4 | `_GAME_ESDF` | Fn + `ESDF` | `Tab Esc Q W E G` / `M Shift A S D F` / `Alt Ctrl X C V B`; thumbs R, H, Space; right half as layer 2. Hand sits on ESDF, keys send plain WASD |
-| 5 | `_GAME_MORE` | in a game, hold the right outer thumb | Right half only: `6 7 8 9 0` / `F1 F2 F3 F4 F5 -` / `F6 F7 F8 F9 F10 F12` |
+| 4 | `_GAME_ESDF` | Fn + `ESDF` | `H Esc Q W E G` / `M Shift A S D F` / `Alt Ctrl X C V B`; thumbs R, Tab, Space; right half as layer 2 with Z in the top-right corner. Hand sits on ESDF, keys send plain WASD |
+| 5 | `_GAME_MORE` | in a game, hold the right outer thumb | Right half only: `F1 F2 F3 F4 F5 F6` / `F7 F8 F9 F10 F11 F12` / `- 6 7 8 9 0` |
 
 Until 2026-12-14 there were two more layers, `_ARC` and `_ARC_E` (overlays on the game layers);
 David cut them and `_GAME_WASD` took the ARC mapping.
@@ -47,9 +47,8 @@ David cut them and `_GAME_WASD` took the ARC mapping.
 - **Leave a game**: right inner thumb (`TO(0)`), or **both top corner keys together** on any game
   layer (on the ESDF layers also left Esc + the top-right corner). The combo needs both keys within
   50 ms after 150 ms with no other key press, and only exists on the game
-  layers (so Esc, Q and Backspace have no combo delay anywhere else). `=` sits right of `0` on the
-  game layers since 2026-12-07, and `` ` `` (auto-run in WoW) on the inner key of their right
-  bottom row since 2026-12-09 (in build v4-5, not flashed).
+  layers (so Esc, Q and Backspace have no combo delay anywhere else). `` ` ``
+  (auto-run in WoW) and `=` sit on the `;` and `'` keys of the game layers since 2026-12-15.
 - Game layers are plain keycodes only: no layer-taps, no GUI, no way into Fn or Symbols.
 
 ### What differs from the ZMK board

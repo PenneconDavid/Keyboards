@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 KEYMAP = os.path.join(ROOT, "keyboards", "crkbd", "keymaps", "keebv2", "keymap.c")
-FIRMWARE = "crkbd_rev1_keebv2_v4-5_2026-12-14.hex"
+FIRMWARE = "crkbd_rev1_keebv2_v4-6_2026-12-15.hex"
 
 # Layer shown underneath a transparent key. More is held on top of a game layer (drawn over
 # Game WASD; its left half is whichever game layer is on); everything else sits on Base.

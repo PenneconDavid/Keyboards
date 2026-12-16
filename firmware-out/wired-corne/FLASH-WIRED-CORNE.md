@@ -5,7 +5,7 @@ For the Keebmaker Corne 42-key, sold as "v4.1" but built on two **ATmega32U4 Pro
 on **both** halves.
 
 Updated 2026-10-18 for the ZMK v4.1 layout with layer cards (left) and Luna (right); 2026-12-14
-for v4-5, which has six layers (the ARC layers are gone).
+for v4-5, which has six layers (the ARC layers are gone); 2026-12-15 for v4-6.
 The first OLED build was tested by the user: Luna was upside-down at the north end. This new
 build turns only the right OLED 180 degrees. It is compiled and host-checked; the corrected right
 orientation was confirmed by the user on 2026-10-18 ("this looks good now").
@@ -14,8 +14,8 @@ orientation was confirmed by the user on 2026-10-18 ("this looks good now").
 
 | Item | Where |
 |---|---|
-| The firmware | **`firmware-out\wired-corne\crkbd_rev1_keebv2_v4-5_2026-12-14.hex`** (2026-12-14: the ARC layers cut, letters on the right half of the game layers, More layer; same as the wireless Corne). The build before it, v4-3, is beside it until v4-5 is confirmed. Use the same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. |
-| Rollback firmware | `firmware-out\wired-corne\fallback\crkbd_rev1_keebv2_v4-1_oled-luna-cards-orientation-fix.hex` (the build this guide was written for, approved 2026-10-18) |
+| The firmware | **`firmware-out\wired-corne\crkbd_rev1_keebv2_v4-6_2026-12-15.hex`** (2026-12-15: the game layers as on the wireless Corne). Use the same file for both halves. Build evidence: `docs\OLED-FIRMWARE-BUILD.md`. |
+| Rollback firmware | `firmware-out\wired-corne\fallback\crkbd_rev1_keebv2_v4-5_2026-12-14.hex` (on the board 2026-12-14 to 2026-12-15) |
 | QMK Toolbox | https://github.com/qmk/qmk_toolbox/releases → `qmk_toolbox_install.exe` (installer) or `qmk_toolbox.exe` (portable) |
 | A data USB cable | charge-only cables are the number-one "it does not show up" cause |
 
@@ -91,7 +91,7 @@ QMK MSYS CLI needs when run from a normal PowerShell.
 From `firmware-out/wired-corne`, with USB in one half and TRRS unplugged:
 
 ```powershell
-python tools/flash_hex.py flash crkbd_rev1_keebv2_v4-5_2026-12-14.hex
+python tools/flash_hex.py flash crkbd_rev1_keebv2_v4-6_2026-12-15.hex
 ```
 
 It turns that half's outer top corner key into a bootloader key over VIA and asks you to press it,
@@ -112,7 +112,7 @@ v4-3 flash on 2026-12-07. The keebv2 builds do not answer VIA's own "jump to boo
    right-hand bottom row fourth key from the left (`WASD`): the left OLED switches to the WASD card.
    Leave with the right inner thumb, then re-enter and leave with both top corner keys together.
    Also enter ESDF and confirm it has its own card; in a game hold the right outer thumb (More)
-   and check 6-0 on the top row. Symbols and Fn should show SYM and FN while held.
+   and check F1-F6 on the top row. Symbols and Fn should show SYM and FN while held.
    On the right, type slowly then quickly to check sit/walk/run, hold Ctrl for sneak, enable Caps
    Lock for bark, and press Space for jump. A Symbols hold should not jump. Release Space and
    confirm clean landing. After 60 seconds of no input both displays should sleep; type on either

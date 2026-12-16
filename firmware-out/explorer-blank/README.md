@@ -11,8 +11,8 @@ left half the rotary knob. USB `FEED:0000`, serial `vial:f64c2b3c`, Vial UID `39
 | **On the keyboard** | `explorer_corner-tap-edge-scroll_2026-12-09.uf2` (sha256 `9d08817abd1110aa…`), both halves | Built 2026-12-09 at David's request, zero warnings: the 2026-12-07 build plus the corner tap for right click (every layer), a scroll strip on the right edge of the trackpad (Base only) and a key that moves the right-click corner (see "Trackpad"). **Flashed on both halves 2026-12-09** by Claude at David's request (knob half, then trackpad half; each came back on USB with 6 layers). **Not yet tried by David: the corner tap, the scroll strip and the corner key have never been used on the pad** |
 | Before it (go back to this one if the new build misbehaves) | `explorer_tap-drag-steer_2026-12-07.uf2` (sha256 `7ff464aed993fdb0…`), both halves | Built 2026-12-07, zero warnings: the 2026-12-06 build plus three pointer fixes (see "Trackpad"). On the keyboard 2026-12-08 to 2026-12-09. **Confirmed by David 2026-12-09:** "tested out the explorer board and it's good". He misses a way to right-click from the trackpad hand, in WoW and in general (the corner tap went with the 2026-12-06 build); options proposed that day, nothing changed yet. A rebuild on 2026-12-08 differed from this file only in the build-date stamp |
 | Before it | The 2026-12-06 build (not kept; same keys) | On the keyboard 2026-12-06 to 2026-12-08. David, 2026-12-07: tap-then-drag and Fn scrolling "worked fine", but the pointer "sometimes just stops" crossing the screen or near the pad edge, worse with Speed+ |
-| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The file now holds the **2026-12-14 layout** (David's request that day): layer 4 is called Game and has the Cornes' new right half (letters under 1-5), and layer 5 is More (6-0, `-`, F-keys while its key is held). **Written to the keyboard 2026-12-14** by Claude at David's request (`apply`, then verify: 294/294 keys, knob and tap dance match; no new firmware). Not yet tried by David. The layout before it, the 2026-12-09 layout, was the 2026-12-06 layout plus `` ` `` on WoW (David's auto-run key) and the right-click corner key on Fn. **Written to the keyboard after the 2026-12-09 flash** (245/245 keys verified; the two new keys read back). Pointer speed, touch and the right-click corner are at their defaults (corner: top right) until David sets them. On the 2026-12-07 build the same layout works; its corner key does nothing there. A flash resets the layout, pointer speed and touch: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
-| **Layer picture** | `layers.png` | The 2026-12-14 layout (on the keyboard), drawn from `explorer_keymap.py` |
+| **Layout** | `explorer_keymap.py` (the `LAYOUT` in it) | The file holds the **2026-12-15 layout**: layer 4 is called Game and has the Cornes' game right half, and layer 5 is More (F1-F12, `-`, 6-0 while its key is held). **Written to the trackpad half 2026-12-15** by Claude at David's request (294/294 keys, knob and tap dance read back; no new firmware). **Confirmed by David 2026-12-15** ("All three work"). The 2026-12-14 version of it was never in use: it was written to the knob half by mistake (see "Rules for this board"). The layout before it, the 2026-12-09 layout, was the 2026-12-06 layout plus `` ` `` on WoW (David's auto-run key) and the right-click corner key on Fn. **Written to the keyboard after the 2026-12-09 flash** (245/245 keys verified; the two new keys read back). Pointer speed, touch and the right-click corner are at their defaults (corner: top right) until David sets them. On the 2026-12-07 build the same layout works; its corner key does nothing there. A flash resets the layout, pointer speed and touch: run `apply` after every flash (not on the fallback firmware, where Steer lock and Drag lock do nothing) |
+| **Layer picture** | `layers.png` | The 2026-12-15 layout (on the keyboard), drawn from `explorer_keymap.py` |
 | Fallback | [`fallback/`](fallback/README.md) `explorer_6layer_trackpad-keys_389bacfa.uf2` with the 2026-12-04 layout | On the board 2026-12-04 to 2026-12-06. David, 2026-12-04: "All works"; 2026-12-06: "wasn't bad to play with" (WoW). Flash it back if the new build misbehaves |
 
 The factory firmware stays in `fallback/` for good (David, 2026-12-09: "it may be helpful to have stored").
@@ -20,8 +20,13 @@ The factory firmware stays in `fallback/` for good (David, 2026-12-09: "it may b
 ## Rules for this board
 
 - **USB goes in the trackpad (right) half.** The firmware is `MASTER_RIGHT`: whichever half has USB
-  acts as the right half, and the layout is read from that half's storage. The knob half holds the
-  firmware-default keymap, which is unused while it is the TRRS slave.
+  acts as the right half, and the layout is read from that half's storage. The knob half holds its own
+  keymap, which is unused while it is the TRRS slave.
+- **Writing the layout with USB in the knob half looks like it worked but changes nothing in use.**
+  It happened on 2026-12-14: `apply` verified 294/294 keys, in the knob half. Run `backup` first: the
+  trackpad half reports about 200 assigned positions and 1 tap dance. The knob half held the
+  firmware defaults until then (120 positions, no tap dance) and now holds the 2026-12-14 layout,
+  so the surest check is the cable: USB in the half with the trackpad.
 - Unplug USB before connecting or disconnecting the TRRS cable.
 - Use a direct motherboard port. On the Genesys USB hub the board dropped off the bus (2026-11-23);
   the exact cause (hub, cable or TRRS seating) was never isolated.
@@ -48,11 +53,11 @@ truth: `LAYOUT` in `explorer_keymap.py`; `tools/render_layers.py` redraws `layer
   key of the row above it, where N is on Base: David's auto-run key in WoW, the same key as on the
   Cornes. Knob = scroll wheel.
 - **4 Game** (`Fn + ,`; called ARC until 2026-12-14): left half is the Cornes' Game WASD layer (Esc
-  Q W E M Tab / Shift A S D F G / Ctrl Z X C V B), thumbs R H Space, Alt on the outer corner.
-  Right half as on the Cornes: `1 2 3 4 5 Esc` / `Y U I O P =` / `` ` J K L N T``, bottom row
+  Q W E M H / Shift A S D F G / Ctrl Z X C V B), thumbs R Tab Space, Alt on the outer corner.
+  Right half as on the Cornes: `Y U I O P Esc` / `` T J K L ` = `` / `N 1 2 3 4 5`, bottom row
   Enter and More (hold). Knob = volume.
 - **5 More** (in Game, hold the third key of the right bottom row): the right half becomes
-  `6 7 8 9 0` / `F1 F2 F3 F4 F5 -` / `F6 F7 F8 F9 F10 F12`.
+  `F1 F2 F3 F4 F5 F6` / `F7 F8 F9 F10 F11 F12` / `- 6 7 8 9 0`.
 - **Leaving WoW or Game:** press both top outer corner keys together (top-left Esc + top-right). The
   first of the two is sent as a normal key, the second is not. No single-key exit.
 - **Knob:** volume on Base, Game and More, scroll wheel on Symbols, Fn and WoW; press = mute. The scroll

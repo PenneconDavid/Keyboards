@@ -34,7 +34,7 @@ TITLES = {0: ("Layer 0 · Base", "always on · sliding along the right edge of t
 
 # A proposal script may set these before calling main(): a different header, keys to outline in
 # yellow as {(layer, row, index 0-11)}, and note lines under the last layer.
-HEADER = "Explorer Keyboard Blank · layout of 2026-12-14 · firmware of 2026-12-09"
+HEADER = "Explorer Keyboard Blank · layout of 2026-12-15 · firmware of 2026-12-09"
 SUBHEADER = ("dim = key from the layer underneath   ·   blank = unused   ·   "
              "trackpad: tap = click, top-right corner tap = right click, tap then slide = drag")
 CHANGED = set()
